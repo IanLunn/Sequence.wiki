@@ -20,7 +20,7 @@ Sequence v2 has been tested and is working on the following platforms and browse
   - 2.0.0-alpha.3 / 06/24/2014
   - Uses fallback mode when 3D transforms are applied to the canvas
 - **Internet Explorer 9**
-  - 2.0.0-alpha.3 / 06/25/2014
+  - 2.0.0-alpha.4 / 06/25/2014
   - Uses fallback mode
 - ~~**Internet Explorer 8**~~
   - Uses fallback mode
