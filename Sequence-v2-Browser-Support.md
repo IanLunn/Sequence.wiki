@@ -14,21 +14,26 @@ Sequence v2 has been tested and is working on the following platforms and browse
 ### Windows 7
 
 - **Internet Explorer 11**
-  - 2.0.0-alpha.4 / 06/26/2014
+  - 2.0.0-alpha.5 / 06/30/2014
   - Uses fallback mode when 3D transforms are applied to the canvas
 - **Internet Explorer 10**
-  - 2.0.0-alpha.4 / 06/26/2014
+  - 2.0.0-alpha.5 / 06/30/2014
   - Uses fallback mode when 3D transforms are applied to the canvas
 - **Internet Explorer 9**
-  - 2.0.0-alpha.4 / 06/26/2014
+  - 2.0.0-alpha.5 / 06/30/2014
   - Uses fallback mode
-- ~~**Internet Explorer 8**~~
+- **Internet Explorer 8**
+  - 2.0.0-alpha.5 / 06/30/2014
   - Uses fallback mode
+  - Touch disabled
 
 ### Windows Vista
 
-- ~~**Internet Explorer 7**~~
+- **Internet Explorer 7**
+  - 2.0.0-alpha.5 / 06/30/2014
   - Uses fallback mode
+  - Touch disabled
+  - Preloader disabled
 
 ### Apple iOS 7.1.1 (iPad & iPhone)
 
