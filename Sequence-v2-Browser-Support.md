@@ -17,7 +17,7 @@ Sequence v2 has been tested and is working on the following platforms and browse
 | **Apple iOS 7.1.1 (iPad & iPhone)**|             |                |             |
 | Apple Safari                       | ✓           | 2.0.0-alpha.3  | 06/24/2014  |
 | Google Chrome 35                   | ✓           | 2.0.0-alpha.3  | 06/24/2014  |
-| ** Android 4.4.2 (Nexus 7)**       |             |                |             |
+| **Android 4.4.2 (Nexus 7)**        |             |                |             |
 | Firefox 23                         | ✓           | 2.0.0-alpha.3  | 06/24/2014  |
 | Google Chrome 33                   | ✓           | 2.0.0-alpha.3  | 06/24/2014  |
 
