@@ -1,4 +1,8 @@
-The following websites use Sequence.js (feel free to add your own):
+The following websites use Sequence.js. Feel free to add your own.
+
+## Version 2
+
+## Version 1
 
 - http://www.sequencejs.com/
 - http://www.cyber-duck.co.uk/
