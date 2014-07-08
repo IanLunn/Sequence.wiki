@@ -24,8 +24,6 @@ npm install sequencejs
 
 ### Package Contents
 
-As well as containing the sequence.js library, the package also contains several pre-built themes that you can base your theme on or use for reference. These pre-built themes are also made available on the Sequence [theme store](http://sequencejs.com/) along with many more.
-
 Some directories and files in the package that you may want to familiarize yourself with:
 
 - `index.html`: The demo theme for Sequence
