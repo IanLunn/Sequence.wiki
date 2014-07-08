@@ -1,2 +1,2 @@
 **Sequence**  
-[GitHub @IanLunn](https://github.com/IanLunn/) | [Twitter @IanLunn](https://twitter.com/IanLunn/)
+[GitHub @IanLunn](https://github.com/IanLunn/) | [Twitter @IanLunn](https://twitter.com/IanLunn/) | [Support Sequence Development](https://github.com/IanLunn/Sequence/wiki/Support-Sequence-Development)
