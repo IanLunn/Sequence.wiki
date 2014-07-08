@@ -29,5 +29,3 @@
   - [Callbacks](https://github.com/IanLunn/Sequence/wiki/Documentation#callbacks)
   - [Methods](https://github.com/IanLunn/Sequence/wiki/Documentation#methods)
   - [Properties](https://github.com/IanLunn/Sequence/wiki/Documentation#properties)
-- [Using Grunt](https://github.com/IanLunn/Sequence/wiki/Documentation#using-grunt)
-- [Need Support?](https://github.com/IanLunn/Sequence/wiki/Documentation#need-support)
