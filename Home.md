@@ -4,7 +4,7 @@
   - [Download Sequence](https://github.com/IanLunn/Sequence/wiki/Documentation#download-sequence)
   - [Creating a Theme (Tutorial)](https://github.com/IanLunn/Sequence/wiki/Documentation#creating-a-theme)
   - [Animation](https://github.com/IanLunn/Sequence/wiki/Documentation#animation)
-  - [Browser Support and Fallback Mode](https://github.com/IanLunn/Sequence/wiki/Documentation#browser-support-and-fallback-mode)
+  - [Fallback Mode](https://github.com/IanLunn/Sequence/wiki/Documentation#browser-support-and-fallback-mode)
   - [Options](https://github.com/IanLunn/Sequence/wiki/Documentation#options)
   - [API](https://github.com/IanLunn/Sequence/wiki/Documentation#api)
 - [Browser Support](https://github.com/IanLunn/Sequence/wiki/Browser-Support)
