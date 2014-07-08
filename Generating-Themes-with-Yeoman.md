@@ -2,7 +2,9 @@
 
 [Yeoman](http://yeoman.io/) is a command line tool that quickly generates project templates for web and other technologies.
 
-The [Sequence Generator](https://github.com/IanLunn/generator-sequence) can be used to generate -- or "scaffold" as it is sometimes known in the Yeoman world -- a Sequence theme. The benefit of doing this is you don't need to go downloading multiple third-parties, the latest Sequence version, or set up a theme manually. Courtesy of Yeoman's functionality, the [Sequence Generator](https://github.com/IanLunn/generator-sequence) will do all of this for you, once you've answered some [simple questions](#sequence-generator-questions) about the type of Sequence theme you want to set up.
+The [Sequence Generator](https://github.com/IanLunn/generator-sequence) can be used to generate -- or "scaffold" as it is sometimes known in the Yeoman world -- a Sequence theme. The benefit of doing this is you don't need to download multiple third-parties, the latest Sequence version, or set up a theme manually. Courtesy of Yeoman's functionality, the [Sequence Generator](https://github.com/IanLunn/generator-sequence) will do all of this for you, once you've answered some [simple questions](#sequence-generator-questions) about the type of Sequence theme you want to set up.
+
+The Sequence Generator will set up your theme with an HTML file, CSS and SCSS folders, a README containing lots of useful information about working with your theme (this is good for both you starting work on the theme as well as anyone you may wish to distribute the theme to), and a Grunt file which provides an optional development environment for when you work on your theme.
 
 ## Install Yeoman
 
