@@ -366,7 +366,7 @@ Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-con
 
 #### Animating the Canvas
 
-By default, Sequence controls the animation of the canvas automatically via the `animateCanvas` [option](#animateCanvas) and the speed of animation via the `animateCanvasDuration` [option](#animateCanvasDuration).
+By default, Sequence controls the animation of the canvas automatically via the `animateCanvas` [option](#animatecanvas) and the speed of animation via the `animateCanvasDuration` [option](#animatecanvasduration).
 
 Note: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `sequence-`. For example, when step1 is active, the container will have the class of `sequence-step1`, and so on.
 
