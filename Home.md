@@ -1,4 +1,4 @@
-Welcome to the Sequence wiki!
+## Table of Contents
 
 - [Documentation](https://github.com/IanLunn/Sequence/wiki/Documentation)
 - [Browser Support](https://github.com/IanLunn/Sequence/wiki/Browser-Support)
