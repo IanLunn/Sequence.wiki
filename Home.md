@@ -4,7 +4,7 @@ Welcome to the Sequence wiki!
 
 1. [Download Sequence](https://github.com/IanLunn/Sequence/wiki/Documentation#download-sequence)
   - [Package Contents](https://github.com/IanLunn/Sequence/wiki/Documentation#package-contents)
-- [Creating a Theme (Quick Start)](https://github.com/IanLunn/Sequence/wiki/Documentation#creating-a-theme-quick-start)
+- [Creating a Theme (Tutorial)](https://github.com/IanLunn/Sequence/wiki/Documentation#creating-a-theme)
   1. [Add Sequence](https://github.com/IanLunn/Sequence/wiki/Documentation#add-sequence)
   - [Add HTML (Structure)](https://github.com/IanLunn/Sequence/wiki/Documentation#add-html-structure)
   - [Add Content](https://github.com/IanLunn/Sequence/wiki/Documentation#add-content)
