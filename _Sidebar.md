@@ -1,3 +1,4 @@
+## Documentation 
 1. [Download Sequence](https://github.com/IanLunn/Sequence/wiki/Documentation#download-sequence)
   - [Package Contents](https://github.com/IanLunn/Sequence/wiki/Documentation#package-contents)
 - [Creating a Theme (Tutorial)](https://github.com/IanLunn/Sequence/wiki/Documentation#creating-a-theme)
