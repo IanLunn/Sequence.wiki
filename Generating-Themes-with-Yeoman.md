@@ -4,7 +4,12 @@
 
 The [Sequence Generator](https://github.com/IanLunn/generator-sequence) can be used to generate -- or "scaffold" as it is sometimes known in the Yeoman world -- a Sequence theme. The benefit of doing this is you don't need to download multiple third-parties, the latest Sequence version, or set up a theme manually. Courtesy of Yeoman's functionality, the [Sequence Generator](https://github.com/IanLunn/generator-sequence) will do all of this for you, once you've answered some [simple questions](#sequence-generator-questions) about the type of Sequence theme you want to set up.
 
-The Sequence Generator will set up your theme with an HTML file, CSS and SCSS folders, a README containing lots of useful information about working with your theme (this is good for both you starting work on the theme as well as anyone you may wish to distribute the theme to), and a Grunt file which provides an optional development environment for when you work on your theme.
+The Sequence Generator will set up your theme with:
+
+- an HTML file where you can add content to your theme
+- CSS and SCSS folders/files
+- a README containing lots of useful information about working with your theme (this is good for both you starting work on the theme as well as anyone you may wish to distribute the theme to)
+- a Grunt file which provides an optional development environment that automates many tasks, such as SCSS processing, automatic browser refreshing and so on (see the generated README.md file for instructions on using this) 
 
 ## Install Yeoman
 
