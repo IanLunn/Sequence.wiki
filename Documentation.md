@@ -543,7 +543,7 @@ When the last step is active, if the `cycle` option is enabled (which it is be d
 
 Sequence aims to work fully in the latest versions of all major browsers that support CSS transitions and transforms, as well as older browsers that don't (Internet Explorer 7 - 9) via a fallback mode.
 
-Please see the complete [list of supported browsers](https://github.com/IanLunn/Sequence/wiki/Sequence-v2-Browser-Support).
+Please see the complete [list of supported browsers](https://github.com/IanLunn/Sequence/wiki/Browser-Support).
 
 In fallback mode, Sequence gives all steps a class of `animate-in` and will make each step `position: absolute`. When the user navigates between steps, the step's `left` position will be animated, the current step to `-100%` or `100%` (depending on the direction of navigation) and the next to `0` -- much like a traditional slider. This way, the user still gets to see all of the content available in your Sequence theme, just without so many fancy effects. In fallback mode, animation is controlled via JavaScript.
 
