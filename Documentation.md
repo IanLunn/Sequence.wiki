@@ -1,4 +1,4 @@
-** This is the Sequence v2 documentation. [For v1 please go here](http://www.sequencejs.com/developers/documentation/)**.
+**This is the Sequence v2 documentation. [For v1 please go here](http://www.sequencejs.com/developers/documentation/)**.
 
 ## Intro
 
