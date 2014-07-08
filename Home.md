@@ -9,8 +9,8 @@
   - [API](https://github.com/IanLunn/Sequence/wiki/Documentation#api)
 - [Browser Support](https://github.com/IanLunn/Sequence/wiki/Browser-Support)
 - [Using Grunt](https://github.com/IanLunn/Sequence/wiki/Using-Grunt)
-- [Theme Guidelines](https://github.com/IanLunn/Sequence/wiki/Theme-Guidelines)
-- Generating Themes with Yeoman
+- [Theme Author Guidelines](https://github.com/IanLunn/Sequence/wiki/Theme-Author-Guidelines)
+- [Generating Themes with Yeoman](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman)
 - [Showcase](https://github.com/IanLunn/Sequence/wiki/Showcase)
 
 ## Need Support?
