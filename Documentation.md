@@ -38,14 +38,14 @@ Some directories and files in the package that you may want to familiarize yours
 
 Creating a theme consists of [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page, [adding your content](#add-content), and then animating the transitions between your content via CSS transitions.
 
-The following is a mini-tutorial that will set up a basic theme that you can build upon. This theme is included in the Sequence download package under `themes/basic` if you'd rather just reference it than follow along.
+The following is a mini-tutorial that will set up a basic theme that you can build upon.
 
 ### Add Sequence
 
 Place a link to Sequence, its third-party files, and the theme options file just before the `</body>` element of your page:
 ```html
-<script src="scripts/third-party/imagesloaded.pkgd.min.js"></script>
-<script src="scripts/third-party/hammer.min.js"></script>
+<script src="scripts/imagesloaded.pkgd.min.js"></script>
+<script src="scripts/hammer.min.js"></script>
 <script src="scripts/sequence.min.js"></script>
 <script src="scripts/sequence-theme.basic.js"></script>
 ```
