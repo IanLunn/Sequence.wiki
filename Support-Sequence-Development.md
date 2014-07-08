@@ -1,5 +1,3 @@
-## Support Sequence Development
-
 To support the future development of Sequence and other open source projects created by [Ian Lunn](https://github.com/IanLunn), please consider making a contribution.
 
 Your contribution is not-for-profit (or beer!), and will allow Ian to spend a little less time on client projects and more time supporting and creating open source software.
