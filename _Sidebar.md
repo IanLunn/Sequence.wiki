@@ -44,6 +44,10 @@
   - [Theme Checklist](https://github.com/IanLunn/Sequence/wiki/Theme-Author-Guidelines#theme-checklist)
 
 - [Generating Themes with Yeoman](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman)
+  - [What is Yeoman?](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman#what-is-yeoman)
+  - [Install Yeoman](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman#install-yeoman)
+  - [Install Sequence Generator](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman#install-sequence-generator)
+  - [Sequence Generator Questions](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman#sequence-generator-questions)
 
 - [Showcase](https://github.com/IanLunn/Sequence/wiki/Showcase)
   - [Version 2](https://github.com/IanLunn/Sequence/wiki/Showcase#version-2)
