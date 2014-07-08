@@ -1,0 +1,1 @@
+This is where Sequence v2's documentation will live. For now, see [v1's documentation](http://www.sequencejs.com/developers/documentation/).
