@@ -30,18 +30,12 @@ As well as containing the sequence.js library, the package also contains several
 
 Some directories and files in the package that you may want to familiarize yourself with:
 
+- `index.html`: The demo theme for Sequence
 - scripts:
   - `sequence.js`: Production ready, unminified version of Sequence
   - `sequence.min.js`: Production ready, minified version of Sequence
 - src:
   - `sequence.js`: Development version of Sequence
-- themes:
-  - Basic - A basic slider that moves side to side
-  - Modern Slide In - A minimalist theme for showcasing products
-  - Pop Slide - A colourful slider with highlighted pagination
-  - Cube X - A basic 3D cube that spins on the X axis
-  - Test Theme - Used for Testing Sequence.js and its API
-  - Multiple Test Theme - A theme to test multiple instances of Sequence
 - `Gruntfile.js`: Provides a production environment. See [Using Grunt](#using-grunt)
 
 ## Creating a Theme (Quick Start)
