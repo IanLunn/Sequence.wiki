@@ -38,7 +38,7 @@ Some directories and files in the package that you may want to familiarize yours
   - `sequence.js`: Development version of Sequence
 - `Gruntfile.js`: Provides a production environment. See [Using Grunt](#using-grunt)
 
-## Creating a Theme (Quick Start)
+## Creating a Theme
 
 Creating a theme consists of [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page, [adding your content](#add-content), and then animating the transitions between your content via CSS transitions.
 
