@@ -6,8 +6,6 @@ Sequence allows you to create your own unique, animated themes for sliders, pres
 
 The documentation will guide you through the process of creating your own Sequence from scratch, but if you'd rather just choose a theme that you can easily customize and add your own content to, visit the Sequence [theme store](http://sequencejs.com/) for pre-built [free](http://www.sequencejs.com/themes/category/free/) and [premium themes](http://www.sequencejs.com/themes/category/premium/). Should you wish to modify the animations of a theme, head to [Animation](#animation).
 
-At any point in the documentation, if you [need support](#need-support), we'll do everything we can to help.
-
 ## Download Sequence
 
 - [Download Sequence](https://github.com/IanLunn/Sequence/archive/v2.zip)
