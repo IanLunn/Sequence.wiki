@@ -356,14 +356,6 @@ These are the very basics of how to begin animating with Sequence. We can add as
 
 To create some truly impressive and unique animated applications, keep reading to discover how Sequence works and how you can make best use of it, or if you'd rather, go take a look at some of Sequence's [pre-built themes](http://sequencejs.com/) for inspiration.
 
-#### Generating Themes with Yeoman
-
-Sequence has a Yeoman available that allows for the quick setup of basic themes, that you can then build upon to create your own unique theme.
-
-Head over to the [generator-sequence project](https://github.com/IanLunn/generator-sequence) for more information.
-
-TODO: This section will be updated in the future with more info.
-
 ### Animation
 
 Creating super cool animations is why we're really here, so let's get to it!
