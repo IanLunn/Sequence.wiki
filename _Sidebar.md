@@ -32,11 +32,19 @@
     - [Properties](https://github.com/IanLunn/Sequence/wiki/Documentation#properties)
 
 - [Browser Support](https://github.com/IanLunn/Sequence/wiki/Browser-Support)
+  - [Detailed Browser Testing List](https://github.com/IanLunn/Sequence/wiki/Browser-Support#detailed-browser-testing-list)
 
 - [Using Grunt](https://github.com/IanLunn/Sequence/wiki/Using-Grunt)
+  - [`grunt`](https://github.com/IanLunn/Sequence/wiki/Using-Grunt#grunt)
+  - [`grunt run`](https://github.com/IanLunn/Sequence/wiki/Using-Grunt#grunt-run)
+  - [`grunt jshint`](https://github.com/IanLunn/Sequence/wiki/Using-Grunt#grunt-jshint)
 
 - [Theme Author Guidelines](https://github.com/IanLunn/Sequence/wiki/Theme-Author-Guidelines)
+  - [File Name and Structure Conventions](https://github.com/IanLunn/Sequence/wiki/Theme-Author-Guidelines#file-name-and-structure-conventions)
+  - [Theme Checklist](https://github.com/IanLunn/Sequence/wiki/Theme-Author-Guidelines#theme-checklist)
 
 - [Generating Themes with Yeoman](https://github.com/IanLunn/Sequence/wiki/Generating-Themes-with-Yeoman)
 
 - [Showcase](https://github.com/IanLunn/Sequence/wiki/Showcase)
+  - [Version 2](https://github.com/IanLunn/Sequence/wiki/Showcase#version-2)
+  - [Version 1](https://github.com/IanLunn/Sequence/wiki/Showcase#version-1)
