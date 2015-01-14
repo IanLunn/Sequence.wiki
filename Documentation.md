@@ -96,7 +96,7 @@ It is possible to place multiple instances of Sequence on the same page, like so
 
 Here the page will have two instances of Sequence, one attached to `<div id="sequence1"></div>`, the other `<div id="sequence2"></div>`.
 
-Tip: When Sequence is initiated, it is given a class of `sequence-active`. You may like to use this class to override styles originally applied in case JavaScript is disbaled in the browser.
+Tip: When Sequence is initiated, it is given a class of `seq-active`. You may like to use this class to override styles originally applied in case JavaScript is disbaled in the browser.
 
 ### Add HTML (Structure)
 
@@ -104,8 +104,8 @@ Wherever you'd like Sequence to appear on your page, add Sequence’s simple HTM
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
       <li>
           <!-- Step 1 content here -->
       </li>
@@ -123,8 +123,8 @@ Wherever you'd like Sequence to appear on your page, add Sequence’s simple HTM
 Sequence's HTML structure consists of:
 
 - A container (any element with an unique ID of your choosing)
-- A screen (any element with the class of `sequence-screen`)
-- A canvas (any element with the class of `sequence-canvas`)
+- A screen (any element with the class of `seq-screen`)
+- A canvas (any element with the class of `seq-canvas`)
 - Steps, which hold your content (think of these as slides -- we just like the name *steps* better because they do a whole lot more than just slide!)
 
 The container is useful for the following:
@@ -150,8 +150,8 @@ In the code example above, we've used an unordered list `<ul>` for the canvas an
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <section class="sequence-canvas">
+  <div class="seq-screen">
+    <section class="seq-canvas">
       <article>
           <!-- Step 1 content here -->
       </article>
@@ -166,7 +166,7 @@ In the code example above, we've used an unordered list `<ul>` for the canvas an
 </div>
 ```
 
-Sequence knows the canvas is whichever element you give the `sequence-canvas` and the steps are the canvas' immediate descendants, in this case, the `<article>` elements.
+Sequence knows the canvas is whichever element you give the `seq-canvas` and the steps are the canvas' immediate descendants, in this case, the `<article>` elements.
 
 You can layout your steps however you please. Unless you decide to disable the animateCanvas feature in [options](#animateCanvas), Sequence will automatically animate the screen and canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a 3D cube, in a random order, and so on -- and Sequence will move its screen and canvas accordingly so the active step always appears in the container. We'll look at laying out and [animating the canvas](#animating-the-canvas) later.
 
@@ -188,8 +188,8 @@ To add content to a step, simply place HTML within each step element:
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
       <li>
         <h2>Powered by Sequence.js</h2>
         <h3>The open-source CSS animation framework</h3>
@@ -217,8 +217,8 @@ In a small percentage of browsers, JavaScript may be disabled which is the techn
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
       <li class="animate-in">
         <h2>Powered by Sequence.js</h2>
         <h3>The open-source CSS animation framework</h3>
@@ -264,9 +264,9 @@ In the CSS file, add the following and save it:
 }
 
 /* Reset */
-#sequence .sequence-screen,
-#sequence .sequence-canvas,
-#sequence .sequence-canvas > * {
+#sequence .seq-screen,
+#sequence .seq-canvas,
+#sequence .seq-canvas > * {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -274,7 +274,7 @@ In the CSS file, add the following and save it:
 
 /* Make the canvas the same dimensions as the container and prevent lines from
    wrapping so each step can sit side-by-side */
-#sequence .sequence-canvas {
+#sequence .seq-canvas {
   position: absolute;
   height: 100%;
   width: 100%;
@@ -282,7 +282,7 @@ In the CSS file, add the following and save it:
 }
 
 /* Make the steps the same size as the container and sit side-by-side */
-#sequence .sequence-canvas > * {
+#sequence .seq-canvas > * {
   display: inline-block;
   vertical-align: top;
   width: 100%;
@@ -368,69 +368,69 @@ Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-con
 
 By default, Sequence controls the animation of the canvas automatically via the `animateCanvas` [option](#animatecanvas) and the speed of animation via the `animateCanvasDuration` [option](#animatecanvasduration).
 
-Note: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `sequence-`. For example, when step1 is active, the container will have the class of `sequence-step1`, and so on.
+Note: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `seq-`. For example, when step1 is active, the container will have the class of `seq-step1`, and so on.
 
 Regardless of how you position steps, Sequence will find the offsetLeft and offsetTop (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then use these values to move the canvas so the current step is always shown within the container. Simply lay out steps as you wish -- using the CSS you are used to -- and Sequence will animate to an active step as necessary.
 
 There is one special condition to the above. A step should not be given a `transform` property via CSS. The `transform` property should instead be specified as [data attributes](#using-data-attributes-to-transform-steps) applied to the step's HTML element. This is to work around current browser limitations.
 
-**Browser Support**: The latest versions of all major desktop browsers support 2D transforms. However, Internet Explorer versions 11 and below do not support the CSS property `transform-style: preserve-3d`. Should you use Sequence's 3D via the data-attributes `data-sequence-z`, `data-sequence-rotate-x`, and `data-sequence-rotate-y`, Sequence will cause these browsers to go into [fallback mode](#browser-support-and-fallback-mode).
+**Browser Support**: The latest versions of all major desktop browsers support 2D transforms. However, Internet Explorer versions 11 and below do not support the CSS property `transform-style: preserve-3d`. Should you use Sequence's 3D via the data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y`, Sequence will cause these browsers to go into [fallback mode](#browser-support-and-fallback-mode).
 
 ##### Using Data Attributes to Transform Steps
 
 The following shows a step element with transforms applied to it via data-attributes:
 
 ```html
-<li data-sequence-x="100" data-sequence-rotate-y="45" data-sequence-scale="2">
+<li data-seq-x="100" data-seq-rotate-y="45" data-seq-scale="2">
   <!-- Step content here -->
 </li>
 ```
 
 The above code example will translate (move) the step along the X axis by 100px, rotate it on the Y axis (in 3D space) by 45 degrees, and scale it by 2 (doubling its size). When Sequence navigates to this step, the canvas is given the CSS properties `transform: translateX(-100px) translateZ(0) rotateY(-45deg)` and the screen `transform: translateZ(0) scale(.5)`, causing the step to perfectly fit within the container.
 
-Note: although we didn't specify a `data-sequence-z` attribute above, it is nonetheless applied with a value of `0` to cause a browser to use hardware acceleration for its animations.
+Note: although we didn't specify a `data-seq-z` attribute above, it is nonetheless applied with a value of `0` to cause a browser to use hardware acceleration for its animations.
 
 A value doesn't require a unit identifier as translations are expected to represent pixels and rotations degrees.
 
 The following data attributes can be used to transform a step:
 
-###### `data-sequence-x`
+###### `data-seq-x`
 
 Translates (moves) the step by the given amount of pixels along the X axis (in 2D space, up-and-down).
 
 Equivalent of CSS property: `transform: translateX()`.
 
-###### `data-sequence-y`
+###### `data-seq-y`
 
 Translates (moves) the step by the given amount of pixels along the Y axis (in 2D space, side-to-side).
 
 Equivalent of CSS property: `transform: translateY()`.
 
-###### `data-sequence-z`
+###### `data-seq-z`
 
 Translates (moves) the step by the given amount of pixels along the Z axis (in 3D space, away and toward the user's eye).
 
 Equivalent of CSS property: `transform: translateZ()`.
 
-###### `data-sequence-rotate`
+###### `data-seq-rotate`
 
 Rotates the step clockwise around its origin (as specified by a `transform-origin` property) by the specified amount of degrees.
 
 Equivalent of CSS property: `transform: rotateZ()`.
 
-###### `data-sequence-rotate-x`
+###### `data-seq-rotate-x`
 
 Rotates the step clockwise around its origin (as specified by a `transform-origin` property) on the X axis in 3D space.
 
 Equivalent of CSS property: `transform: rotateX()`.
 
-###### `data-sequence-rotate-y`
+###### `data-seq-rotate-y`
 
 Rotates the step clockwise around its origin (as specified by a `transform-origin` property) on the Y axis in 3D space.
 
 Equivalent of CSS property: `transform: rotateY()`.
 
-###### `data-sequence-scale`
+###### `data-seq-scale`
 
 Specifies a 2D scaling operation.
 
@@ -442,8 +442,8 @@ Here we have a basic structure for a Sequence theme which we created in the mini
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
       <li class="animate-in">
         <h2>Powered by Sequence.js</h2>
         <h3>The open-source CSS animation framework</h3>
@@ -502,8 +502,8 @@ When a step is in its `animate-in` position, eventually it will need to be anima
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
       <li class="animate-out" style="z-index: 2;">
         <h2>Powered by Sequence.js</h2>
         <h3>The open-source CSS animation framework</h3>
@@ -535,13 +535,13 @@ Please see the complete [list of supported browsers](https://github.com/IanLunn/
 
 In fallback mode, Sequence gives all steps a class of `animate-in` and will make each step `position: absolute`. When the user navigates between steps, the step's `left` position will be animated, the current step to `-100%` or `100%` (depending on the direction of navigation) and the next to `0` -- much like a traditional slider. This way, the user still gets to see all of the content available in your Sequence theme, just without so many fancy effects. In fallback mode, animation is controlled via JavaScript.
 
-When in fallback mode, the Sequence container is given a class of `sequence-fallback` to allow you to change styles for a fallback theme accordingly and HTML structure is given the following styles via JavaScript:
+When in fallback mode, the Sequence container is given a class of `seq-fallback` to allow you to change styles for a fallback theme accordingly and HTML structure is given the following styles via JavaScript:
 
 ```html
 <div id="sequence">
 
-  <div class="sequence-screen" style="overflow: hidden; width: 100%; height: 100%;">
-    <ul class="sequence-canvas" style="width: 100%; height: 100%;">
+  <div class="seq-screen" style="overflow: hidden; width: 100%; height: 100%;">
+    <ul class="seq-canvas" style="width: 100%; height: 100%;">
       <li style="position: absolute; width: 100%; height: 100%;">
         <!-- Step 1 content here -->
       </li>
@@ -560,7 +560,7 @@ Please see browser support for each individual property on [caniuse.com](http://
 
 ### 3D Support
 
-Internet Explorer versions 10 and 11 support transitions and 2D transforms but they do not fully support 3D transforms. When [animating the canvas](#animating-the-canvas) by using 3D related data-attributes `data-sequence-z`, `data-sequence-rotate-x`, and `data-sequence-rotate-y` these browsers will rely on fallback mode as well.
+Internet Explorer versions 10 and 11 support transitions and 2D transforms but they do not fully support 3D transforms. When [animating the canvas](#animating-the-canvas) by using 3D related data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y` these browsers will rely on fallback mode as well.
 
 The [`require3d` option](#require3d) will determine whether a theme requires the browser to support 3D transforms automatically based on the use of the above mentioned data attributes. Should you need to override this or force Internet Explorer 10 and 11 into fallback mode due to using 3D transforms elsewhere, you can set `require3d` to `true` or `false`.
 
@@ -719,7 +719,7 @@ To workaround this bug, Sequence uses feature detection to determine if the bug 
 
 Canvas animation causes Sequence to automatically animate the canvas element to show the next step. Automatic animation consists of finding the next step's position and then directly animating to it.
 
-If you'd like to customize how the canvas animates, set `animateCanvas` to `false`. Regardless of the `animateCanvas` option, the Sequence element is given a class representing the current step being viewed. `sequence-step1`, `sequence-step2`, and so on. These classes allow you to control canvas animation manually.
+If you'd like to customize how the canvas animates, set `animateCanvas` to `false`. Regardless of the `animateCanvas` option, the Sequence element is given a class representing the current step being viewed. `seq-step1`, `seq-step2`, and so on. These classes allow you to control canvas animation manually.
 
 **Browser Support**: In modern browsers, animation is powered by CSS transitions and JavaScript in non-supporting browsers.
 
@@ -845,7 +845,7 @@ Multiples of the same user interface type can be used, if you wish to have a nex
 When using multiple instances of Sequence, note that user interface elements by default will control all Sequence instances. A next button for example will control every instance of Sequence on the page. Should you wish to have an UI element only control one instance of Sequence, please use a `rel` attribute on the UI element, with a value the same as the `id` for the Sequence instance you want the UI element to control. For example:
 
 ```html
-<div rel="sequence1" class="sequence-next">Next →</div>
+<div rel="sequence1" class="seq-next">Next →</div>
 
 <div id="sequence1">
   <!-- additional code removed for brevity -->
@@ -862,10 +862,10 @@ In the above code example, we have two instances of Sequence on the page. With a
 
 Next and previous buttons allow the user to navigate between steps.
 
-By default, these buttons are enabled, however, Sequence doesn't automatically add these elements so the necessary HTML must be added to the page. For example, a next button can be added using the default class `sequence-next`, like so:
+By default, these buttons are enabled, however, Sequence doesn't automatically add these elements so the necessary HTML must be added to the page. For example, a next button can be added using the default class `seq-next`, like so:
 
 ```html
-<div class="sequence-next">Next →</div>
+<div class="seq-next">Next →</div>
 ```
 
 Any element can be used as a next/previous button, as long as it is given the specified selector and is clickable.
@@ -878,10 +878,10 @@ Any element can be used as a next/previous button, as long as it is given the sp
 Defines a button that when clicked, causes the current step to animate out and the next to animate in.
 
 ```html
-<div class="sequence-next">Next</div>
+<div class="seq-next">Next</div>
 ```
 
-- `true`: Use a next button with the default CSS selector (`.sequence-next`)
+- `true`: Use a next button with the default CSS selector (`.seq-next`)
 - `false`: Don't use a next button
 - class/ID selector: Use a next button but change the default selector to a class/ID selector of you liking
 
@@ -895,10 +895,10 @@ Note: the button must be added to the HTML manually.
 Defines a button that when clicked, causes the current step to animate out and the previous to animate in.
 
 ```html
-<div class="sequence-prev">Previous</div>
+<div class="seq-prev">Previous</div>
 ```
 
-- `true`: Use a previous button with the default CSS selector (`.sequence-prev`)
+- `true`: Use a previous button with the default CSS selector (`.seq-prev`)
 - `false`: Don't use a previous button
 - class/ID selector: Use a previous button but change the default selector to a class/ID selector of you liking
 
@@ -908,10 +908,10 @@ Note: the button must be added to the HTML manually.
 
 Sequence's pause options apply when `autoPlay` is set to `true`. Pausing Sequence will prevent `autoPlay` from continuing, until it is unpaused again. Pause and unpause can be manipulated via the [API](#api).
 
-As with next/previous buttons, by default, the pause buttons is enabled, however, Sequence doesn't automatically add the element so the necessary pause button HTML must be added to the page. For example, a pause button can be added using the default class `sequence-pause`, like so:
+As with next/previous buttons, by default, the pause buttons is enabled, however, Sequence doesn't automatically add the element so the necessary pause button HTML must be added to the page. For example, a pause button can be added using the default class `seq-pause`, like so:
 
 ```html
-<div class="sequence-pause">||</div>
+<div class="seq-pause">||</div>
 ```
 
 Any element can be used as a pause button, as long as it is given the specified selector and is clickable.
@@ -926,7 +926,7 @@ Note: Sequence can either be soft paused or hard paused. Soft pause is used inte
 
 Defines a button that when clicked, pauses the autoPlay feature.
 
-- `true`: Use a pause button with the default CSS selector (`.sequence-pause`)
+- `true`: Use a pause button with the default CSS selector (`.seq-pause`)
 - `false`: Don't use a pause button
 - class/ID selector: Use a pause button but change the default selector to a class/ID selector of you liking
 
@@ -961,10 +961,10 @@ Pagination allows for a list of links that represents each step within Sequence.
 - Type: true/false or a class/ID selector
 - Default: `true`
 
-Pagination associates immediate descendant elements within the pagination selector (`.sequence-pagination` by default) to each Sequence step. If `pagination` is `true`, the following HTML can be included in your document to act as pagination:
+Pagination associates immediate descendant elements within the pagination selector (`.seq-pagination` by default) to each Sequence step. If `pagination` is `true`, the following HTML can be included in your document to act as pagination:
 
 ```html
-<ul class="sequence-pagination">
+<ul class="seq-pagination">
   <li>Step 1</li>
   <li>Step 2</li>
   <li>Step 3</li>
@@ -976,7 +976,7 @@ When the first `<li>` element is clicked, Sequence will navigate to its first st
 The pagination and its immediate descendants can consist of any element(s). So, if you'd prefer, you could use `<div>` and `<button>` elements instead of `<ul>` and `<li>` elements, like so:
 
 ```html
-<div class="sequence-pagination">
+<div class="seq-pagination">
   <button>Step 1</button>
   <button>Step 2</button>
   <button>Step 3</button>
@@ -985,14 +985,14 @@ The pagination and its immediate descendants can consist of any element(s). So, 
 
 The immediate descendants can also have child elements of their own. These additional elements do not affect how the pagination works.
 
-When a Sequence step is navigated to (via any navigation method, such as clicking pagination links, pressing a keyboard key etc), the associated pagination link will be given a class of `sequence-current`, so you can style the current pagination link as you wish:
+When a Sequence step is navigated to (via any navigation method, such as clicking pagination links, pressing a keyboard key etc), the associated pagination link will be given a class of `seq-current`, so you can style the current pagination link as you wish:
 
 HTML:
 
 ```html
-<ul class="sequence-pagination">
+<ul class="seq-pagination">
   <li>Step 1</li>
-  <li class="sequence-current">Step 2</li>
+  <li class="seq-current">Step 2</li>
   <li>Step 3</li>
 </ul>
 ```
@@ -1000,12 +1000,12 @@ HTML:
 CSS:
 
 ```css
-.sequence-pagination .sequence-current {
+.seq-pagination .seq-current {
   font-weight: bold;
 }
 ```
 
-- `true`: Use pagination with the default CSS selector (`.sequence-pagination`)
+- `true`: Use pagination with the default CSS selector (`.seq-pagination`)
 - `false`: Don't use pagination
 - class/ID selector: Use pagination but change the default selector to a class/ID selector of you liking
 
@@ -1024,11 +1024,11 @@ Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/im
 - Type: true/false or a class/ID selector
 - Default: `false`
 
-- `true`: Append the default preloader element with the CSS selector (`.sequence-preloader`) to the Sequence element, and add the preloader styles to `<head></head>`
+- `true`: Append the default preloader element with the CSS selector (`.seq-preloader`) to the Sequence element, and add the preloader styles to `<head></head>`
 - `false`: Don't use a preloader
 - class/ID selector: Use a preloader but change the default selector to a class/ID selector of you liking
 
-When the preloader is being used, the Sequence element is give a class of `sequence-preloading` during the preloading phase, then `sequence-preloaded` when preloading is complete.
+When the preloader is being used, the Sequence element is give a class of `seq-preloading` during the preloading phase, then `seq-preloaded` when preloading is complete.
 
 Note: when using the default preloader, default styles are also applied. These styles can be overwritten via CSS (except for the animation wich is driven by SVG) . If you'd like a more unique preloader, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please.
 
@@ -1037,7 +1037,7 @@ If using `preloader: true`, and the browser supports SVG, the following preloadi
 HTML:
 
 ```html
-<div class="sequence-preloader">
+<div class="seq-preloader">
     <svg class="preload" xmlns="http://www.w3.org/2000/svg">
       <circle class="circle" cx="6" cy="6" r="6" opacity="0">
         <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite" />
@@ -1068,7 +1068,7 @@ If Using `preloader: true`, the following CSS is added to layout the preloader:
 
 CSS:
 ```css
-  .sequence-preloader {
+  .seq-preloader {
     position: absolute;
     top: 0;
     right: 0;
@@ -1079,7 +1079,7 @@ CSS:
     width: 100%;
   }
 
-  .sequence-preloader .preload .circle {
+  .seq-preloader .preload .circle {
     position: relative;
     top: -50%;
     display: inline-block;
@@ -1247,7 +1247,7 @@ The Hammer events used by Sequence are `dragleft dragright release`.
 
 ### Hash Tags
 
-When enabled, the hash tag options will append a hash tag to a page's URL, reflecting the currently active slide's `id` or `data-sequence-hashtag` attribute.
+When enabled, the hash tag options will append a hash tag to a page's URL, reflecting the currently active slide's `id` or `data-seq-hashtag` attribute.
 
 Note: The hashTags options make use of a "hash bang", a hash followed by an exclamation point `#!`. This is to prevent the browser from jumping when the URL is changed.
 
@@ -1265,8 +1265,8 @@ In the following example, when `hashTags` is enabled and the second step becomes
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
       <li id="intro">
         <h2>Built using Sequence.js</h2>
       </li>
@@ -1284,16 +1284,16 @@ In the following example, when `hashTags` is enabled and the second step becomes
 - Default: `false`
 - Dependencies: `hashTags: true`
 
-- `true`: the hash tag name, will not be taken from the step's `id` attribute but instead a data attribute called `data-sequence-hashtag`.
+- `true`: the hash tag name, will not be taken from the step's `id` attribute but instead a data attribute called `data-seq-hashtag`.
 - `false`: Use the `id` attribute instead of the data attribute.
 
 In the following example, when `hashTags` and `hashDataAttribute` are true, and the first step becomes active, the URL will be changed to end with the hash tag `#!superAwesome`.
 
 ```html
 <div id="sequence">
-  <div class="sequence-screen">
-    <ul class="sequence-canvas">
-      <li id="intro" data-sequence-hashtag="superAwesome">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
+      <li id="intro" data-seq-hashtag="superAwesome">
         <h2>Built using Sequence.js</h2>
       </li>
     </ul>
