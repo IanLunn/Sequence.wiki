@@ -1536,6 +1536,50 @@ Note: even if `autoPlay` is disabled in the options, autoPlay can still later be
 
 Remove Sequence from the element it is attached to and stop all Sequence functionality.
 
+#### `_utils`
+
+`_utils` (utilities) are cross browser helper functions that may be useful in custom theme code.
+
+The following functions are available under the `_utils` property:
+
+##### `addClass(elements, name)`
+
+Cross browser function for adding classes to elements.
+
+Arguments:
+
+- `elements` - an HTML object
+- `name` - the class name you'd like to add to the element
+
+##### `removeClass(elements, name)`
+
+Cross browser function for removing classes from elements
+
+Arguments:
+
+- `elements` - an HTML object
+- `name` - the class name you'd like to remove from the element
+
+##### `addEvent(element, eventName, handler)`
+
+Cross browser function for adding events
+
+Arguments:
+
+- `element` - an HTML object
+- `eventName` - the name of the event, for example `"click"`
+- `handler` - the function to execute when the event occurs
+
+##### `removeEvent(element, eventName, handler)`
+
+Cross browser function for removing events
+
+Arguments:
+
+- `element` - an HTML object
+- `eventName` - the name of the event, for example `"click"`
+- `handler` - the handler to remove
+
 ### Properties
 
 Properties can be used to get certain information about the state of Sequence, for example, the ID of the current step.
@@ -1628,7 +1672,7 @@ Returns an array containing the HTML elements currently being animated by Sequen
 
 Returns an object containing the Hammer event when the `swipeNavigation` option is enabled.
 
-#### `inFallbackMode`
+#### `isFallbackMode`
 
 - Type: True/False
 
