@@ -1210,7 +1210,7 @@ Whether to allow the user to navigate between steps by swiping left and right on
 #### `swipeEvents`
 
 - Type: An object or false
-- Default: `{left: "prev", right: "next", up: false, down: false}`**
+- Default: `{left: function(sequence) {sequence.next();}, right: function(sequence) {sequence.prev();}}`**
 
 The public Sequence method that should occur when the user swipes in a particular direction.
 
@@ -1219,31 +1219,25 @@ By default the `swipeEvents` option is the following object:
 ```javascript
 swipeEvents: {
   left: function(sequence) {sequence.prev()},
-  right: function(sequence) {sequence.next()},
-  up: false,
-  down: false
+  right: function(sequence) {sequence.next()}
 },
 ```
 
 When the user swipes left, the Sequence event `self.prev()` is initiated. `self.next()` is initiated when the user swipes right.
 
-- object: An object containing `left`, `right`, `up`, and `down` properties that have a related public method to executed when the user swipes in one of those directions
+- object: An object containing `left` and `right` properties that have a related public method to executed when the user swipes in one of those directions
 - `false`: No swipe events
 
 #### `swipeHammerOptions`
 
 - Type: An object
-- Default: `{preventMouse: true, dragMinDistance: 10, stopBrowserBehavior: false}`
+- Default: `{}`
 
-Options to be used in the third-party Hammer.js library that powers touch functionality. See the [Hammer.js Wiki](https://github.com/EightMedia/hammer.js/wiki/Getting-Started#gesture-options) for a complete list of options.
+Options to be used in the third-party Hammer.js library that powers touch functionality. See the [Hammer.js Wiki](http://hammerjs.github.io/recognizer-swipe/) for a complete list of options.
 
-Default options:
+Sequence relies on Hammer's default Swipe recognizer options.
 
-- `preventMouse` is enabled to stop a mouse cursor from triggering touch events on a desktop computer
-- `dragMinDistance` is set to 10. This is minimum drag distance the user must swipe prior to a swipe function being executed
-- `stopBrowserBehavior` set to `false` will allow the user to select text within a Hammer enabled Sequence element.
-
-The Hammer events used by Sequence are `dragleft dragright release`.
+The Hammer event used by Sequence is `swipe`.
 
 ### Hash Tags
 
