@@ -1210,7 +1210,7 @@ Whether to allow the user to navigate between steps by swiping left and right on
 #### `swipeEvents`
 
 - Type: An object or false
-- Default: `{left: function(sequence) {sequence.next();}, right: function(sequence) {sequence.prev();}}`**
+- Default: `{left: function(sequence) {sequence.next();}, right: function(sequence) {sequence.prev();}}`
 
 The public Sequence method that should occur when the user swipes in a particular direction.
 
@@ -1233,7 +1233,7 @@ When the user swipes left, the Sequence event `self.prev()` is initiated. `self.
 - Type: An object
 - Default: `{}`
 
-Options to be used in the third-party Hammer.js library that powers touch functionality. See the [Hammer.js Wiki](http://hammerjs.github.io/recognizer-swipe/) for a complete list of options.
+Options to be used in the third-party Hammer.js library that powers touch functionality. See the [Hammer.js Swipe Options](http://hammerjs.github.io/recognizer-swipe/) for a complete list of options.
 
 Sequence relies on Hammer's default Swipe recognizer options.
 
