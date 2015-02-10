@@ -193,15 +193,15 @@ To add content to a step, simply place HTML within each step element:
     <ul class="seq-canvas">
       <li>
         <h2 data-seq>Powered by Sequence.js</h2>
-        <h3>The open-source CSS animation framework</h3>
+        <h3 data-seq>The open-source CSS animation framework</h3>
       </li>
       <li>
         <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
       </li>
       <li>
         <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-        <h3>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
       </li>
     </ul>
   </div>
