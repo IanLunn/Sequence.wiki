@@ -6,7 +6,7 @@
     1. [Add Sequence](https://github.com/IanLunn/Sequence/wiki/Documentation#add-sequence)
     - [Add HTML (Structure)](https://github.com/IanLunn/Sequence/wiki/Documentation#add-html-structure)
     - [Add Content](https://github.com/IanLunn/Sequence/wiki/Documentation#add-content)
-    - [Setup a No-JavaScript Fallback](https://github.com/IanLunn/Sequence/wiki/Documentation#setup-a-no-javascript-fallback)
+    - [Watch Elements](https://github.com/IanLunn/Sequence/wiki/Documentation#watch-elements)
     - [Add CSS](https://github.com/IanLunn/Sequence/wiki/Documentation#add-css)
   - [Animation](https://github.com/IanLunn/Sequence/wiki/Documentation#animation)
     - [Animating the Canvas](https://github.com/IanLunn/Sequence/wiki/Documentation#animating-the-canvas)
