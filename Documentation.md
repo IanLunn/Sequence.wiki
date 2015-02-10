@@ -54,14 +54,9 @@ Place a link to Sequence, its third-party files, and the theme options file just
 <script src="scripts/sequence-theme.basic.js"></script>
 ```
 
-**Note #1**: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's preloader and touch features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).
+**Note #1**: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's [preloader](#preloader) and [touch](#touch-swipe) features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).
 
 **Note #2**: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
-
-Third-party files are optional and provide Sequence with the following functionality:
-
-- imagesLoaded: [Image preloading](http://imagesloaded.desandro.com/) when Sequence's `preloader` option is enabled
-- hammer: [Touch support](http://hammerjs.github.io/getting-started/)
 
 After the references to the files you just added, initiate an instance of Sequence like so:
 
@@ -197,21 +192,23 @@ To add content to a step, simply place HTML within each step element:
   <div class="seq-screen">
     <ul class="seq-canvas">
       <li>
-        <h2>Powered by Sequence.js</h2>
-        <h3>The open-source CSS animation framework</h3>
+        <h2 data-seq>Powered by Sequence.js</h2>
+        <h3 data-seq>The open-source CSS animation framework</h3>
       </li>
       <li>
-        <h2>Create Unique Animated Themes</h2>
-        <h3>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+        <h2 data-seq>Create Unique Animated Themes</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
       </li>
       <li>
-        <h2>No Restrictions, Endless Possibilities</h2>
-        <h3>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
       </li>
     </ul>
   </div>
 </div>
 ```
+
+**Note**: Pay careful attention to the `data-seq` attributes on the elements in the Sequence steps (or `<li>` elements). This attribute is known as a *watch* attribute. It tells Sequence we will later apply transitions to this element and Sequence should *watch* the element to determine when it has finished animating. Sequence needs to know which elements you want it to watch so when all of your watched elements have finished animating, Sequence can start its [autoPlay](#autoplay) feature. More on this in [Watch Elements](#watch-elements).
 
 Beyond the initial structure of *containing element > screen > canvas > steps*, there are no limitations to what elements you can use in your Sequence content. Add as many elements as you like, a `<video>` element, a gif, a plain old `<div>`, an embedded video...it is entirely up to you.
 
