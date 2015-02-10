@@ -54,7 +54,7 @@ Place a link to Sequence, its third-party files, and the theme options file just
 <script src="scripts/sequence-theme.basic.js"></script>
 ```
 
-Note #1: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's preloader and touch features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).
+Note #1: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's preloader and touch features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).  
 Note #2: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
 
 Third-party files provide Sequence with the following functionality:
