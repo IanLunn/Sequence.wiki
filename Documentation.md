@@ -36,7 +36,7 @@ Some directories and files in the package that you may want to familiarize yours
 
 ## Creating a Theme
 
-Creating a theme consists of [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page, [adding your content](#add-content), and then animating the transitions between your content via CSS transitions.
+Creating a theme consists of [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page, [adding your content](#add-content), [telling Sequence which elements to watch](#watch-elements), and then animating the transitions between your content via CSS transitions.
 
 The following is a mini-tutorial that will set up a basic theme that you can build upon.
 
@@ -50,7 +50,8 @@ Place a link to Sequence, its third-party files, and the theme options file just
 <script src="scripts/sequence-theme.basic.js"></script>
 ```
 
-Note: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
+Note #1: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's preloader and touch features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).
+Note #2: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
 
 Third-party files provide Sequence with the following functionality:
 
