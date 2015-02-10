@@ -193,45 +193,14 @@ To add content to a step, simply place HTML within each step element:
     <ul class="seq-canvas">
       <li>
         <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-      </li>
-      <li>
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-      </li>
-      <li>
-        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-      </li>
-    </ul>
-  </div>
-</div>
-```
-
-**Note**: Pay careful attention to the `data-seq` attributes on the elements in the Sequence steps (or `<li>` elements). This attribute is known as a *watch* attribute. It tells Sequence we will later apply transitions to this element and Sequence should *watch* the element to determine when it has finished animating. Sequence needs to know which elements you want it to watch so when all of your watched elements have finished animating, Sequence can start its [autoPlay](#autoplay) feature. More on this in [Watch Elements](#watch-elements).
-
-Beyond the initial structure of *containing element > screen > canvas > steps*, there are no limitations to what elements you can use in your Sequence content. Add as many elements as you like, a `<video>` element, a gif, a plain old `<div>`, an embedded video...it is entirely up to you.
-
-In the above example, we've added `<h2>` and `<h3>` elements which we'll shortly animate via CSS.
-
-### Setup a No-JavaScript Fallback
-
-In a small percentage of browsers, JavaScript may be disabled which is the technology Sequence is built upon. In this case, to prevent an empty container from showing, nominate a step to be displayed by giving it a class of `animate-in`:
-
-```html
-<div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li class="animate-in">
-        <h2>Powered by Sequence.js</h2>
         <h3>The open-source CSS animation framework</h3>
       </li>
       <li>
-        <h2>Create Unique Animated Themes</h2>
+        <h2 data-seq>Create Unique Animated Themes</h2>
         <h3>For sliders, presentations, banners, accordions, and other step-based applications</h2>
       </li>
       <li>
-        <h2>No Restrictions, Endless Possibilities</h2>
+        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
         <h3>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
       </li>
     </ul>
@@ -239,7 +208,76 @@ In a small percentage of browsers, JavaScript may be disabled which is the techn
 </div>
 ```
 
-Here you’ve nominated the first step to be displayed if JavaScript is disabled. We'll shortly define the `animate-in` class via CSS to tell the browser how to show that step's content when it is moved to its `animate-in` position.
+**Note**: Pay careful attention to the `data-seq` attributes on the elements in the Sequence steps (or `<li>` elements). This attribute is known as a *watch* attribute. It tells Sequence we will later apply transitions to this element and Sequence should *watch* the element to determine when it has finished animating. More on this in [Watch Elements](#watch-elements).
+
+Beyond the initial structure of *containing element > screen > canvas > steps*, there are no limitations to what elements you can use in your Sequence content. Add as many elements as you like, a `<video>` element, a gif, a plain old `<div>`, an embedded video...it is entirely up to you.
+
+In the above example, we've added `<h2>` and `<h3>` elements which we'll shortly animate via CSS.
+
+### Watch Elements
+
+Telling Sequence which elements it should watch is an important part in setting up. Because Sequence can automatically navigate between steps via its [autoPlay](#autoplay) feature, it needs to know which elements you plan on animating so it can consider the step as having finished animating. When a step finishes, Sequence will then automatically navigate to the next step after the `autoPlayThreshold` time has experience, as defined in the `autoPlay` [options](#autoplay).
+
+To make an element a watched element, give it a `data-seq` attribute, like so:
+
+```html
+<div id="sequence">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
+      <li>
+        <h2 data-seq>Powered by Sequence.js</h2>
+        <h3 data-seq>The open-source CSS animation framework</h3>
+      </li>
+      <li>
+        <h2 data-seq>Create Unique Animated Themes</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+      </li>
+    </ul>
+  </div>
+</div>
+```
+
+In the above code, we've told Sequence it should watch the `<h2>` and `<h3>` elements in both steps.
+
+Let's assume in our CSS we've specified that both the `<h2>` and `<h3>` should move to their "animate-in" position over half a second (we'll do this shorlty in [Add CSS](#add-css).
+
+When the "animate-in" phase begins, Sequence will look at all of its watched elements for the active step and determine how long they will transition for. In this case, they will transition for half a second. Sequence knows after a half second period the step has ended and it should begin the `autoPlayThreshold` timer before automatically navigating to the next step.
+
+If you don't apply a transition to an element then it doesn't need to be watched. However, you may like for an element to have a transition but not to be watched. For example, you may want the `<h2>` and `<h3>` elements to transition over a half second period but apply a 10 second transition to an image that slowly moves in the background. In this instance, you might use the following HTML:
+
+```html
+<div id="sequence">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
+      <li>
+        <h2 data-seq>Powered by Sequence.js</h2>
+        <h3 data-seq>The open-source CSS animation framework</h3>
+        <img src="fancy-product.jpg" alt="Our fancy product" />
+      </li>
+      <li>
+        <h2 data-seq>Create Unique Animated Themes</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+        <img src="fancy-product.jpg" alt="Our fancy product" />
+      </li>
+    </ul>
+  </div>
+</div>
+```
+
+With the above code, Sequence knows you are happy to ignore the transition time for the `<img>` element because you didn't specify a `data-seq` attribute on it. The image will continue to transition over 10 seconds but `autoPlay` will cause the next step to be automatically navigated to after 6 seconds (1 second for the `<h2>` and `<h3>` elements to animate plus 5 seconds as defined by the `autoPlayThreshold` [option](#autoplay)). If we were to watch the `<img>` element as well, the next step would be navigated to after 15 seconds (10 seconds for the `<img`> element to finish animating, plus another 5 for the `autoPlayThreshold`).
+
+There are no restrictions on which content elements you watch. For example, you may wish to apply a transition to a parent and its child element but only watch the child, like so:
+
+```html
+<li>
+  <h2 data-seq>Create Unique Animated Themes</h2>
+  <div class="product-details">
+    <img data-seq src="fancy-product.jpg" alt="Our fancy product" />
+  </div>
+</li>
+```
+
+In the above code, Sequence will wait for the `<h2>` and `<img>` elements to finish animating before it considers the step finished, but ignore `<div class="product-details">`.
 
 ### Add CSS
 
@@ -566,6 +604,33 @@ Please see browser support for each individual property on [caniuse.com](http://
 Internet Explorer versions 10 and 11 support transitions and 2D transforms but they do not fully support 3D transforms. When [animating the canvas](#animating-the-canvas) by using 3D related data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y` these browsers will rely on fallback mode as well.
 
 The [`require3d` option](#require3d) will determine whether a theme requires the browser to support 3D transforms automatically based on the use of the above mentioned data attributes. Should you need to override this or force Internet Explorer 10 and 11 into fallback mode due to using 3D transforms elsewhere, you can set `require3d` to `true` or `false`.
+
+### No-JavaScript Fallback
+
+In a small percentage of browsers, JavaScript may be disabled which is the technology Sequence is built upon. In this case, to prevent an empty container from showing, nominate a step to be displayed by giving it a class of `animate-in`:
+
+```html
+<div id="sequence">
+  <div class="seq-screen">
+    <ul class="seq-canvas">
+      <li class="animate-in">
+        <h2 data-seq>Powered by Sequence.js</h2>
+        <h3 data-seq>The open-source CSS animation framework</h3>
+      </li>
+      <li>
+        <h2 data-seq>Create Unique Animated Themes</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+      </li>
+      <li>
+        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+      </li>
+    </ul>
+  </div>
+</div>
+```
+
+Here you’ve nominated the first step to be displayed if JavaScript is disabled. We'll shortly define the `animate-in` class via CSS to tell the browser how to show that step's content when it is moved to its `animate-in` position.
 
 ## Options
 
