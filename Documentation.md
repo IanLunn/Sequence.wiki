@@ -38,9 +38,9 @@ Some directories and files in the package that you may want to familiarize yours
 
 Creating a theme consists of:
 
-- [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page
-- [adding your content](#add-content) and [telling Sequence which elements to watch](#watch-elements)
-- [animating](#animating) the transitions between your content via CSS transitions.
+1. [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page
+2. [adding your content](#add-content) and [telling Sequence which elements to watch](#watch-elements)
+3. [animating](#animation) the transitions between your content via CSS transitions.
 
 The following is a mini-tutorial that will set up a basic theme that you can build upon.
 
