@@ -54,30 +54,31 @@ Place a link to Sequence, its third-party files, and the theme options file just
 <script src="scripts/sequence-theme.basic.js"></script>
 ```
 
-**Note #1**: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's preloader and touch features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).  
+**Note #1**: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's preloader and touch features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).
+
 **Note #2**: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
 
-Third-party files provide Sequence with the following functionality:
+Third-party files are optional and provide Sequence with the following functionality:
 
-- imagesLoaded: Image preloading when Sequence's `preloader` option is enabled
-- hammer: Touch support
-
-Create the `sequence-theme.basic.js` file and save it in the `scripts` folder, then add the following to it:
+- imagesLoaded: [Image preloading](http://imagesloaded.desandro.com/) when Sequence's `preloader` option is enabled
+- hammer: [Touch support](http://hammerjs.github.io/getting-started/)
 
 After the references to the files you just added, initiate an instance of Sequence like so:
 
 ```javascript
+<script>
+
   // Get the Sequence element
   var sequenceElement = document.getElementById("sequence");
 
-  // Place your Sequence options here to override defaults
-  // See: http://sequencejs.com/developers/documentation/
   var options = {
-
+    // Place your Sequence options here to override defaults
+    // See: http://sequencejs.com/developers/documentation/
   }
 
   // Launch Sequence on the element, and with the options we specified above
   var mySequence = sequence(sequenceElement, options);
+</script>
 ```
 
 With this code, we've got the HTML element that Sequence will be attached to `<div id="sequence"></div>` (we'll [add the HTML](#add-html-structure) in a moment), and then launched Sequence.
