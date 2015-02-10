@@ -239,7 +239,7 @@ To make an element a watched element, give it a `data-seq` attribute, like so:
 
 In the above code, we've told Sequence it should watch the `<h2>` and `<h3>` elements in both steps.
 
-Let's assume in our CSS we've specified that both the `<h2>` and `<h3>` should move to their "animate-in" position over half a second (we'll do this shorlty in [Add CSS](#add-css).
+Let's assume in our CSS we've specified that both the `<h2>` and `<h3>` should move to their "animate-in" position over half a second (we'll do this shorlty in [Add CSS](#add-css)).
 
 When the "animate-in" phase begins, Sequence will look at all of its watched elements for the active step and determine how long they will transition for. In this case, they will transition for half a second. Sequence knows after a half second period the step has ended and it should begin the `autoPlayThreshold` timer before automatically navigating to the next step.
 
