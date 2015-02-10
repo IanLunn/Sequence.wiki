@@ -486,16 +486,16 @@ Here we have a basic structure for a Sequence theme which we created in the mini
   <div class="seq-screen">
     <ul class="seq-canvas">
       <li class="animate-in">
-        <h2>Powered by Sequence.js</h2>
-        <h3>The open-source CSS animation framework</h3>
+        <h2 data-seq>Powered by Sequence.js</h2>
+        <h3 data-seq>The open-source CSS animation framework</h3>
       </li>
       <li>
-        <h2>Create Unique Animated Themes</h2>
-        <h3>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+        <h2 data-seq>Create Unique Animated Themes</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
       </li>
       <li>
-        <h2>No Restrictions, Endless Possibilities</h2>
-        <h3>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
       </li>
     </ul>
   </div>
@@ -546,16 +546,16 @@ When a step is in its `animate-in` position, eventually it will need to be anima
   <div class="seq-screen">
     <ul class="seq-canvas">
       <li class="animate-out" style="z-index: 2;">
-        <h2>Powered by Sequence.js</h2>
-        <h3>The open-source CSS animation framework</h3>
+        <h2 data-seq>Powered by Sequence.js</h2>
+        <h3 data-seq>The open-source CSS animation framework</h3>
       </li>
       <li class="animate-in" style="z-index: 3;">
-        <h2>Create Unique Animated Themes</h2>
-        <h3>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+        <h2 data-seq>Create Unique Animated Themes</h2>
+        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
       </li>
       <li>
-        <h2>No Restrictions, Endless Possibilities</h2>
-        <h3>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
       </li>
     </ul>
   </div>
