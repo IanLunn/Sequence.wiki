@@ -818,14 +818,14 @@ The amount of time it should take the canvas to automatically animate to the nex
 
 ### Autoplay
 
-AutoPlay causes Sequence to automatically navigate to the next step every X amount of milliseconds after the transitions of [watched elements](#watched-elements) in the previous step have finished. AutoPlay by default is paused when the user hovers over the Sequence element and can also be paused/unpaused via the [API](#api).
+AutoPlay causes Sequence to automatically navigate to the next step every X amount of milliseconds after the transitions of [watched elements](#watch-elements) in the current step have finished. AutoPlay by default is paused when the user hovers over the Sequence element and can also be paused/unpaused via the [API](#api).
 
 #### `autoPlay`
 
  - Type: true/false
  - Default: `false`
 
-Cause Sequence to automatically navigate to the next step after a period of time, as defined in `autoPlayThreshold`.
+Once the current step's [watched elements](#watch-elements) have finished animating (and the step is considered as finished), cause Sequence to automatically navigate to the next step after a period of time, as defined in `autoPlayThreshold`.
 
 - `true`: Sequence will automatically navigate from step to step with a delay between each step (specified using the `autoPlayThreshold` option).
 - `false`: Sequence will display the starting step until a user chooses to navigate using next/previous buttons, swiping, etc.
@@ -853,6 +853,8 @@ The direction in which Sequence's `autoPlay` should navigate.
 
 Navigation skipping controls whether a step can be navigated to whilst another is actively animating and how to most gracefully deal with skipped steps when enabled.
 
+**Tip**: A step is only considered as "active" whilst its [watched elements](#watch-elements) are animating. Elements that are animating but not watched are ignored.
+
 **Browser Support**: When in [fallback mode](#browser-support-and-fallback-mode) (used by browsers that don't have support for CSS transforms and transitions), navigation skipping is not allowed, regardless of the following options.
 
 #### `navigationSkip`
@@ -862,8 +864,8 @@ Navigation skipping controls whether a step can be navigated to whilst another i
 
 Whether the user can navigate through steps before another step has finished animating.
 
-- `true`: The user can navigate to another step whilst the current one is mid animation
-- `false`: The user is prevented from navigating to another step whilst the current one is mid animation
+- `true`: The user can navigate to another step whilst the current one still has [watched elements](#watch-elements) that are actively animating
+- `false`: The user is prevented from navigating to another step whilst the current one has [watched elements](#watch-elements) that are actively animating
 
 #### `navigationSkipThreshold`
 
@@ -871,7 +873,7 @@ Whether the user can navigate through steps before another step has finished ani
 - Default: `250`
 - Dependencies: `navigationSkip: true`
 
-Amount of time that must pass before the next step can be navigated to. Example, if the user hits the next button, a period of 250ms (by default) must pass before they can navigate to another step.
+Amount of time that must pass before another step can be skipped. Example, if the user hits the next button, a period of 250ms (by default) must pass before they can navigate to another step.
 
 #### `fadeStepWhenSkipped`
 
@@ -885,7 +887,7 @@ If a step is skipped before it finishes animating, cause it to fade out over a s
 
 - Type: a number representing time in milliseconds
 - Default: `500`
-- Dependencies: `navigationSkip: true`, `fadeFrameWhenSkipped: true`
+- Dependencies: `navigationSkip: true`, `fadeStepWhenSkipped: true`
 
 How quickly a step should fade out when skipped (in milliseconds).
 
@@ -955,7 +957,7 @@ Defines a button that when clicked, causes the current step to animate out and t
 - `false`: Don't use a next button
 - class/ID selector: Use a next button but change the default selector to a class/ID selector of you liking
 
-Note: the button must be added to the HTML manually.
+**Note**: the button must be added to the HTML manually.
 
 ##### `prevButton`
 
@@ -972,13 +974,13 @@ Defines a button that when clicked, causes the current step to animate out and t
 - `false`: Don't use a previous button
 - class/ID selector: Use a previous button but change the default selector to a class/ID selector of you liking
 
-Note: the button must be added to the HTML manually.
+**Note**: the button must be added to the HTML manually.
 
 #### Pause
 
 Sequence's pause options apply when `autoPlay` is set to `true`. Pausing Sequence will prevent `autoPlay` from continuing, until it is unpaused again. Pause and unpause can be manipulated via the [API](#api).
 
-As with next/previous buttons, by default, the pause buttons is enabled, however, Sequence doesn't automatically add the element so the necessary pause button HTML must be added to the page. For example, a pause button can be added using the default class `seq-pause`, like so:
+As with next/previous buttons, by default, the pause button is enabled, however, Sequence doesn't automatically add the element so the necessary pause button HTML must be added to the page. For example, a pause button can be added using the default class `seq-pause`, like so:
 
 ```html
 <div class="seq-pause">||</div>
@@ -986,7 +988,7 @@ As with next/previous buttons, by default, the pause buttons is enabled, however
 
 Any element can be used as a pause button, as long as it is given the specified selector and is clickable.
 
-Note: Sequence can either be soft paused or hard paused. Soft pause is used internally and still allows the `pauseOnHover` option to pause/unpause autoPlay when the Sequence element is hovered over (assuming this option is set to `true`). When Hard paused the `pauseOnHover` option will have no effect. Think of hard pause as stopping autoPlay altogether, until it is explicitly started again either via the user pressing a pause button or via use of `.pause()`, `.togglePause()` from the [API](#api).
+**Note**: Sequence can either be soft paused or hard paused. Soft pause is used internally and still allows the `pauseOnHover` option to pause/unpause autoPlay when the Sequence element is hovered over (assuming this option is set to `true`). When Hard paused the `pauseOnHover` option will have no effect. Think of hard pause as stopping autoPlay altogether, until it is explicitly started again either via the user pressing a pause button or via use of `.pause()`, `.togglePause()` from the [API](#api).
 
 ##### `pauseButton`
 
@@ -1000,7 +1002,7 @@ Defines a button that when clicked, pauses the autoPlay feature.
 - `false`: Don't use a pause button
 - class/ID selector: Use a pause button but change the default selector to a class/ID selector of you liking
 
-Note: the button must be added to the HTML manually.
+**Note**: the button must be added to the HTML manually.
 
 ##### `unpauseThreshold`
 
@@ -1020,7 +1022,7 @@ If you want Sequence to immediately navigate to the next step when unpaused, set
 
 Whether autoPlay should pause when the user hovers over Sequence. autoPlay will continue again when the user moves their cursor outside of Sequence.
 
-Note: The user is only deemed to be hovering over Sequence when their cursor is within the containing element's boundaries.
+**Note**: The user is only deemed to be hovering over Sequence when their cursor is within the containing element's boundaries.
 
 #### Pagination Links
 
@@ -1079,15 +1081,15 @@ CSS:
 - `false`: Don't use pagination
 - class/ID selector: Use pagination but change the default selector to a class/ID selector of you liking
 
-Note: the pagination elements must be added to the HTML manually.
+**Note**: the pagination elements must be added to the HTML manually.
 
 #### Preloader
 
 Sequence's preloader allows the ability to hide content or display some form of loading indicator until your chosen content has loaded.
 
-Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded.
+Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded. [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-party-Support).
 
-To use Sequence's preloader, please add a reference to imagesloaded.js above your reference to the Sequence library, like so:
+To use Sequence's preloader, please add a reference to `imagesloaded.pkgd.min.js` above your reference to the Sequence library, like so:
 
 ```html
 <script src="scripts/imagesloaded.pkgd.min.js"></script>
@@ -1105,7 +1107,7 @@ To use Sequence's preloader, please add a reference to imagesloaded.js above you
 
 When the preloader is being used, the Sequence element is give a class of `seq-preloading` during the preloading phase, then `seq-preloaded` when preloading is complete.
 
-Note: when using the default preloader, default styles are also applied. These styles can be overwritten via CSS (except for the animation wich is driven by SVG) . If you'd like a more unique preloader, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please.
+**Note**: when using the default preloader, default styles are also applied. These styles can be overwritten via CSS (except for the animation wich is driven by SVG) . If you'd like a more unique preloader, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please.
 
 If using `preloader: true`, and the browser supports SVG, the following preloading HTML will be applied to the document:
 
@@ -1271,9 +1273,9 @@ When the left button is pressed, the Sequence event `self.prev()` is initiated. 
 
 ### Touch Swipe
 
-Touch swipe capabilities are powered via the third-party library [Hammer.js](http://eightmedia.github.io/hammer.js/).
+Touch swipe capabilities are powered via the third-party library [Hammer.js](http://eightmedia.github.io/hammer.js/). [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-party-Support).
 
-To use Sequence's touch features, please add a reference to Hammer.js above your reference to the Sequence library, like so:
+To use Sequence's touch features, please add a reference to `hammer.min.js` above your reference to the Sequence library, like so:
 
 ```html
 <script src="scripts/hammer.min.js"></script>
