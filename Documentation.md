@@ -1325,7 +1325,7 @@ The Hammer event used by Sequence is `swipe`.
 
 When enabled, the hash tag options will append a hash tag to a page's URL, reflecting the currently active slide's `id` or `data-seq-hashtag` attribute.
 
-Note: The hashTags options make use of a "hash bang", a hash followed by an exclamation point `#!`. This is to prevent the browser from jumping when the URL is changed.
+**Note**: The hashTags options make use of a "hash bang", a hash followed by an exclamation point `#!`. This is to prevent the browser from jumping when the URL is changed.
 
 **Browser Support**: In supporting browsers, [pushState](http://caniuse.com/#search=pushstate) is used to change the URL.
 
@@ -1344,10 +1344,10 @@ In the following example, when `hashTags` is enabled and the second step becomes
   <div class="seq-screen">
     <ul class="seq-canvas">
       <li id="intro">
-        <h2>Built using Sequence.js</h2>
+        <h2 data-seq>Built using Sequence.js</h2>
       </li>
       <li id="second-step">
-        <h2>Super awesome!</h2>
+        <h2 data-seq>Super awesome!</h2>
       </li>
     </ul>
   </div>
@@ -1370,7 +1370,7 @@ In the following example, when `hashTags` and `hashDataAttribute` are true, and 
   <div class="seq-screen">
     <ul class="seq-canvas">
       <li id="intro" data-seq-hashtag="superAwesome">
-        <h2>Built using Sequence.js</h2>
+        <h2 data-seq>Built using Sequence.js</h2>
       </li>
     </ul>
   </div>
@@ -1395,7 +1395,6 @@ The fallback mode is used when a browser does not fully support the features use
 Fallback mode options are included in the options of each instance of Sequence, like so:
 
 ```javascript
-<script>
   var options = {
     fallback: {
       speed: 500
@@ -1405,10 +1404,9 @@ Fallback mode options are included in the options of each instance of Sequence, 
   var sequenceElement = document.getElementById("sequence");
 
   var sequence1 = sequence(sequenceElement, options);
-</script>
 ```
 
-Note: When using 3D transforms to animate the canvas, please also see the [`require3d` option](#require3d) in the [General category](#general) which determines whether non 3D supporting browsers (Internet Explorer 10 and 11) should utilize the fallback theme along with browsers that don't support CSS transforms and transitions.
+**Note**: When using 3D transforms to animate the canvas, please also see the [`require3d` option](#require3d) in the [General category](#general) which determines whether non 3D supporting browsers (Internet Explorer 10 and 11) should utilize the fallback theme along with browsers that don't support CSS transforms and transitions.
 
 ##### `speed`
 
@@ -1429,7 +1427,6 @@ A callback can be accessed via the variable Sequence is saved in, like so:
 
 
 ```javascript
-<script>  
   var sequenceElement = document.getElementById("sequence");
   var mySequence = sequence(sequenceElement);
 
@@ -1446,7 +1443,6 @@ A callback can be accessed via the variable Sequence is saved in, like so:
     // Add code to execute here, such as:
     alert("Sequence's auto play featured is unpaused");
   }
-</script>
 ```
 
 #### `paused(sequence)`
@@ -1470,24 +1466,28 @@ Executed when a step animation ends (both the animate-in and animate-out phases 
 
 - `id`: The id of the step that finished animating
 
-#### `currentPhaseStarted(sequence)`
+#### `currentPhaseStarted(id, sequence)`
 Executed when the current phase starts animating out.
 
+- `id`: The id of the step the phase belongs to
 - `sequence`: All properties and methods available to this instance
 
-#### `currentPhaseEnded(sequence)`
+#### `currentPhaseEnded(id, sequence)`
 Executed when the current phase finishes animating out.
 
+- `id`: The id of the step the phase belongs to
 - `sequence`: All properties and methods available to this instance
 
-#### `nextPhaseStarted(sequence)`
+#### `nextPhaseStarted(id, sequence)`
 Executed when the next phase starts animating in.
 
+- `id`: The id of the step the phase belongs to
 - `sequence`: All properties and methods available to this instance
 
-#### `nextPhaseEnded(sequence)`
+#### `nextPhaseEnded(id, sequence)`
 Executed when the next phase finishes animating in.
 
+- `id`: The id of the step the phase belongs to
 - `sequence`: All properties and methods available to this instance
 
 #### `throttledResize(sequence)`
@@ -1663,18 +1663,15 @@ Properties can be used to get certain information about the state of Sequence, f
 Properties can be taken from the variable the Sequence object is saved in to, like so:
 
 ```javascript
-<script>  
   var sequenceElement = document.getElementById("sequence");
   var mySequence = sequence(sequenceElement);
 
   alert(mySequence.currentStepId);
-</script>
 ```
 
 Or from the last argument of a callback:
 
 ```javascript
-<script>  
   var sequenceElement = document.getElementById("sequence");
   var mySequence = sequence(sequenceElement);
 
@@ -1682,7 +1679,6 @@ Or from the last argument of a callback:
 
     alert(sequence.currentStepId);
   }
-</script>
 ```
 
 #### `animationMap`
