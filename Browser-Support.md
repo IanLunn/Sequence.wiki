@@ -12,7 +12,6 @@ Sequence v2 has been tested and is working in the following browsers:
 <sup>1</sup>Uses fallback mode when 3D transforms are applied to the canvas  
 <sup>2</sup>Uses fallback mode  
 <sup>3</sup>Touch is disabled  
-<sup>4</sup>Preloader is disabled
 
 ## Detailed Browser Testing List
 
@@ -50,5 +49,4 @@ Sequence v2 has been tested and is working in the following browsers:
 
 <sup>1</sup>Uses fallback mode when 3D transforms are applied to the canvas  
 <sup>2</sup>Uses fallback mode  
-<sup>3</sup>Touch is disabled  
-<sup>4</sup>Preloader is disabled
+<sup>3</sup>Touch is disabled
