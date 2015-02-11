@@ -58,7 +58,7 @@ Place a link to Sequence, its third-party files, and the theme options file just
 
 **Note #2**: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
 
-Create a file called in the `scripts` directory and name it `sequence-theme.basic.js` (this is the file we referenced in the above code, below the references to third-party files and the Sequence library. Code specific to official Sequence themes will be placed in a file like this with the naming convention `sequence-theme.<theme name>.js`. Inside this file, initiate an instance of Sequence like so:
+Create an options file in the `scripts` directory and name it `sequence-theme.basic.js` (this is the file we referenced in the above code, below the references to third-party files and the Sequence library. Code specific to official Sequence themes will be placed in an options file like this with the naming convention `sequence-theme.<theme-name>.js`. Inside this file, initiate an instance of Sequence like so:
 
 ```javascript
 <script>
