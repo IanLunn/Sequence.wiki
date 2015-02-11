@@ -5,7 +5,7 @@ Sequence v2 makes use of third-party libraries to extend its functionality, maki
 
 ## Third-Party Library Support
 
-|                                    |Library Version  | Sequence Version | Date Tested |
-|------------------------------------|-----------------|------------------|-------------|
-| Hammer.js                          | 2.0.4           | 2.0.0-pre.1      | 02/11/2015  |
-| ImagesLoaded.js                    | 3.1.5           | 2.0.0-pre.1      | 02/11/2015  |
+|                                    |Library Version  | Sequence Version Tested | Date Tested |
+|------------------------------------|-----------------|-------------------------|-------------|
+| Hammer.js                          | 2.0.4           | 2.0.0-pre.1             | 02/11/2015  |
+| ImagesLoaded.js                    | 3.1.5           | 2.0.0-pre.1             | 02/11/2015  |
