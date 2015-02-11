@@ -54,11 +54,11 @@ Place a link to Sequence, its third-party files, and the theme options file just
 <script src="scripts/sequence-theme.basic.js"></script>
 ```
 
-**Note #1**: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's [preloader](#preloader) and [touch](#touch-swipe) features. These files are optional and can be omitted should you wish to disable these features via [Sequence options](#options).
+**Note #1**: `imagesloaded.pkgd.min.js` and `hammer.min.js` provide functionality for Sequence's [preloader](#preloader) and [touch](#touch-swipe) features. These files are optional and can be omitted should you choose not to use these features. You may like to disable these features via [Sequence's options](#options) but the absence of third-party files will disable them automatically.
 
 **Note #2**: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
 
-After the references to the files you just added, initiate an instance of Sequence like so:
+Create a file called in the `scripts` directory and name it `sequence-theme.basic.js` (this is the file we referenced in the above code, below the references to third-party files and the Sequence library. Code specific to official Sequence themes will be placed in a file like this with the naming convention `sequence-theme.<theme name>.js`. Inside this file, initiate an instance of Sequence like so:
 
 ```javascript
 <script>
@@ -1083,7 +1083,12 @@ Sequence's preloader allows the ability to hide content or display some form of 
 
 Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded.
 
-**Browser Support**: [imagesLoaded](https://github.com/desandro/imagesloaded/) does not support Internet Explorer 7 due to its lack of [querySelectorAll](http://caniuse.com/#feat=queryselector) functionality. As such, Sequence's preloader will not operate when viewed in Internet Explorer 7.
+To use Sequence's preloader, please add a reference to imagesloaded.js above your reference to the Sequence library, like so:
+
+```html
+<script src="scripts/imagesloaded.pkgd.min.js"></script>
+<script src="scripts/sequence.min.js"></script>
+```
 
 ##### `preloader`
 
@@ -1264,7 +1269,12 @@ When the left button is pressed, the Sequence event `self.prev()` is initiated. 
 
 Touch swipe capabilities are powered via the third-party library [Hammer.js](http://eightmedia.github.io/hammer.js/).
 
-**Browser Support**: [Hammer.js](http://eightmedia.github.io/hammer.js/) does not support Internet Explorer 7 and 8 due to its lack of `addEventListener` functionality. As such, Sequence's touch swipe functionality will not operate when viewed in Internet Explorer 7 and 8.
+To use Sequence's touch features, please add a reference to Hammer.js above your reference to the Sequence library, like so:
+
+```html
+<script src="scripts/hammer.min.js"></script>
+<script src="scripts/sequence.min.js"></script>
+```
 
 #### `swipeNavigation`
 
@@ -1449,10 +1459,10 @@ Executed when a step animation starts.
 - `id`: The id of the step that started animating in
 - `sequence`: All properties and methods available to this instance
 
-#### `animationFinished(id, sequence)`
-Executed when a step animation finishes (both the animate-in and animate-out phases finish).
+#### `animationEnded(id, sequence)`
+Executed when a step animation ends (both the animate-in and animate-out phases finish).
 
-- `id`: The id of the step that finished animating in
+- `id`: The id of the step that finished animating
 
 #### `currentPhaseStarted(sequence)`
 Executed when the current phase starts animating out.
