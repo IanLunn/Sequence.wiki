@@ -8,7 +8,7 @@ Sequence v2 has been tested and is working in the following browsers:
 - Microsoft Internet Explorer 10<sup>1</sup> 
 - Microsoft Internet Explorer 9<sup>2</sup> 
 - Microsoft Internet Explorer 8<sup>23</sup> 
-- Microsoft Internet Explorer 7<sup>234</sup>
+- _Microsoft Internet Explorer 7<sup>234</sup>_
 
 <sup>1</sup>Uses fallback mode when 3D transforms are applied to the canvas  
 <sup>2</sup>Uses fallback mode  
