@@ -1087,7 +1087,7 @@ CSS:
 
 Sequence's preloader allows the ability to hide content or display some form of loading indicator until your chosen content has loaded.
 
-Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded. [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-party-Support).
+Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded. [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-Party-Library-Support).
 
 To use Sequence's preloader, please add a reference to `imagesloaded.pkgd.min.js` above your reference to the Sequence library, like so:
 
@@ -1273,7 +1273,7 @@ When the left button is pressed, the Sequence event `self.prev()` is initiated. 
 
 ### Touch Swipe
 
-Touch swipe capabilities are powered via the third-party library [Hammer.js](http://eightmedia.github.io/hammer.js/). [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-party-Support).
+Touch swipe capabilities are powered via the third-party library [Hammer.js](http://eightmedia.github.io/hammer.js/). [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-Party-Library-Support).
 
 To use Sequence's touch features, please add a reference to `hammer.min.js` above your reference to the Sequence library, like so:
 
