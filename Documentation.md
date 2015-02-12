@@ -1455,13 +1455,13 @@ Executed when autoPlay is unpaused.
 
 - `sequence`: All properties and methods available to this instance
 
-#### `animationStarted(id, sequence)`
+#### `stepStarted(id, sequence)`
 Executed when a step animation starts.
 
 - `id`: The id of the step that started animating in
 - `sequence`: All properties and methods available to this instance
 
-#### `animationEnded(id, sequence)`
+#### `stepEnded(id, sequence)`
 Executed when a step animation ends (both the animate-in and animate-out phases finish).
 
 - `id`: The id of the step that finished animating
@@ -1675,7 +1675,7 @@ Or from the last argument of a callback:
   var sequenceElement = document.getElementById("sequence");
   var mySequence = sequence(sequenceElement);
 
-  mySequence.animationStarted(id, sequence) = function() {
+  mySequence.stepStarted(id, sequence) = function() {
 
     alert(sequence.currentStepId);
   }
