@@ -1756,7 +1756,7 @@ Returns true if Sequence is in [fallback mode](#browser-support-and-fallback-mod
 
 Returns whether a Sequence step is currently animating.
 
-#### `isAutoPlayActive`
+#### `isAutoPlaying`
 
 - Type: true/false
 
