@@ -844,7 +844,7 @@ The duration in milliseconds to wait before autoPlay navigates to the next step.
 - Default: `null` (the same value as `autoPlayDelay`)
 - Dependencies: `autoPlay: true`
 
-The duration in milliseconds to wait before autoPlay navigates to the next step when started from an `autoPlayButton`, or `sequence.start(delay)` when the `delay` argument is `true` or `undefined`.
+The duration in milliseconds to wait before autoPlay navigates to the next step when *started* from an `autoPlayButton`, or `sequence.start(delay)` when the `delay` argument is `true` or `undefined`.
 
 #### `autoPlayDirection`
 
