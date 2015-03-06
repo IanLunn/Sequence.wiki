@@ -836,7 +836,15 @@ Once the current step's [watched elements](#watch-elements) have finished animat
 - Default: `5000`
 - Dependencies: `autoPlay: true`
 
-The duration in milliseconds to wait before navigating to the next step.
+The duration in milliseconds to wait before autoPlay navigates to the next step.
+
+#### `autoPlayRestartDelay`
+
+- Type: a number representing milliseconds
+- Default: `null` (the same value as `autoPlayDelay`)
+- Dependencies: `autoPlay: true`
+
+The duration in milliseconds to wait before autoPlay navigates to the next step when started from an `autoPlayButton`, or `sequence.start(delay)` when the `delay` argument is `true` or `undefined`.
 
 #### `autoPlayDirection`
 
