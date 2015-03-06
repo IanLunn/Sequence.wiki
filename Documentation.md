@@ -838,7 +838,7 @@ Once the current step's [watched elements](#watch-elements) have finished animat
 
 The duration in milliseconds to wait before autoPlay navigates to the next step.
 
-#### `autoPlayRestartDelay`
+#### `autoPlayStartDelay`
 
 - Type: a number representing milliseconds
 - Default: `null` (the same value as `autoPlayDelay`)
