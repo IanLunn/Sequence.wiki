@@ -1750,17 +1750,17 @@ Returns an object containing the Hammer event when the `swipeNavigation` option 
 
 Returns true if Sequence is in [fallback mode](#browser-support-and-fallback-mode).
 
-#### `isActive`
+#### `isAnimating`
 
 - Type: true/false
 
-Returns whether a Sequence step is currently animating.
+Returns whether Sequence is currently animating.
 
 #### `isAutoPlaying`
 
 - Type: true/false
 
-Returns whether autoPlay is enabled.
+Returns whether autoPlay is active.
 
 #### `isHardPaused`
 
