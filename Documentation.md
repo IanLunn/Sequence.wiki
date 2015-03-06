@@ -818,7 +818,7 @@ The amount of time it should take the canvas to automatically animate to the nex
 
 ### Autoplay
 
-AutoPlay causes Sequence to automatically navigate to the next step every X amount of milliseconds after the transitions of [watched elements](#watch-elements) in the current step have finished. AutoPlay by default is paused when the user hovers over the Sequence element and can also be paused/unpaused via the [API](#api).
+AutoPlay causes Sequence to automatically navigate to the next step every X amount of milliseconds after the transitions of [watched elements](#watch-elements) in the current step have finished. AutoPlay by default is stopped when the user hovers over the Sequence element and can also be stopped/started via the [API](#api).
 
 #### `autoPlay`
 
@@ -846,6 +846,8 @@ The duration in milliseconds to wait before autoPlay navigates to the next step.
 
 The duration in milliseconds to wait before autoPlay navigates to the next step when *started* from an `autoPlayButton`, or `sequence.start(delay)` when the `delay` argument is `true`.
 
+If you want Sequence to immediately navigate to the next step when started, set this to `0`. This may be a good idea when your Sequence theme has no visual representation of having been stopped  because the next step will immediately be navigated to and the user will see their interaction with the page had an immediate effect.
+
 #### `autoPlayDirection`
 
 - Type: a number (`1` = forward, `-1` = reverse)
@@ -856,6 +858,30 @@ The direction in which Sequence's `autoPlay` should navigate.
 
 - `1`: Sequence will navigate forwards, from step to step
 - `-1`: Sequence will navigate backwards, from step to step
+
+##### `autoPlayButton`
+
+- Type: true/false or a class/ID selector
+- Default: `true`
+- Dependencies: `autoPlay: true`
+
+Defines a button that when clicked, toggles (starts/stops) the autoPlay feature.
+
+- `true`: Use an autoPlay button with the default CSS selector (`.seq-autoplay`)
+- `false`: Don't use an autoPlay button
+- class/ID selector: Use an autoPlay button but change the default selector to a class/ID selector of you liking
+
+**Note**: the button must be added to the HTML manually.
+
+##### `autoPlayPauseOnHover`
+
+- Type: true/false
+- Default: `true`
+- Dependencies: `autoPlay: true`
+
+Whether autoPlay should pause when the user hovers over Sequence. autoPlay will continue again when the user moves their cursor outside of Sequence.
+
+**Note**: The user is only deemed to be hovering over Sequence when their cursor is within the containing element's boundaries.
 
 ### Navigation Skipping
 
@@ -916,7 +942,7 @@ Sequence has many options that allow you to customize the elements that allow th
 The element types that can be added include:
 
 - [Next/Previous](#next-and-previous-buttons)
-- [Pause](#pause)
+- [AutoPlay](#autoplay-button)
 - [Pagination](#pagination-links)
 - [Preloader](#preloader)
 
@@ -983,54 +1009,6 @@ Defines a button that when clicked, causes the current step to animate out and t
 - class/ID selector: Use a previous button but change the default selector to a class/ID selector of you liking
 
 **Note**: the button must be added to the HTML manually.
-
-#### Pause
-
-Sequence's pause options apply when `autoPlay` is set to `true`. Pausing Sequence will prevent `autoPlay` from continuing, until it is unpaused again. Pause and unpause can be manipulated via the [API](#api).
-
-As with next/previous buttons, by default, the pause button is enabled, however, Sequence doesn't automatically add the element so the necessary pause button HTML must be added to the page. For example, a pause button can be added using the default class `seq-pause`, like so:
-
-```html
-<div class="seq-pause">||</div>
-```
-
-Any element can be used as a pause button, as long as it is given the specified selector and is clickable.
-
-**Note**: Sequence can either be soft paused or hard paused. Soft pause is used internally and still allows the `pauseOnHover` option to pause/unpause autoPlay when the Sequence element is hovered over (assuming this option is set to `true`). When Hard paused the `pauseOnHover` option will have no effect. Think of hard pause as stopping autoPlay altogether, until it is explicitly started again either via the user pressing a pause button or via use of `.pause()`, `.togglePause()` from the [API](#api).
-
-##### `pauseButton`
-
-- Type: true/false or a class/ID selector
-- Default: `true`
-- Dependencies: `autoPlay: true`
-
-Defines a button that when clicked, pauses the autoPlay feature.
-
-- `true`: Use a pause button with the default CSS selector (`.seq-pause`)
-- `false`: Don't use a pause button
-- class/ID selector: Use a pause button but change the default selector to a class/ID selector of you liking
-
-**Note**: the button must be added to the HTML manually.
-
-##### `unpauseThreshold`
-
-- Type: a number representing time in milliseconds
-- Default: same value as `autoPlayDelay`
-- Dependencies: `autoPlay: true` and `pauseButton: true` or `pauseButton: "<CSS selector>"`
-
-The time Sequence should wait before starting autoPlay again once the user unpauses Sequence. The default value will be the same as `autoPlayDelay`.
-
-If you want Sequence to immediately navigate to the next step when unpaused, set this to `0`. This may be a good idea when your Sequence instance has no visual representation of being unpaused because the next step will immediately be navigated to and the user will see their interaction with the page had an immediate effect.
-
-##### `pauseOnHover`
-
-- Type: true/false
-- Default: `true`
-- Dependencies: `autoPlay: true`
-
-Whether autoPlay should pause when the user hovers over Sequence. autoPlay will continue again when the user moves their cursor outside of Sequence.
-
-**Note**: The user is only deemed to be hovering over Sequence when their cursor is within the containing element's boundaries.
 
 #### Pagination Links
 
@@ -1429,7 +1407,7 @@ Sequence's API allows you to use its [properties](#properties), [methods](#metho
 
 ### Callbacks
 
-Callbacks allow you to execute custom JavaScript functions at specific key points during Sequence's operation. For example, callbacks are executed every time Sequence is paused/unpaused, allowing you to change the text of a pause button.
+Callbacks allow you to execute custom JavaScript functions at specific key points during Sequence's operation. For example, callbacks are executed every time the autoPlay feature is stopped/starting, allowing you to change the text of the autoPlay button for example.
 
 A callback can be accessed via the variable Sequence is saved in, like so:
 
@@ -1438,28 +1416,28 @@ A callback can be accessed via the variable Sequence is saved in, like so:
   var sequenceElement = document.getElementById("sequence");
   var mySequence = sequence(sequenceElement);
 
-  // When Sequence is paused
-  mySequence.paused = function() {
+  // When autoPlay is stopped
+  mySequence.stopped = function() {
 
     // Add code to execute here, such as:
-    alert("Sequence's auto play featured is paused");
+    alert("Sequence's auto play featured has been stopped");
   }
 
-  // When Sequence is unpaused
-  mySequence.unpaused = function() {
+  // When Sequence is started
+  mySequence.started = function() {
 
     // Add code to execute here, such as:
-    alert("Sequence's auto play featured is unpaused");
+    alert("Sequence's auto play featured has been started");
   }
 ```
 
-#### `paused(sequence)`
-Executed when autoPlay is paused.
+#### `stopped(sequence)`
+Executed when autoPlay is stopped.
 
 - `sequence`: All properties and methods available to this instance
 
-#### `unpaused(sequence)`
-Executed when autoPlay is unpaused.
+#### `started(sequence)`
+Executed when autoPlay is started.
 
 - `sequence`: All properties and methods available to this instance
 
@@ -1585,36 +1563,36 @@ Example:
 sequence.prev();
 ```
 
-#### `pause()`
+#### `stop()`
 
-Pause Sequence's autoPlay feature.
-
-Example:
-```javascript
-sequence.pause();
-```
-
-#### `unpause()`
-
-Unpause Sequence's autoPlay feature.
+Stop Sequence's autoPlay feature.
 
 Example:
 ```javascript
-sequence.unpause();
+sequence.stop();
 ```
 
-Note: even if `autoPlay` is disabled in the options, autoPlay can still later be enabled by using the `unpause()` method.
+#### `start()`
 
-#### `togglePause()`
-
-Pause or unpause Sequence's autoPlay feature based on its current state.
+Start Sequence's autoPlay feature.
 
 Example:
 ```javascript
-sequence.togglePause();
+sequence.start();
 ```
 
-Note: even if `autoPlay` is disabled in the options, autoPlay can still later be enabled by using the `togglePause()` method.
+Note: even if `autoPlay` is disabled in the options, autoPlay can still later be enabled by using the `start()` method.
+
+#### `toggleAutoPlay()`
+
+Stop or start Sequence's autoPlay feature based on its current state.
+
+Example:
+```javascript
+sequence.toggleAutoPlay();
+```
+
+Note: even if `autoPlay` is disabled in the options, autoPlay can still later be enabled by using the `toggleAutoPlay()` method.
 
 #### `destroy()`
 
@@ -1701,6 +1679,13 @@ Returns an object used by Sequence to know how many steps it will consist of, th
 
 Returns whether the browser supports CSS animations.
 
+#### `autoPlayButton`
+
+- Type: Array
+- Dependencies: `autoPlayButton: true` | `autoPlayButton: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's autoPlay button(s).
+
 #### `canvas`
 
 - Type: HTMLElement
@@ -1770,20 +1755,6 @@ Returns whether Sequence is currently animating.
 
 Returns whether autoPlay is active.
 
-#### `isHardPaused`
-
-- Type: true/false
-
-Returns whether autoPlay is hard paused.
-
-Sequence can either be soft paused or hard paused. Soft pause is used internally and still allows the `pauseOnHover` option to pause/unpause autoPlay when the Sequence element is hovered over (assuming this option is set to `true`). When Hard paused the `pauseOnHover` option will have no effect. Think of hard pause as stopping autoPlay altogether, until it is explicitly started again either via the user pressing a pause button or via use of `.pause()`, `.togglePause()` from the [API](#api).
-
-#### `isPaused`
-
-- Type: true/false
-
-Returns whether autoPlay is paused.
-
 #### `navigationSkipThresholdActive`
 
 - Type: true/false
@@ -1823,13 +1794,6 @@ Returns an array containing the HTML elements used as Sequence's pagination.
 - Dependencies: `pagination: true` | `pagination: <CSS Selector>`
 
 Returns an array containing the HTML elements used as Sequence's individual pagination links.
-
-#### `pauseButton`
-
-- Type: Array
-- Dependencies: `pauseButton: true` | `pauseButton: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's pause button(s).
 
 #### `prevButton`
 
