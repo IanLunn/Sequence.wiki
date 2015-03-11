@@ -1663,11 +1663,78 @@ Or from the last argument of a callback:
   var sequenceElement = document.getElementById("sequence");
   var mySequence = sequence(sequenceElement);
 
-  mySequence.stepStarted(id, sequence) = function() {
+  mySequence.started(sequence) = function() {
 
     alert(sequence.currentStepId);
   }
 ```
+
+Properties that hold elements or arrays containing elements are prefixed with `$`.
+
+#### `$autoPlay`
+
+- Type: Array
+- Dependencies: `autoPlayButton: true` | `autoPlayButton: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's autoPlay button(s).
+
+#### `$canvas`
+
+- Type: HTMLElement
+
+Returns the HTML element used as Sequence's canvas.
+
+#### `$container`
+
+- Type: HTMLElement
+
+Returns the HTML element used as Sequence's container.
+
+#### `$currentPaginationLinks`
+
+- Type: HTMLElement Array
+
+Returns an array of the currently active HTML pagination elements
+
+#### `$next`
+
+- Type: Array
+- Dependencies: `nextButton: true` | `nextButton: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's next button(s).
+
+#### `$pagination`
+
+- Type: Array
+- Dependencies: `pagination: true` | `pagination: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's pagination.
+
+#### `$paginationLinks`
+
+- Type: Array
+- Dependencies: `pagination: true` | `pagination: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's individual pagination links.
+
+#### `$prev`
+
+- Type: Array
+- Dependencies: `prevButton: true` | `prevButton: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's previous button(s).
+
+#### `$screen`
+
+- Type: HTMLElement
+
+Returns the HTML element used as Sequence's screen.
+
+#### `$steps`
+
+- Type: Array
+
+Returns an array containing the HTML elements used as Sequence's steps.
 
 #### `animationMap`
 
@@ -1680,31 +1747,6 @@ Returns an object used by Sequence to know how many steps it will consist of, th
 - Type: true/false
 
 Returns whether the browser supports CSS animations.
-
-#### `autoPlayButton`
-
-- Type: Array
-- Dependencies: `autoPlayButton: true` | `autoPlayButton: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's autoPlay button(s).
-
-#### `canvas`
-
-- Type: HTMLElement
-
-Returns the HTML element used as Sequence's canvas.
-
-#### `container`
-
-- Type: HTMLElement
-
-Returns the HTML element used as Sequence's container.
-
-#### `currentPaginationLinks`
-
-- Type: HTMLElement Array
-
-Returns an array of the currently active HTML pagination elements
 
 #### `canvasPreviousPosition`
 
@@ -1764,13 +1806,6 @@ Returns whether autoPlay is active.
 
 Returns whether the navigationSkipThreshold is currently active (preventing the user from skipping steps).
 
-#### `nextButton`
-
-- Type: Array
-- Dependencies: `nextButton: true` | `nextButton: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's next button(s).
-
 #### `noOfSteps`
 
 - Type: Number
@@ -1783,44 +1818,11 @@ Returns the number of steps the Sequence instance is made up of.
 
 Returns Sequence's options - defaults combined with developer defined options.
 
-#### `pagination`
-
-- Type: Array
-- Dependencies: `pagination: true` | `pagination: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's pagination.
-
-#### `paginationLinks`
-
-- Type: Array
-- Dependencies: `pagination: true` | `pagination: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's individual pagination links.
-
-#### `prevButton`
-
-- Type: Array
-- Dependencies: `prevButton: true` | `prevButton: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's previous button(s).
-
 #### `prevStepId`
 
 - Type: Number
 
 Returns a number representing the step that was previously being viewed (the one before `currentStepId`).
-
-#### `screen`
-
-- Type: HTMLElement
-
-Returns the HTML element used as Sequence's screen.
-
-#### `steps`
-
-- Type: Array
-
-Returns an array containing the HTML elements used as Sequence's steps.
 
 #### `transformStyleSupported`
 
