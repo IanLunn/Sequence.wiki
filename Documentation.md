@@ -1600,11 +1600,11 @@ Note: even if `autoPlay` is disabled in the options, autoPlay can still later be
 
 Remove Sequence from the element it is attached to and stop all Sequence functionality.
 
-#### `_utils`
+#### `utils`
 
-`_utils` (utilities) are cross browser helper functions that may be useful in custom theme code.
+`utils` (utilities) are cross browser helper functions that may be useful in custom theme code.
 
-The following functions are available under the `_utils` property:
+The following functions are available under the `utils` property:
 
 ##### `addClass(elements, name)`
 
