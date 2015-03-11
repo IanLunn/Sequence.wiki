@@ -1799,6 +1799,12 @@ Returns whether Sequence is currently animating.
 
 Returns whether autoPlay is active.
 
+#### `modernizr`
+
+- Type: object
+
+Returns Sequence's custom build of [Modernizr](http://modernizr.com/download/#-cssanimations-csstransforms-csstransitions-svg-prefixed-teststyles-testprop-testallprops-prefixes-domprefixes).
+
 #### `navigationSkipThresholdActive`
 
 - Type: true/false
