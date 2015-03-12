@@ -1705,17 +1705,16 @@ Returns an array containing the HTML elements used as Sequence's next button(s).
 
 #### `$pagination`
 
-- Type: Array
+- Type: Object
 - Dependencies: `pagination: true` | `pagination: <CSS Selector>`
 
-Returns an array containing the HTML elements used as Sequence's pagination.
+Returns an object containing the HTML elements used as Sequence's pagination and pagination links, as well as the ID of the sequence element the pagination controls.
 
-#### `$paginationLinks`
+Object properties:
 
-- Type: Array
-- Dependencies: `pagination: true` | `pagination: <CSS Selector>`
-
-Returns an array containing the HTML elements used as Sequence's individual pagination links.
+- `relatedElement` - The ID/instance number of the Sequence element that pagination controls.
+- `elements` - An array containing the pagination elements associated with the Sequence instance
+- `links` - An array containing the pagination links that control the Sequence instance
 
 #### `$prev`
 
