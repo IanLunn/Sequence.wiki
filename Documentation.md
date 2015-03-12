@@ -1716,6 +1716,13 @@ Object properties:
 - `elements` - An array containing the pagination elements associated with the Sequence instance
 - `links` - An array containing the pagination links that control the Sequence instance
 
+#### `$preloader`
+
+- Type: Array
+- Dependencies: `pagination: true` | `pagination: <CSS Selector>`
+
+Returns an array containing the HTML elements used as Sequence's preloader(s).
+
 #### `$prev`
 
 - Type: Array
