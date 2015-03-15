@@ -1836,6 +1836,12 @@ Returns Sequence's options - defaults combined with developer defined options.
 
 Returns a number representing the step that was previously being viewed (the one before `currentStepId`).
 
+#### `stepsAnimating`
+
+- Type: Number
+
+Returns the number of steps that are currently animating.
+
 #### `transformStyleSupported`
 
 - Type: true/false
