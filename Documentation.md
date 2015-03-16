@@ -726,6 +726,8 @@ Whether the starting step should animate in to its active position.
 - `true`: The starting step will begin in its "start" position and move to its "animate-in" position when Sequence loads.
 - `false`: The starting step will begin in its "animate-in" position when Sequence loads.
 
+Note: In fallback mode, `startingStepAnimatesIn` will always be `false`.
+
 #### `cycle`
 
 - Type: true/false,
