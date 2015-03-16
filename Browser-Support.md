@@ -4,14 +4,13 @@ Sequence v2 has been tested and is working in the following browsers:
 - Google Chrome
 - Apple Safari
 - Opera
-- Microsoft Internet Explorer 11<sup>1</sup> 
-- Microsoft Internet Explorer 10<sup>1</sup> 
-- Microsoft Internet Explorer 9<sup>2</sup> 
-- Microsoft Internet Explorer 8<sup>23</sup> 
+- Microsoft Internet Explorer 11
+- Microsoft Internet Explorer 10
+- Microsoft Internet Explorer 9<sup>1</sup> 
+- Microsoft Internet Explorer 8<sup>12</sup> 
 
-<sup>1</sup>Uses fallback mode when 3D transforms are applied to the canvas  
-<sup>2</sup>Uses fallback mode  
-<sup>3</sup>Touch is disabled  
+<sup>1</sup>Uses fallback mode  
+<sup>2</sup>Touch is disabled  
 
 ## Detailed Browser Testing List
 
@@ -23,16 +22,16 @@ Sequence v2 has been tested and is working in the following browsers:
 | Apple Safari 8.0.3                 | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Opera 27                           | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | **Windows 8**                      |                 |                |             |
-| Internet Explorer 11               | ✓<sup>1</sup>   | 2.0.0-alpha.5  | 06/30/2014  |
-| Internet Explorer 10               | ✓<sup>1</sup>   | 2.0.0-alpha.5  | 06/30/2014  |
+| Internet Explorer 11               | ✓               | 2.0.0-alpha.5  | 06/30/2014  |
+| Internet Explorer 10               | ✓               | 2.0.0-alpha.5  | 06/30/2014  |
 | Mozilla Firefox 30                 | ✓               | 2.0.0-beta.1   | 07/03/2014  |
 | Google Chrome 35                   | ✓               | 2.0.0-beta.1   | 07/03/2014  |
 | Opera 22                           | ✓               | 2.0.0-beta.1   | 07/03/2014  |
 | **Windows 7**                      |                 |                |             |
-| Internet Explorer 11               | ✓<sup>1</sup>   | 2.0.0-alpha.5  | 06/30/2014  |
-| Internet Explorer 10               | ✓<sup>1</sup>   | 2.0.0-alpha.8  | 03/16/2015  |
-| Internet Explorer 9                | ✓<sup>2</sup>   | 2.0.0-alpha.8  | 03/16/2015  |
-| Internet Explorer 8                | ✓<sup>23</sup>  | 2.0.0-alpha.8  | 03/16/2015  |
+| Internet Explorer 11               | ✓               | 2.0.0-alpha.5  | 06/30/2014  |
+| Internet Explorer 10               | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
+| Internet Explorer 9                | ✓<sup>1</sup>   | 2.0.0-alpha.8  | 03/16/2015  |
+| Internet Explorer 8                | ✓<sup>12</sup>  | 2.0.0-alpha.8  | 03/16/2015  |
 | Mozilla Firefox 36                 | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Google Chrome 41                   | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Opera 28                           | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
@@ -47,6 +46,5 @@ Sequence v2 has been tested and is working in the following browsers:
 | Android Browser                    | ✓               | 2.0.0-beta.1   | 07/03/2014  |
 
 
-<sup>1</sup>Uses fallback mode when 3D transforms are applied to the canvas  
-<sup>2</sup>Uses fallback mode  
-<sup>3</sup>Touch is disabled
+<sup>1</sup>Uses fallback mode  
+<sup>2</sup>Touch is disabled
