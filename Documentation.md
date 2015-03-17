@@ -4,7 +4,7 @@
 
 Sequence allows you to create your own unique, animated themes for sliders, presentations, banners, accordions, and other step-based applications.
 
-The documentation will guide you through the process of creating your own Sequence from scratch, but if you'd rather just choose a theme that you can easily customize and add your own content to, visit the Sequence [theme store](http://sequencejs.com/) for pre-built [free](http://www.sequencejs.com/themes/category/free/) and [premium themes](http://www.sequencejs.com/themes/category/premium/). Should you wish to modify the animations of a theme, head to [Animation](#animation).
+This documentation will guide you through the process of creating your own Sequence from scratch, but if you'd rather just choose a theme that you can easily customize and add your own content to, visit the Sequence [theme store](http://sequencejs.com/) for pre-built [free](http://www.sequencejs.com/themes/category/free/) and [premium themes](http://www.sequencejs.com/themes/category/premium/). Should you wish to modify the animations of a theme, head to [Animation](#animation).
 
 ## Download Sequence
 
@@ -58,7 +58,7 @@ Place a link to Sequence, its third-party files, and the theme options file just
 
 **Note #2**: Where appropriate, you can instead place these scripts in the `<head></head>` of your page within a `window.onload` function or jQuery's `$(document).ready()`.
 
-**Require.js Support**: Sequence supports AMD and as such, it and its dependencies can be loaded via [require.js](http://requirejs.org/). [See an example here](https://github.com/IanLunn/Sequence/wiki/Load-Sequence-via-Require.js).
+**RequireJS Support**: Sequence supports AMD and as such, it and its dependencies can be loaded via [requireJS](http://requirejs.org/). [See an example here](https://github.com/IanLunn/Sequence/wiki/Load-Sequence-via-Require.js).
 
 Create an options file in the `scripts` directory and name it `sequence-theme.basic.js` (this is the file we referenced in the above code, below the references to third-party files and the Sequence library). Code specific to official Sequence themes will be placed in an options file like this with the naming convention `sequence-theme.<theme-name>.js`. Inside this file, initiate an instance of Sequence like so:
 
@@ -97,7 +97,7 @@ It is possible to place multiple instances of Sequence on the same page, like so
 
 Here the page will have two instances of Sequence, one attached to `<div id="sequence1"></div>`, the other `<div id="sequence2"></div>`.
 
-Tip: When Sequence is initiated, it is given a class of `seq-active`. You may like to use this class to override styles originally applied in case JavaScript is disbaled in the browser.
+**Tip**: When Sequence is initiated, it is given a class of `seq-active`. You may like to use this class to override styles originally applied in case JavaScript is disbaled in the browser.
 
 ### Add HTML (Structure)
 
@@ -105,26 +105,23 @@ Wherever you'd like Sequence to appear on your page, add Sequence’s HTML struc
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li>
-          <!-- Step 1 content here -->
-      </li>
-      <li>
-          <!-- Step 2 content here -->
-      </li>
-      <li>
-          <!-- Step 3 content here -->
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li>
+      <!-- Step 1 content here -->
+    </li>
+    <li>
+      <!-- Step 2 content here -->
+    </li>
+    <li>
+      <!-- Step 3 content here -->
+    </li>
+  </ul>
 </div>
 ```
 
 Sequence's HTML structure consists of:
 
 - A container (any element with an unique ID of your choosing)
-- A screen (any element with the class of `seq-screen`)
 - A canvas (any element with the class of `seq-canvas`)
 - Steps, which hold your content (think of these as slides -- we just like the name *steps* better because they do a whole lot more than just slide!)
 
@@ -137,21 +134,35 @@ The container is useful for the following:
 - Applying `overflow: hidden;` so no content appears outside of the container's boundaries
 - Adding additional Sequence elements such as navigation and pagination
 
-#### Screen Element
-
-The screen sits inside the container and controls the scale of Sequence where necessary. If for example you double the scale of a step, when that step is navigated to, the screen will shrink by half so the step perfectly fits in the container. We'll do just that in [animating the canvas](#animating-the-canvas).
-
 #### Canvas Element
 
-The canvas sits inside the screen and holds the steps. Like the screen, the canvas automatically animates to show the step being navigated to, controlling the X/Y/Z and rotate positions. The canvas can be animated in 2D or 3D space. We'll do just that in [animating the canvas](#animating-the-canvas).
+The canvas holds the steps.
 
-You do not need to apply styles to the screen or canvas (although you may like to apply reset/normalize styles for better browser consistency).
+By default, the [`animateCanvas`](#canvas-animation) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to.
 
-Note that when we refer to the canvas in the future, we mean both the screen *and* canvas (they basically work together to make sure the active step is always perfectly aligned in the container).
+```css
+.step1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.step2 {
+  position: absolute;
+  top: 400px;
+  left: 400px;
+}
+```
+
+In the above example step2 is positioned 400px from the top and left relative to the canvas. When the user navigates from the first step to the second, Sequence will automatically animate its canvas to show step 2.
+
+**Note**: Automatic canvas animation will only occur based on a step's offset positions -- for example when `position: absolute` or `position: relative` are used with `top`, `left`, `right`, and bottom` properties, or `margin`, `border` etc. CSS transforms do not create an offset position.
+
+**Note 2**: The canvas will animate using CSS transforms for best performance, regardless of the properties used to offset the step.
 
 #### Step Elements
 
-The steps hold your content. When a step is navigated to, it is given the class `animate-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given an `animate-out` class so you can move any of its elements to an "out" position, as you see fit.
+The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit.
 
 When a step becomes active (one that is being viewed), it is given a higher `z-index` property than the others, so that the active step sits on top. This functionality can be changed via the `moveActiveStepToTop` option.
 
@@ -161,19 +172,17 @@ In the last code example, we used an unordered list `<ul>` for the canvas and `<
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <section class="seq-canvas">
-      <article>
-          <!-- Step 1 content here -->
-      </article>
-      <article>
-          <!-- Step 2 content here -->
-      </article>
-      <article>
-          <!-- Step 3 content here -->
-      </article>
-    </section>
-  </div>
+  <section class="seq-canvas">
+    <article>
+      <!-- Step 1 content here -->
+    </article>
+    <article>
+      <!-- Step 2 content here -->
+    </article>
+    <article>
+      <!-- Step 3 content here -->
+    </article>
+  </section>
 </div>
 ```
 
@@ -181,7 +190,7 @@ Sequence knows the canvas is whichever element you give the `seq-canvas` and the
 
 #### Laying Out Elements and Some Examples
 
-You can layout your steps however you please. Unless you decide to disable the animateCanvas feature in [options](#animateCanvas), Sequence will automatically animate the screen and canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a 3D cube, in a random order, and so on -- and Sequence will move its screen and canvas accordingly so the active step always appears in the container. We'll look at laying out and [animating the canvas](#animating-the-canvas) later.
+You can layout your steps however you please. Unless you decide to disable the animateCanvas feature in [options](#animateCanvas), Sequence will automatically animate the canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a random order, and so on -- and Sequence will move its canvas accordingly so the active step always appears in the container.
 
 The following examples show a relative and absolute (layered) layout.
 
@@ -201,78 +210,72 @@ To add content to a step, simply place HTML within each step element:
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li>
-        <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-      </li>
-      <li>
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-      </li>
-      <li>
-        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li>
+      <h2 data-seq>Powered by Sequence.js</h2>
+      <h3 data-seq>The open-source CSS animation framework</h3>
+    </li>
+    <li>
+      <h2 data-seq>Create Unique Animated Themes</h2>
+      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+    </li>
+    <li>
+      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+    </li>
+  </ul>
 </div>
 ```
 
-**Note**: Pay careful attention to the `data-seq` attributes on the elements in the Sequence steps (or `<li>` elements). This attribute is known as a *watch* attribute. It tells Sequence we will later apply transitions to this element and Sequence should *watch* the element to determine when the step has finished animating. More on this in [Watch Elements](#watch-elements).
+Pay careful attention to the `data-seq` attributes on the elements in the Sequence steps (or `<li>` elements). This attribute is known as a *watch* attribute. It tells Sequence we will later apply transitions to this element and Sequence should *watch* the element to determine when the step has finished animating. More on this in [Watch Elements](#watch-elements).
 
-Beyond the initial structure of *containing element > screen > canvas > steps*, there are no limitations to what elements you can use in your Sequence content. Add as many elements as you like, a `<video>` element, a gif, a plain old `<div>`, an embedded video...it is entirely up to you.
+Beyond the initial structure of *containing element > canvas > steps*, there are no limitations to what elements you can use in your Sequence content. Add as many elements as you like, a `<video>` element, a gif, a plain old `<div>`, an embedded video...it is entirely up to you.
 
 In the above example, we've added `<h2>` and `<h3>` elements which we'll shortly animate via CSS.
 
 ### Watch Elements
 
-Telling Sequence which elements it should watch is an important part in creating a Sequence theme. Because Sequence can automatically navigate between steps via its [autoPlay](#autoplay) feature, it needs to know which elements you plan on animating so it can wait for them to end before considering the step as having finished animating. When a step finishes, Sequence will then automatically navigate to the next step after the `autoPlayDelay` time has experience, as defined in the `autoPlay` [options](#autoplay).
+Telling Sequence which elements it should watch is an important part in creating a Sequence theme. Because Sequence can automatically navigate between steps via its [autoPlay](#autoplay) feature, it needs to know which elements you plan on animating so it can wait for them to end before considering the step having finished animating. When a step finishes, Sequence will then automatically navigate to the next step after the `autoPlayDelay` time has experience, as defined in the `autoPlay` [options](#autoplay).
 
 To make an element a watched element, give it a `data-seq` attribute, like so:
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li>
-        <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-      </li>
-      <li>
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li>
+      <h2 data-seq>Powered by Sequence.js</h2>
+      <h3 data-seq>The open-source CSS animation framework</h3>
+    </li>
+    <li>
+      <h2 data-seq>Create Unique Animated Themes</h2>
+      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+    </li>
+  </ul>
 </div>
 ```
 
 In the above code, we've told Sequence it should watch the `<h2>` and `<h3>` elements in both steps.
 
-Let's assume in our CSS we've specified that both the `<h2>` and `<h3>` should move to their "animate-in" position over half a second (we'll do this shortly in [Add CSS](#add-css)).
+Let's assume in our CSS we've specified that both the `<h2>` and `<h3>` should move to their "in" position over half a second (we'll do this shortly in [Add CSS](#add-css)).
 
-When the "animate-in" phase begins, Sequence will look at all of its watched elements for the active step and determine how long they will transition for. In this case, they will transition for half a second. Sequence knows after a half second period the step has ended and it should begin the `autoPlayDelay` timer before automatically navigating to the next step.
+When the "in" phase begins, Sequence will look at all of its watched elements for the active step and determine how long they will transition for. In this case, they will transition for half a second. Sequence knows after a half second period the step has ended and it should begin the `autoPlayDelay` timer before automatically navigating to the next step.
 
 If you don't apply a transition to an element then it doesn't need to be watched. However, you may like for an element to have a transition but not be watched. For example, you may want the `<h2>` and `<h3>` elements to transition over a half second period but apply a 10 second transition to an image that slowly moves in the background. In this instance, you might use the following HTML:
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li>
-        <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-        <img src="fancy-product.jpg" alt="Our fancy product" />
-      </li>
-      <li>
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-        <img src="fancy-product.jpg" alt="Our fancy product" />
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li>
+      <h2 data-seq>Powered by Sequence.js</h2>
+      <h3 data-seq>The open-source CSS animation framework</h3>
+      <img src="fancy-product.jpg" alt="Our fancy product" />
+    </li>
+    <li>
+      <h2 data-seq>Create Unique Animated Themes</h2>
+      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+      <img src="fancy-product.jpg" alt="Our fancy product" />
+    </li>
+  </ul>
 </div>
 ```
 
@@ -317,7 +320,6 @@ In the CSS file, add the following and save it:
 }
 
 /* Reset */
-#sequence .seq-screen,
 #sequence .seq-canvas,
 #sequence .seq-canvas > * {
   margin: 0;
@@ -348,7 +350,7 @@ In the CSS file, add the following and save it:
 The CSS above adds a basic layout for the Sequence structure:
 
 - Makes the Sequence element 960px x 585px, centers it and prevents any content from overflowing its boundaries
-- Adds a mini-reset to the screen, canvas, and its steps for better browser consistency
+- Adds a mini-reset to the canvas and its steps for better browser consistency
 - Makes the steps sit side-by-side
 
 Now with this CSS in place, take a look at the web page containing the theme in a web browser.
@@ -381,15 +383,15 @@ Let's style our `<h2>` and `<h3>` element and then make them animate. Add the fo
 }
 
 /* Animate in positions for content */
-#sequence .animate-in h2,
-#sequence .animate-in h3 {
+#sequence .seq-in h2,
+#sequence .seq-in h3 {
   opacity: 1;
   transform: translate(0, 0);
 }
 
 /* Animate out positions for content */
-#sequence .animate-out h2,
-#sequence .animate-out h3 {
+#sequence .seq-out h2,
+#sequence .seq-out h3 {
   opacity: 1;
   transform: translate(0, 0);
 }
@@ -397,13 +399,13 @@ Let's style our `<h2>` and `<h3>` element and then make them animate. Add the fo
 
 In the first rulesets for `#sequence h2` and `#sequence h3`, we made the text invisible, moved `<h2>` up `20px`, and `<h3>` down `20px`.
 
-Sequence's true capabilities are demonstrated in the following rulesets. Sequence controls exactly when a step is given the classes of `animate-in` and `animate-out`, allowing you to control the animation of elements.
+Sequence's true capabilities are demonstrated in the following rulesets. Sequence controls exactly when a step is given the classes of `seq-in` and `seq-out`, allowing you to control the animation of elements.
 
-So, the next time you view the page and press the right arrow key, Sequence will automatically animate the canvas to show the second step, then apply the `animate-in` class to it. Our `#sequence .animate-in h2` and `#sequence .animate-in h3` rulesets will take effect and cause both the `<h2>` and `<h3>` to fade-in, and move to their respective positions over a `.5s` duration.
+So, the next time you view the page and press the right arrow key, Sequence will automatically animate the canvas to show the second step, then apply the `seq-in` class to it. Our `#sequence .seq-in h2` and `#sequence .seq-in h3` rulesets will take effect and cause both the `<h2>` and `<h3>` to fade-in, and move to their respective positions over a `.5s` duration.
 
 <img src="http://sequencejs.com/images/second-animation.gif" alt="Second Animation" />
 
-We applied the same declarations when a step is given the `animate-out` class so its elements remain in the same place as `animate-in`. Of course, if we want we can easily have the elements do something else when the `animate-out` class is applied, just by changing the CSS for `#sequence .animate-out h2` and `#sequence .animate-out h3`. Which elements animate and how they do, is entirely up to you.
+We applied the same declarations when a step is given the `seq-out` class so its elements remain in the same place as `seq-in`. Of course, if we want we can easily have the elements do something else when the `seq-out` class is applied, just by changing the CSS for `#sequence .seq-out h2` and `#sequence .seq-out h3`. Which elements animate and how they do, is entirely up to you.
 
 These are the very basics of how to begin animating with Sequence. We can add as many transitions as we like to as many elements as necessary. We can also change how the canvas animates or disable its animation entirely, so only the content animates.
 
@@ -412,8 +414,6 @@ To create some truly impressive and unique animated applications, keep reading t
 ### Animation
 
 Creating super cool animations is why we're really here, so let's get to it!
-
-**Note**: When we speak of the canvas, we're referring to both the screen and canvas elements (they both work together to make sure the active step is always aligned in the container).
 
 Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-content) can be animated.
 
@@ -425,92 +425,28 @@ By default, Sequence controls the animation of the canvas automatically via the 
 
 Regardless of how you position steps, Sequence will find the offsetLeft and offsetTop (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then use these values to move the canvas so the current step is always shown within the container. Simply lay out steps as you wish -- using the CSS you are used to -- and Sequence will animate to an active step as necessary.
 
-There is one special condition to the above. A step should not be given a `transform` property via CSS. The `transform` property should instead be specified as [data attributes](#using-data-attributes-to-transform-steps) applied to the step's HTML element. This is to work around current browser limitations.
-
-**Browser Support**: The latest versions of all major desktop browsers support 2D transforms. However, Internet Explorer versions 11 and below do not support the CSS property `transform-style: preserve-3d`. Should you use Sequence's 3D via the data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y`, Sequence will cause these browsers to go into [fallback mode](#browser-support-and-fallback-mode).
-
-##### Using Data Attributes to Transform Steps
-
-The following shows a step element with transforms applied to it via data-attributes:
-
-```html
-<li data-seq-x="100" data-seq-rotate-y="45" data-seq-scale="2">
-  <!-- Step content here -->
-</li>
-```
-
-The above code example will translate (move) the step along the X axis by 100px, rotate it on the Y axis (in 3D space) by 45 degrees, and scale it by 2 (doubling its size). When Sequence navigates to this step, the canvas is given the CSS properties `transform: translateX(-100px) translateZ(0) rotateY(-45deg)` and the screen `transform: translateZ(0) scale(.5)`, causing the step to perfectly fit within the container.
-
-*Tip*: Although we didn't specify a `data-seq-z` attribute above, it is nonetheless applied with a value of `0` to cause a browser to use hardware acceleration for its animations.
-
-A value doesn't require a unit identifier as translations are expected to represent pixels and rotations degrees.
-
-The following data attributes can be used to transform a step:
-
-###### `data-seq-x`
-
-Translates (moves) the step by the given amount of pixels along the X axis (in 2D space, up-and-down).
-
-Equivalent of CSS property: `transform: translateX()`.
-
-###### `data-seq-y`
-
-Translates (moves) the step by the given amount of pixels along the Y axis (in 2D space, side-to-side).
-
-Equivalent of CSS property: `transform: translateY()`.
-
-###### `data-seq-z`
-
-Translates (moves) the step by the given amount of pixels along the Z axis (in 3D space, away and toward the user's eye).
-
-Equivalent of CSS property: `transform: translateZ()`.
-
-###### `data-seq-rotate`
-
-Rotates the step clockwise around its origin (as specified by a `transform-origin` property) by the specified amount of degrees.
-
-Equivalent of CSS property: `transform: rotateZ()`.
-
-###### `data-seq-rotate-x`
-
-Rotates the step clockwise around its origin (as specified by a `transform-origin` property) on the X axis in 3D space.
-
-Equivalent of CSS property: `transform: rotateX()`.
-
-###### `data-seq-rotate-y`
-
-Rotates the step clockwise around its origin (as specified by a `transform-origin` property) on the Y axis in 3D space.
-
-Equivalent of CSS property: `transform: rotateY()`.
-
-###### `data-seq-scale`
-
-Specifies a 2D scaling operation.
-
 #### Animating the Content
 
-When a Sequence step is navigated to and becomes active, it is given a class of `animate-in`. The previously active step is given a class of `animate-out`. Using these classes, we can animation the content of Sequence using [CSS transitions](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Using_CSS_transitions).
+When a Sequence step is navigated to and becomes active, it is given a class of `seq-in`. The previously active step is given a class of `seq-out`. Using these classes, we can animation the content of Sequence using [CSS transitions](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Using_CSS_transitions).
 
 Here we have a basic structure for a Sequence theme that we created in the mini-tutorial:
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li class="animate-in">
-        <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-      </li>
-      <li>
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-      </li>
-      <li>
-        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li class="seq-in">
+      <h2 data-seq>Powered by Sequence.js</h2>
+      <h3 data-seq>The open-source CSS animation framework</h3>
+    </li>
+    <li>
+      <h2 data-seq>Create Unique Animated Themes</h2>
+      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+    </li>
+    <li>
+      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+    </li>
+  </ul>
 </div>
 ```
 
@@ -535,42 +471,40 @@ h3 {
 
 This CSS applies an `opacity` of `0` to the elements, along with a `transition-duration` that will cause the elements to animate over half a second, when their properties change (they haven't as yet).
 
-Now, when Sequence starts the first step is given a class of `animate-in`. This enables us to move the contents of the first step into position via CSS.
+Now, when Sequence starts the first step is given a class of `seq-in`. This enables us to move the contents of the first step into position via CSS.
 
 In the mini-tutorial, we applied the following which makes the `<h2>` and `<h3>` elements of the first slide fade-in and move into position:
 
 ```css
-#sequence .animate-in h2,
-#sequence .animate-in h3 {
+#sequence .seq-in h2,
+#sequence .seq-in h3 {
   opacity: 1;
   transform: translate(0, 0);
 }
 ```
 
-Note that we didn't define a `transition-duration` in this `animate-in` ruleset. We could have done but instead we just relied on CSS cascading and applied it to the default styles in the `h2, h3` rulset.
+Note that we didn't define a `transition-duration` in this `seq-in` ruleset. We could have done but instead we just relied on CSS cascading and applied it to the default styles in the `h2, h3` rulset.
 
-With the first step active, the second and third steps are in their "start" positions. As they don't have `animate-in` or `animate-out` classes applied to them, only the default styles still take effect.
+With the first step active, the second and third steps are in their "start" positions. As they don't have `seq-in` or `seq-out` classes applied to them, only the default styles still take effect.
 
-When a step is in its `animate-in` position, eventually it will need to be animated out (when the user presses the next button for example). Sequence will remove the `animate-in` class from the first step, and add a class of `animate-out`. The second step will then receive the `animate-in` class. Step 1 will have its content animated out and step 2 will animate in. The HTML will then look like this:
+When a step is in its `seq-in` position, eventually it will need to be animated out (when the user presses the next button for example). Sequence will remove the `seq-in` class from the first step, and add a class of `seq-out`. The second step will then receive the `seq-in` class. Step 1 will have its content animated out and step 2 will animate in. The HTML will then look like this:
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li class="animate-out" style="z-index: 2;">
-        <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-      </li>
-      <li class="animate-in" style="z-index: 3;">
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-      </li>
-      <li>
-        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li class="seq-out" style="z-index: 2;">
+      <h2 data-seq>Powered by Sequence.js</h2>
+      <h3 data-seq>The open-source CSS animation framework</h3>
+    </li>
+    <li class="seq-in" style="z-index: 3;">
+      <h2 data-seq>Create Unique Animated Themes</h2>
+      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+    </li>
+    <li>
+      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+    </li>
+  </ul>
 </div>
 ```
 
@@ -578,7 +512,7 @@ By default Sequence also controls the `z-index` property for steps using the `mo
 
 This process is applied to each step as and when that step becomes active.
 
-When the last step is active, if the `cycle` option is enabled (which it is be default), Sequence will remove the `animate-in` class from step 3, and add `animate-out`. Then, step 1 has the `animate-out` class removed (resetting its elements back to their starting positions), and adds `animate-in` again.
+When the last step is active, if the `cycle` option is enabled (which it is be default), Sequence will remove the `seq-in` class from step 3, and add `seq-out`. Then, step 1 has the `seq-out` class removed (resetting its elements back to their starting positions), and adds `seq-in` again.
 
 ## Browser Support and Fallback Mode
 
@@ -586,20 +520,17 @@ Sequence aims to work fully in the latest versions of all major browsers that su
 
 Please see the complete [list of supported browsers](https://github.com/IanLunn/Sequence/wiki/Browser-Support).
 
-In fallback mode, Sequence gives all steps a class of `animate-in` and will make each step `position: absolute`. When the user navigates between steps, the step's `left` position will be animated, the current step to `-100%` or `100%` (depending on the direction of navigation) and the next to `0` -- much like a traditional slider. This way, the user still gets to see all of the content available in your Sequence theme, just without so many fancy effects. In fallback mode, animation is controlled via JavaScript.
+In fallback mode, Sequence gives all steps a class of `seq-in` and will make each step `position: absolute`. When the user navigates between steps, the step's `left` position will be animated, the current step to `-100%` or `100%` (depending on the direction of navigation) and the next to `0` -- much like a traditional slider. This way, the user still gets to see all of the content available in your Sequence theme, just without so many fancy effects. In fallback mode, animation is controlled via JavaScript.
 
 When in fallback mode, the Sequence container is given a class of `seq-fallback` to allow you to change styles for a fallback theme accordingly and HTML structure is given the following styles via JavaScript:
 
 ```html
 <div id="sequence">
-
-  <div class="seq-screen" style="overflow: hidden; width: 100%; height: 100%;">
-    <ul class="seq-canvas" style="width: 100%; height: 100%;">
-      <li style="position: absolute; width: 100%; height: 100%;">
-        <!-- Step 1 content here -->
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas" style="width: 100%; height: 100%;">
+    <li style="position: absolute; width: 100%; height: 100%;">
+      <!-- Step 1 content here -->
+    </li>
+  </ul>
 </div>
 ```
 
@@ -619,26 +550,24 @@ The [`require3d` option](#require3d) will determine whether a theme requires the
 
 ### Add a No-JavaScript Fallback
 
-In a small percentage of browsers, JavaScript may be disabled which is the technology Sequence is built upon. In this case, to prevent an empty container from showing, nominate a step to be displayed by giving it a class of `animate-in`:
+In a small percentage of browsers, JavaScript may be disabled which is the technology Sequence is built upon. In this case, to prevent an empty container from showing, nominate a step to be displayed by giving it a class of `seq-in`:
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li class="animate-in">
-        <h2 data-seq>Powered by Sequence.js</h2>
-        <h3 data-seq>The open-source CSS animation framework</h3>
-      </li>
-      <li>
-        <h2 data-seq>Create Unique Animated Themes</h2>
-        <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-      </li>
-      <li>
-        <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-        <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li class="seq-in">
+      <h2 data-seq>Powered by Sequence.js</h2>
+      <h3 data-seq>The open-source CSS animation framework</h3>
+    </li>
+    <li>
+      <h2 data-seq>Create Unique Animated Themes</h2>
+      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
+    </li>
+    <li>
+      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
+      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
+    </li>
+  </ul>
 </div>
 ```
 
@@ -723,8 +652,8 @@ The step that should first be displayed when Sequence loads.
 
 Whether the starting step should animate in to its active position.
 
-- `true`: The starting step will begin in its "start" position and move to its "animate-in" position when Sequence loads.
-- `false`: The starting step will begin in its "animate-in" position when Sequence loads.
+- `true`: The starting step will begin in its "start" position and move to its "seq-in" position when Sequence loads.
+- `false`: The starting step will begin in its "seq-in" position when Sequence loads.
 
 Note: In fallback mode, `startingStepAnimatesIn` will always be `false`.
 
@@ -756,8 +685,8 @@ Whether there should be a delay between a step animating out and the next animat
 
 Whether animations should be reversed when a user navigates backwards by clicking a previous button/swiping/pressing the left key.
 
-- `true`: when navigating backwards, Sequence will animate the preceding step from its "animate-out" position to its "animate-in" position (creating a reversed animation).
-- `false`: when navigating backwards, Sequence will animate the preceding step from its "start" position to its "animate-in" position (as it does when navigating forwards).
+- `true`: when navigating backwards, Sequence will animate the preceding step from its "seq-out" position to its "seq-in" position (creating a reversed animation).
+- `false`: when navigating backwards, Sequence will animate the preceding step from its "start" position to its "seq-in" position (as it does when navigating forwards).
 
 #### `moveActiveStepToTop`
 
@@ -810,7 +739,7 @@ Whether Sequence should automatically control the canvas animation when a step i
 There are two reasons you may want to disabled `animateCanvas`:
 
 1. You don't need the canvas to animate because its steps are layered on top of each other using `position: absolute;`.
-2. You want to manually control the canvas animation. When step 1 is viewed, the Sequence element will be given the class of `seuence-step1`, and so on. Using these classes you can control animation manually using either CSS3 or JavaScript via Sequence's [API](#api).
+2. You want to manually control the canvas animation. When step 1 is viewed, the Sequence element will be given the class of `seq-step1`, and so on. Using these classes you can control animation manually using either CSS3 or JavaScript via Sequence's [API](#api).
 
 #### `animateCanvasDuration`
 
@@ -1331,16 +1260,14 @@ In the following example, when `hashTags` is enabled and the second step becomes
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li id="intro">
-        <h2 data-seq>Built using Sequence.js</h2>
-      </li>
-      <li id="second-step">
-        <h2 data-seq>Super awesome!</h2>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li id="intro">
+      <h2 data-seq>Built using Sequence.js</h2>
+    </li>
+    <li id="second-step">
+      <h2 data-seq>Super awesome!</h2>
+    </li>
+  </ul>
 </div>
 ```
 
@@ -1357,13 +1284,11 @@ In the following example, when `hashTags` and `hashDataAttribute` are true, and 
 
 ```html
 <div id="sequence">
-  <div class="seq-screen">
-    <ul class="seq-canvas">
-      <li id="intro" data-seq-hashtag="superAwesome">
-        <h2 data-seq>Built using Sequence.js</h2>
-      </li>
-    </ul>
-  </div>
+  <ul class="seq-canvas">
+    <li id="intro" data-seq-hashtag="superAwesome">
+      <h2 data-seq>Built using Sequence.js</h2>
+    </li>
+  </ul>
 </div>
 ```
 
@@ -1452,7 +1377,7 @@ Executed when a step animation starts.
 - `sequence`: All properties and methods available to this instance
 
 #### `stepEnded(id, sequence)`
-Executed when a step animation ends (both the animate-in and animate-out phases finish).
+Executed when a step animation ends (both the "in" and "out" phases finish).
 
 - `id`: The id of the step that finished animating
 
@@ -1731,12 +1656,6 @@ Returns an array containing the HTML elements used as Sequence's preloader(s).
 - Dependencies: `prevButton: true` | `prevButton: <CSS Selector>`
 
 Returns an array containing the HTML elements used as Sequence's previous button(s).
-
-#### `$screen`
-
-- Type: HTMLElement
-
-Returns the HTML element used as Sequence's screen.
 
 #### `$steps`
 
