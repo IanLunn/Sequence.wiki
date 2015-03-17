@@ -21,25 +21,30 @@ Sequence v2 has been tested and is working in the following browsers:
 | Google Chrome 41                   | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Apple Safari 8.0.3                 | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Opera 27                           | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
-| **Windows 8**                      |                 |                |             |
-| Internet Explorer 11               | ✓               | 2.0.0-alpha.5  | 06/30/2014  |
+| **Windows 8.1**                    |                 |                |             |
+| Internet Explorer 11               | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
 | Internet Explorer 10               | ✓               | 2.0.0-alpha.5  | 06/30/2014  |
-| Mozilla Firefox 30                 | ✓               | 2.0.0-beta.1   | 07/03/2014  |
-| Google Chrome 35                   | ✓               | 2.0.0-beta.1   | 07/03/2014  |
-| Opera 22                           | ✓               | 2.0.0-beta.1   | 07/03/2014  |
+| Mozilla Firefox 34                 | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| Google Chrome 40                   | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| Opera 28                           | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
 | **Windows 7**                      |                 |                |             |
-| Internet Explorer 11               | ✓               | 2.0.0-alpha.5  | 06/30/2014  |
+| Internet Explorer 11               | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
 | Internet Explorer 10               | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Internet Explorer 9                | ✓<sup>1</sup>   | 2.0.0-alpha.8  | 03/16/2015  |
 | Internet Explorer 8                | ✓<sup>12</sup>  | 2.0.0-alpha.8  | 03/16/2015  |
 | Mozilla Firefox 36                 | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Google Chrome 41                   | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
 | Opera 28                           | ✓               | 2.0.0-alpha.8  | 03/16/2015  |
-| **Apple iOS 7.1.1 (iPad & iPhone)**|                 |                |             |
-| Apple Safari                       | ✓               | 2.0.0-alpha.3  | 06/24/2014  |
-| Google Chrome 35                   | ✓               | 2.0.0-alpha.3  | 06/24/2014  |
-| **Android 4.4.2 (Nexus 7)**        |                 |                |             |
-| Mozilla Firefox 23                 | ✓               | 2.0.0-alpha.3  | 06/24/2014  |
+| **Apple iOS 8.2 iPad**             |                 |                |             |
+| Apple Safari                       | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| Google Chrome 41                   | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| **Apple iOS 7.1.2 iPhone**         |                 |                |             |
+| Apple Safari                       | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| Google Chrome 35                   | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| **Windows Phone 8.1 (Lumia 630)**  |                 |                |             |
+| Internet Explorer                  | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
+| **Android 4.4.4 (Nexus 7)**        |                 |                |             |
+| Mozilla Firefox 35                 | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
 | Google Chrome 33                   | ✓               | 2.0.0-alpha.3  | 06/24/2014  |
 | **Android 2.3.6**                  |                 |                |             |
 | Mozilla Firefox 23                 | ✓               | 2.0.0-beta.1   | 07/03/2014  |
