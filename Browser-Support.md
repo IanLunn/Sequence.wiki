@@ -43,9 +43,9 @@ Sequence v2 has been tested and is working in the following browsers:
 | Google Chrome 35                   | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
 | **Windows Phone 8.1 (Lumia 630)**  |                 |                |             |
 | Internet Explorer                  | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
-| **Android 4.4.4 (Nexus 7)**        |                 |                |             |
-| Mozilla Firefox 35                 | ✓               | 2.0.0-alpha.8  | 03/17/2015  |
-| Google Chrome 33                   | ✓               | 2.0.0-alpha.3  | 06/24/2014  |
+| **Android 5.1 (Nexus 7)**          |                 |                |             |
+| Mozilla Firefox 36                 | ✓               | 2.0.0-alpha.8  | 03/18/2015  |
+| Google Chrome 40                   | ✓               | 2.0.0-alpha.8  | 03/18/2015  |
 | **Android 2.3.6**                  |                 |                |             |
 | Mozilla Firefox 23                 | ✓               | 2.0.0-beta.1   | 07/03/2014  |
 | Android Browser                    | ✓               | 2.0.0-beta.1   | 07/03/2014  |
