@@ -1006,8 +1006,6 @@ CSS:
 
 Sequence's preloader allows the ability to hide content or display some form of loading indicator until your chosen content has loaded.
 
-**Browser Support:** Sequence's preloader is disabled in Internet Explorer 8.
-
 Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded. [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-Party-Library-Support).
 
 To use Sequence's preloader, please add a reference to `imagesloaded.pkgd.min.js` above your reference to the Sequence library, like so:
@@ -1028,7 +1026,7 @@ To use Sequence's preloader, please add a reference to `imagesloaded.pkgd.min.js
 
 When the preloader is being used, the Sequence element is give a class of `seq-preloading`. Both the Sequence element and the preloader element are given a class of `seq-preloaded` when preloading is complete.
 
-When using the default preloader, default styles are also applied. These styles can be overridden via CSS (except for the animation wich is driven by SVG) . If you'd like a unique preloader, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please. To do this specify a custom preloader with your own class or ID selector on the `preloader` option, such as `preloader: ".my-preloader"` and add the element to your HTML, like so: `<div class="my-preloader">Preloading...</div>`. This element will have no default styles so you can style it using your own CSS. Like the default preloader, when Sequence finishes preloading, your custom preload element will be given the class `seq-preloaded`. You might like to use this class to apply styles to remove the preloader, such as `display: none`, `z-index: -1` etc. A custom preloader element can be placed anywhere on the page.
+When using the default preloader (`preloader: true`), default styles are also applied. These styles can be overridden via CSS (except for the animation wich is driven by SVG). If you'd like to use a preloader of your own, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please. To do this specify a custom preloader with your own class or ID selector on the `preloader` option, such as `preloader: ".my-preloader"` and add the element to your HTML, like so: `<div class="my-preloader">Preloading...</div>`. This element will have no default styles so you can style it using your own CSS. Like the default preloader, when Sequence finishes preloading, your custom preload element will be given the class `seq-preloaded`. You might like to use this class to apply styles to remove the preloader, such as `display: none`, `z-index: -1` etc. A custom preloader element can be placed anywhere on the page.
 
 If using the default preloader with the option `preloader: true`, the following HTML will be appended to the Sequence element:
 
@@ -1037,14 +1035,11 @@ HTML:
 ```html
 <div class="seq-preloader">
   <svg height="16" width="42" class="seq-preload-indicator" xmlns="http://www.w3.org/2000/svg">
-    <circle class="seq-preload-circle" cx="4" cy="8" r="4" opacity="0">
-      <animate attributeName="opacity" values="0;1;0;0" dur="1.25s" repeatCount="indefinite" />
+    <circle class="seq-preload-circle seq-preload-circle-1" cx="4" cy="8" r="4">
     </circle>
-    <circle class="seq-preload-circle" cx="17" cy="8" r="6" opacity="0">
-      <animate attributeName="opacity" values="0;1;0;0" dur="1.25s" begin="150ms" repeatCount="indefinite" />
+    <circle class="seq-preload-circle seq-preload-circle-2" cx="17" cy="8" r="6">
     </circle>
-    <circle class="seq-preload-circle" cx="34" cy="8" r="8" opacity="0">
-      <animate attributeName="opacity" values="0;1;0;0" dur="1.25s" begin="300ms" repeatCount="indefinite" />
+    <circle class="seq-preload-circle seq-preload-circle-3" cx="34" cy="8" r="8">
     </circle>
   </svg>
 </div>
@@ -1054,6 +1049,16 @@ With the following CSS appended to `<head></head>` within `<style></style>` tags
 
 CSS:
 ```css
+  @keyframes seq-preloader {
+    50% {
+      opacity: 1;
+    }
+  
+    100% {
+      opacity: 0;
+    }
+  }
+
   .seq-preloader {
     background: white;
     visibility: visible;
@@ -1068,7 +1073,7 @@ CSS:
     bottom: 0;
   }
 
-  .seq-preloaded .seq-preloader {
+  .seq-preloader.seq-preloaded {
     opacity: 0;
     visibility: hidden;
     transition: visibility 0s .5s, opacity .5s;
@@ -1087,6 +1092,43 @@ CSS:
     height: 12px;
     width: 12px;
     fill: #FF5A05;
+    opacity: 0;
+    animation: seq-preloader 1.25s infinite;
+  }
+
+  .seq-preload-circle-2 {
+    animation-delay: .15s;
+  }
+
+  .seq-preload-circle-3 {
+    animation-delay: .3s;
+  }
+
+  .seq-preload-indicator-fallback {
+    width: 42px;
+    overflow: visible;
+  }
+
+  .seq-preload-indicator-fallback .seq-preload-circle {
+    width: 8px;
+    height:8px;
+    background-color: #FF5A05;
+    border-radius: 100%;
+    opacity: 1;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .seq-preload-indicator-fallback .seq-preload-circle-2 {
+    margin-left: 3px;
+    margin-right: 3px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .seq-preload-indicator-fallback .seq-preload-circle-3 {
+    width: 16px;
+    height: 16px;
   }
 ```
 
