@@ -1,6 +1,6 @@
 **This is the Sequence v2 documentation. [For v1 please go here](http://www.sequencejs.com/developers/documentation/)**.
 
-## Intro
+## Introduction
 
 Sequence allows you to create your own unique, animated themes for sliders, presentations, banners, accordions, and other step-based applications.
 
