@@ -1006,6 +1006,8 @@ CSS:
 
 Sequence's preloader allows the ability to hide content or display some form of loading indicator until your chosen content has loaded.
 
+**Browser Support:** Sequence's preloader is disabled in Internet Explorer 8.
+
 Sequence relies on the third-party [imagesLoaded](https://github.com/desandro/imagesloaded/) to determine when images have loaded. [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-Party-Library-Support).
 
 To use Sequence's preloader, please add a reference to `imagesloaded.pkgd.min.js` above your reference to the Sequence library, like so:
@@ -1022,92 +1024,83 @@ To use Sequence's preloader, please add a reference to `imagesloaded.pkgd.min.js
 
 - `true`: Append the default preloader element with the CSS selector (`.seq-preloader`) to the Sequence element, and add the preloader styles to `<head></head>`
 - `false`: Don't use a preloader
-- class/ID selector: Use a preloader but change the default selector to a class/ID selector of you liking
+- class/ID selector: Use a preloader element and styles of your own
 
-When the preloader is being used, the Sequence element is give a class of `seq-preloading` during the preloading phase, then `seq-preloaded` when preloading is complete.
+When the preloader is being used, the Sequence element is give a class of `seq-preloading`. Both the Sequence element and the preloader element are given a class of `seq-preloaded` when preloading is complete.
 
-**Note**: when using the default preloader, default styles are also applied. These styles can be overwritten via CSS (except for the animation wich is driven by SVG) . If you'd like a more unique preloader, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please.
+When using the default preloader, default styles are also applied. These styles can be overridden via CSS (except for the animation wich is driven by SVG) . If you'd like a unique preloader, it's recommend you use a CSS selector for the `preloader` element and apply your own preloader element to the page for styling however you please. To do this specify a custom preloader with your own class or ID selector on the `preloader` option, such as `preloader: ".my-preloader"` and add the element to your HTML, like so: `<div class="my-preloader">Preloading...</div>`. This element will have no default styles so you can style it using your own CSS. Like the default preloader, when Sequence finishes preloading, your custom preload element will be given the class `seq-preloaded`. You might like to use this class to apply styles to remove the preloader, such as `display: none`, `z-index: -1` etc. A custom preloader element can be placed anywhere on the page.
 
-If using `preloader: true`, and the browser supports SVG, the following preloading HTML will be applied to the document:
+If using the default preloader with the option `preloader: true`, the following HTML will be appended to the Sequence element:
 
 HTML:
 
 ```html
 <div class="seq-preloader">
-    <svg class="preload" xmlns="http://www.w3.org/2000/svg">
-      <circle class="circle" cx="6" cy="6" r="6" opacity="0">
-        <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite" />
-      </circle>
-      <circle class="circle" cx="22" cy="6" r="6" opacity="0">
-        <animate attributeName="opacity" values="0;1;0" dur="1s" begin="150ms" repeatCount="indefinite" />
-      </circle>
-      <circle class="circle" cx="38" cy="6" r="6" opacity="0">
-        <animate attributeName="opacity" values="0;1;0" dur="1s" begin="300ms" repeatCount="indefinite" />
-      </circle>
-    </svg>
+  <svg height="16" width="42" class="seq-preload-indicator" xmlns="http://www.w3.org/2000/svg">
+    <circle class="seq-preload-circle" cx="4" cy="8" r="4" opacity="0">
+      <animate attributeName="opacity" values="0;1;0;0" dur="1.25s" repeatCount="indefinite" />
+    </circle>
+    <circle class="seq-preload-circle" cx="17" cy="8" r="6" opacity="0">
+      <animate attributeName="opacity" values="0;1;0;0" dur="1.25s" begin="150ms" repeatCount="indefinite" />
+    </circle>
+    <circle class="seq-preload-circle" cx="34" cy="8" r="8" opacity="0">
+      <animate attributeName="opacity" values="0;1;0;0" dur="1.25s" begin="300ms" repeatCount="indefinite" />
+    </circle>
+  </svg>
 </div>
 ```
 
-If Using `preloader: true`, and the browser *doesn't* support SVG, the following preloader HTML will be applied to the document:
-
-```html
-<div class="preload fallback">
-  <div class="circle"></div>
-  <div class="circle"></div>
-  <div class="circle"></div>
-</div>
-```
-
-**Browser support**: The SVG preloader will automatically animate the preloader icon using Sequence's default animation. When the browser doesn't support SVG, JavaScript will instead be used to animate the preloader icon.
-
-If Using `preloader: true`, the following CSS is added to layout the preloader:
+With the following CSS:
 
 CSS:
 ```css
   .seq-preloader {
+    background: white;
+    visibility: visible;
+    opacity: 1;
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
     z-index: 9999;
     height: 100%;
     width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
   }
 
-  .seq-preloader .preload .circle {
+  .seq-preloaded .seq-preloader {
+    opacity: 0;
+    visibility: hidden;
+    transition: visibility 0s .5s, opacity .5s;
+  }
+
+  .seq-preload-indicator {
+    overflow: visible;
     position: relative;
-    top: -50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .seq-preload-circle {
     display: inline-block;
     height: 12px;
     width: 12px;
-    fill: #ff9442;
-  }
-
-  .preload {
-    position: relative;
-    top: 50%;
-    display: block;
-    height: 12px;
-    width: 48px;
-    margin: -6px auto 0 auto;
-  }
-
-  .preload-complete {
-    opacity: 0;
-    visibility: hidden;
-    transition: .5s;
-  }
-
-  .preload.fallback .circle {
-    float: left;
-    margin-right: 4px;
-    background-color: #ff9442;
-    border-radius: 6px;
+    fill: #FF5A05;
   }
 ```
 
 **Note**: Vendor prefixes are omitted from the above CSS for brevity.
+
+If you'd like to use the default preloader but want to modify some of its styles, for example, you'd like to change the `fill` color of the circle indicators to red, add the following to your stylesheet:
+
+```css
+.seq-preload-circle {
+  fill: red !important;
+}
+```
+
+The use of `!important` will make sure your styles override the default ones added to the `<head></head>` of the page. Alternatively, you may increase the specificity of the selector, for example: `.sequence .seq-preload-circle`.
 
 ##### `preloadTheseSteps`
 
@@ -1193,6 +1186,8 @@ When the left button is pressed, the Sequence event `self.prev()` is initiated. 
 ### Touch Swipe
 
 Touch swipe capabilities are powered via the third-party library [Hammer.js](http://eightmedia.github.io/hammer.js/). [Third-party support details](https://github.com/IanLunn/Sequence/wiki/Third-Party-Library-Support).
+
+**Browser Support:** Touch capabilities are disabled in Internet Explorer 8.
 
 To use Sequence's touch features, please add a reference to `hammer.min.js` above your reference to the Sequence library, like so:
 
