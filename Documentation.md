@@ -1050,7 +1050,7 @@ HTML:
 </div>
 ```
 
-With the following CSS:
+With the following CSS appended to `<head></head>` within `<style></style>` tags:
 
 CSS:
 ```css
