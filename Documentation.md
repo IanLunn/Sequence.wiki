@@ -1134,15 +1134,21 @@ CSS:
 
 **Note**: Vendor prefixes are omitted from the above CSS for brevity.
 
-If you'd like to use the default preloader but want to modify some of its styles, for example, you'd like to change the `fill` color of the circle indicators to red, add the following to your stylesheet:
+###### Changing Default Styles
+
+If you'd like to use the default preloader but want to modify some of its styles, they can be easily overriden in your CSS. As the default styles are appended to the end of the `<head></head>` element (and your stylesheets will must likely be declared above it, you'll need to be sure your overriding styles have a greater specifity. To do that, you can either make an overriding selector more specific or use the `!important` tag.
+
+The following are some of the common changes made to the default preloader styles.
+
+####### Color of Circle Indicators
+
+To change the color of the preloader indicator circles, add the following to your stylesheet:
 
 ```css
 .seq-preload-circle {
   fill: red !important;
 }
 ```
-
-The use of `!important` will make sure your styles override the default ones added to the `<head></head>` of the page. Alternatively, you may increase the specificity of the selector, for example: `.sequence .seq-preload-circle`.
 
 ##### `preloadTheseSteps`
 
