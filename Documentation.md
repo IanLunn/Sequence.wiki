@@ -26,7 +26,7 @@ npm install sequencejs
 
 Some directories and files in the package that you may want to familiarize yourself with:
 
-- `index.html`: The demo theme for Sequence
+- `index.html`: Sequence's Basic Theme
 - scripts:
   - `sequence.js`: Production ready, unminified version of Sequence
   - `sequence.min.js`: Production ready, minified version of Sequence
@@ -46,7 +46,7 @@ The following is a mini-tutorial that will set up the Basic Theme that you can b
 
 ### Add Sequence
 
-Place a link to Sequence, its third-party files, and the theme options file just before the `</body>` element of your page:
+Place a link to Sequence, its third-party files, and the theme options file just before the `</body>` element in your HTML page:
 ```html
 <script src="scripts/imagesloaded.pkgd.min.js"></script>
 <script src="scripts/hammer.min.js"></script>
@@ -140,19 +140,19 @@ The canvas holds the steps.
 
 By default, the [`animateCanvas`](#canvas-animation) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to.
 
-Open `index.html` in your favorite modern browser. So far, we don't have much, but try pressing your keyboard's left and right arrow keys. The canvas will automatically animate to always show the active step.
+Open the HTMl page in your favorite modern browser. So far, we don't have much, but try pressing your keyboard's left and right arrow keys. The canvas will automatically animate to always show the active step.
 
 ![Basic canvas animation](http://www.sequencejs.com/images/documentation/tutorial-canvas-animation.gif)
 
 #### Step Elements
 
-The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit.
+The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit. More on this in [Animating the Content][#animating-the-content]
 
 When a step becomes active (one that is being viewed), it is given a higher `z-index` property than the others, so that the active step sits on top. This functionality can be changed via the `moveActiveStepToTop` option.
 
 #### Choosing Elements
 
-In the last code example, we used an unordered list `<ul>` for the canvas and `<li>` for the steps, but Sequence will allow you to use other elements too. For example, assuming you want to use `<section>` and `<article>`, the following code can be used:
+In the last code example, we used an unordered list `<ul>` for the canvas and `<li>` for the steps, but Sequence will allow you to use other elements too. For example, assuming you want to use `<section>` and `<article>`:
 
 ```html
 <div id="sequence">
@@ -225,7 +225,7 @@ Beyond the initial structure of *containing element > canvas > steps*, there are
 
 Pay careful attention to the `data-seq` attributes added to some of the HTML elements. This is known as Sequence's *watch* attribute. It tells Sequence this element will transition and Sequence should *watch* the element to determine when the step has finished animating. More on this later in [Watch Elements](#watch-elements).
 
-### Add CSS
+### Add Styles
 
 In the `<head></head>` of your page, add the following reference to a stylesheet:
 
@@ -327,7 +327,7 @@ In the CSS file, add the following and save it:
 
 The CSS above adds a basic layout and styles for the Sequence structure, as follows:
 
-- The Sequence container is 100% x 585px, centered, and content is prevented from overflowing its boundaries
+- The Sequence container is 100% wide and 585px tall, centered, and content is prevented from overflowing its boundaries
 - A mini-reset is applied to the canvas and its steps for better browser consistency
 - The canvas and steps are made the same height/width as the container
 - The steps are made to sit side-by-side (using `display: inline-block` and `white-space: nowrap`)
@@ -335,30 +335,38 @@ The CSS above adds a basic layout and styles for the Sequence structure, as foll
 - Each step is given a different background color
 - General styles are applied to the text
 
-Save the CSS file and take a look at `index.html` in your browser again.
+Now preview the HTML file in your browser again.
 
 ![Basic theme styled](http://www.sequencejs.com/images/documentation/basic-theme-styled.gif)
 
 That's cool, but not that impressive though, is it? Don't worry, this is just the very start of what Sequence is capable of - your imagination is the only limitation!
 
-So far, we have our content styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to [animate the content](#animating-the-content) as well.
+So far, we have our content styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to animate its content as well.
 
-Let's style our `<h2>` and `<h3>` element and then make them animate. Add the following to the CSS file and save it:
+### Animation
+
+When a Sequence step becomes active, it is given a class of `seq-in`. When our page first loads, step 1 (the first `<li>` element) will be active, and as such, Sequence will give it the class `seq-in`. When we navigate to the next step, step 1 will be given the class `seq-out` and step 2 the class of `seq-in`. This process will repeat with each step.
+
+By applying styles to these class names, we can produce unique transitions for our theme -- no two themes ever need be the same!
+
+Add the following to the CSS file and save it:
 
 ```css
-/* Starting positions and default styles for content */
+/* Starting positions */
 #sequence h2,
 #sequence h3 {
-  display: block;
   opacity: 0;
-  transition-duration: .5s;
+  -webkit-transition-duration: 0.4s;
+  transition-duration: 0.4s;
 }
 
 #sequence h2 {
+  -webkit-transform: translate(0, -20px);
   transform: translate(0, -20px);
 }
 
 #sequence h3 {
+  -webkit-transform: translate(0, 20px);
   transform: translate(0, 20px);
 }
 
@@ -366,6 +374,7 @@ Let's style our `<h2>` and `<h3>` element and then make them animate. Add the fo
 #sequence .seq-in h2,
 #sequence .seq-in h3 {
   opacity: 1;
+  -webkit-transform: translate(0, 0);
   transform: translate(0, 0);
 }
 
@@ -373,9 +382,72 @@ Let's style our `<h2>` and `<h3>` element and then make them animate. Add the fo
 #sequence .seq-out h2,
 #sequence .seq-out h3 {
   opacity: 1;
+  -webkit-transform: translate(0, 0);
   transform: translate(0, 0);
 }
 ```
+
+Preview the HTML file in your browser.
+
+![Basic theme animated](www.sequencejs.com/images/documentation/basic-theme-animated.gif)
+
+Using the `seq-in` and `seq-out` classes, we've animated our content. Each time a step becomes active, the `<h2>` and `<h3>` elements fade in and subtly slide into place.
+
+Let's take a deeper look at how that worked.
+
+Firstly, we set up the *starting* positions for our animated elements:
+
+```css
+/* Starting positions */
+#sequence h2,
+#sequence h3 {
+  opacity: 0;
+  -webkit-transition-duration: 0.4s;
+  transition-duration: 0.4s;
+}
+
+#sequence h2 {
+  -webkit-transform: translate(0, -20px);
+  transform: translate(0, -20px);
+}
+
+#sequence h3 {
+  -webkit-transform: translate(0, 20px);
+  transform: translate(0, 20px);
+}
+```
+
+We made the elements transparent with the `opacity` property and stated that they should transition over a period of `.4s`. `<h2>` was moved up by `20px` and `<h3>` down by the same amount. These are our "starting" positions.
+
+Next, we set up the *animate in* positions:
+
+```css
+/* Animate in positions for content */
+#sequence .seq-in h2,
+#sequence .seq-in h3 {
+  opacity: 1;
+  -webkit-transform: translate(0, 0);
+  transform: translate(0, 0);
+}
+```
+
+With these styles, when a step is given the `seq-in` class, its `<h2>` and `<h3>` will transition to opaque and move from their *starting* positions.
+
+Finally, the *animate out* positions are specified:
+
+```css
+/* Animate out positions for content */
+#sequence .seq-out h2,
+#sequence .seq-out h3 {
+  opacity: 1;
+  -webkit-transform: translate(0, 0);
+  transform: translate(0, 0);
+}
+```
+
+You may notice that these are the exact same styles applied for the *animate in* positions. This is because when the step loses its *active* status and Sequence changes its class from `seq-in` to `seq-out`, we want the styles to remain in place. If you don't specify *animate out* positions via the `seq-out` class, the elements will move back to their *starting* position. You could also specify different styles for the `seq-out` class so that the elements do something different as they animate out. The choice is entirely up to you.
+
+One of Sequence's key philosophies is to allow you to use CSS in the way you are used to. This means, the cascade works as it usually would. In our code, we relied on the cascade to apply the `transition-duration` of `.4s` for both *animate in* and *animate out* phases.
 
 In the first rulesets for `#sequence h2` and `#sequence h3`, we made the text invisible, moved `<h2>` up `20px`, and `<h3>` down `20px`.
 
@@ -390,10 +462,6 @@ We applied the same declarations when a step is given the `seq-out` class so its
 These are the very basics of how to begin animating with Sequence. We can add as many transitions as we like to as many elements as necessary. We can also change how the canvas animates or disable its animation entirely, so only the content animates.
 
 To create some truly impressive and unique animated applications, keep reading to discover how Sequence works and how you can make best use of it, or if you'd rather, go take a look at some of Sequence's [pre-built themes](http://sequencejs.com/) for inspiration.
-
-
-
-### Animation
 
 Creating super cool animations is why we're really here, so let's get to it!
 
