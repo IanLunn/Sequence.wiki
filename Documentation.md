@@ -1060,7 +1060,6 @@ CSS:
   }
 
   .seq-preloader {
-    pointer-events: none;
     background: white;
     visibility: visible;
     opacity: 1;
@@ -1075,7 +1074,6 @@ CSS:
   }
 
   .seq-preloader.seq-preloaded {
-    z-index: -1;
     opacity: 0;
     visibility: hidden;
     transition: visibility 0s .5s, opacity .5s;
