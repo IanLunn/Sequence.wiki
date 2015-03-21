@@ -146,7 +146,7 @@ Open the HTML page in your favorite modern browser. So far, we don't have much, 
 
 #### Step Elements
 
-The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit. More on this in [Animating the Content](#animating-the-content).
+The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit. More on this in [Animating Content](#animating-content).
 
 When a step becomes active (one that is being viewed), it is given a higher `z-index` property than the others, so that the active step sits on top. This functionality can be changed via the `moveActiveStepToTop` option.
 
@@ -329,9 +329,9 @@ So far, we have our content styled nicely and Sequence is automatically [animati
 
 ## Animation
 
-Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-content) can be animated.
+Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-content) can be animated.
 
-### Animating the Content
+### Animating Content
 
 Sequence steps have three phases that they go through when they become active and inactive again.
 
