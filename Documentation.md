@@ -39,10 +39,8 @@ Some directories and files in the package that you may want to familiarize yours
 Setting up a theme consists of:
 
 1. [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page
-2. [adding your content](#add-content) and [telling Sequence which elements to watch](#watch-elements)
-3. [animating](#animation) the transitions between your content via CSS transitions.
-
-The following is a mini-tutorial that will set up the Basic Theme that you can build upon. This theme is included with Sequence.
+2. [adding your content](#add-content) and [styling it](#add-styles)
+3. [animating](#animation) the canvas and/or content transitions, and [telling Sequence which elements to watch](#watch-elements)
 
 ### Add Sequence
 
