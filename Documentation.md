@@ -349,13 +349,13 @@ Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-con
 
 #### Animating the Content
 
-Sequence steps have three phases that they go through when they become active and then inactive again.
+Sequence steps have three phases that they go through when they become active and inactive again.
 
-- Start: The starting position for when the step is about to become active
-- In: The animated in position for when the step is fully active
-- Out: The animated out position for when the step is no longer active
+- *Start*: The starting position prior to the step becoming active
+- *In*: The animate in position for when the step is active
+- *Out*: The animate out position for when the step is no longer active
 
-When a Sequence theme first loads, step 1 (the first `<li>` element) will be active, and as such, Sequence will give it the class `seq-in`. When the next step is navigated to, step 1 will be given the class `seq-out` moving it into the *out* phase. Step 2 will be moved to its *start* phase and given the class of `seq-in` which will move it to its *in* phase. This process will repeat with each step and is reversed when navigating in reverse.
+When a Sequence theme first loads, step 1 (the first `<li>` element by default) will be active, and as such, will be given the class `seq-in` by Sequence. When the next step is navigated to, step 1 will be given the class `seq-out` moving it into the *out* phase. Step 2 will be moved to its *start* phase and given the class of `seq-in` which will move it to its *in* phase. This process will repeat with each step and is reversed when navigating between steps backwards.
 
 By applying styles to these class names, unique transitions can be applied to Sequence themes -- no two themes ever need be the same!
 
@@ -399,7 +399,7 @@ Add the following to the CSS file and save it:
 
 Preview the HTML file in your browser.
 
-![Basic theme animated](www.sequencejs.com/images/documentation/basic-theme-animated.gif)
+![Basic theme animated](http://www.sequencejs.com/images/documentation/basic-theme-animated.gif)
 
 Using the `seq-in` and `seq-out` classes, the content is animated. Each time a step becomes active, the `<h2>` and `<h3>` elements fade in and subtly slide into place.
 
