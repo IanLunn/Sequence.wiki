@@ -34,9 +34,9 @@ Some directories and files in the package that you may want to familiarize yours
   - `sequence.js`: Development version of Sequence
 - `Gruntfile.js`: Provides a production environment. See [Using Grunt](#using-grunt)
 
-## Creating a Theme
+## Setting Up a Theme
 
-Creating a theme consists of:
+Setting up a theme consists of:
 
 1. [adding Sequence's JavaScript](#add-sequence) and [HTML structure](#add-html-structure) to the page
 2. [adding your content](#add-content) and [telling Sequence which elements to watch](#watch-elements)
@@ -140,13 +140,13 @@ The canvas holds the steps.
 
 By default, the [`animateCanvas`](#canvas-animation) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to.
 
-Open the HTMl page in your favorite modern browser. So far, we don't have much, but try pressing your keyboard's left and right arrow keys. The canvas will automatically animate to always show the active step.
+Open the HTML page in your favorite modern browser. So far, we don't have much, but try pressing your keyboard's left and right arrow keys. The canvas will automatically animate to always show the active step.
 
 ![Basic canvas animation](http://www.sequencejs.com/images/documentation/tutorial-canvas-animation.gif)
 
 #### Step Elements
 
-The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit. More on this in [Animating the Content][#animating-the-content]
+The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit. More on this in [Animating the Content](#animating-the-content).
 
 When a step becomes active (one that is being viewed), it is given a higher `z-index` property than the others, so that the active step sits on top. This functionality can be changed via the `moveActiveStepToTop` option.
 
@@ -171,22 +171,6 @@ In the last code example, we used an unordered list `<ul>` for the canvas and `<
 ```
 
 Sequence knows the canvas is whichever element you give the `seq-canvas` class and the steps are the canvas' immediate descendants (children), in this case, the `<article>` elements.
-
-~~#### Laying Out Elements and Some Examples
-
-You can layout your steps however you please. Unless you decide to disable the animateCanvas feature in [options](#animateCanvas), Sequence will automatically animate the canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a random order, and so on -- and Sequence will move its canvas accordingly so the active step always appears in the container.
-
-The following examples show a relative and absolute (layered) layout.
-
-<img src="http://sequencejs.com/images/relative-layout.jpg" alt="An example of a relative layout" />
-
-In the above relative layout example, three steps are positioned side-by-side. When the user navigates between steps, Sequence will animate the canvas so the relevant step comes in to view. Shown is a basic side-by-side layout but this could also be a grid or other formation of layout.
-
-<img src="http://sequencejs.com/images/absolute-layout.jpg" alt="An example of an absolute layout" />
-
-An absolute or layered layout is when steps are all positioned in the same place and on top of one another. With this layout, the canvas doesn't need to animate between steps and only the content animates.
-
-For this tutorial, we'll use a relative layout and position the steps side-by-side. We'll add the CSS to do this shortly, but first, let's add the content.~~
 
 ### Add Content
 
@@ -343,11 +327,11 @@ That's cool, but not that impressive though, is it? Don't worry, this is just th
 
 So far, we have our content styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to animate its content as well.
 
-### Animation
+## Animation
 
 Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-content) can be animated.
 
-#### Animating the Content
+### Animating the Content
 
 Sequence steps have three phases that they go through when they become active and inactive again.
 
@@ -427,7 +411,7 @@ Firstly, we set up the *start* phase for the animated elements:
 }
 ```
 
-The elements are made transparent with the `opacity` property and are set up ready to transition over a period of `.4s`. `<h2>` was moved up by `20px` and `<h3>` down by the same amount. These are the *starting* positions.
+The elements are made transparent with the `opacity` property and are set up ready to transition over a period of `.4s` (4 seconds). `<h2>` was moved up by `20px` and `<h3>` down by the same amount. These are the *starting* positions.
 
 Next, the *animate in* phase:
 
@@ -441,9 +425,9 @@ Next, the *animate in* phase:
 }
 ```
 
-With these styles, when a step is given the `seq-in` class, its `<h2>` and `<h3>` will transition to opaque and move from their *starting* positions.
+With these styles, when a step is given the `seq-in` class, its `<h2>` and `<h3>` will transition to opaque and move from their *starting* positions to these *in* positions.
 
-Finally, the *animate out* phase:
+Finally, the *out* phase:
 
 ```css
 /* Animate out positions for content */
@@ -455,7 +439,7 @@ Finally, the *animate out* phase:
 }
 ```
 
-You may notice that these are the exact same styles applied for the *animate in* positions. This is because when the step goes from the *in* phase to *out* (losing its *active* status) and Sequence changes its class from `seq-in` to `seq-out`, we want the styles to remain in place. If you don't specify *animate out* positions via the `seq-out` class, the elements will move back to their *starting* phase. You could also specify different styles for the `seq-out` class so that the elements do something different as they animate out. The choice is entirely up to you.
+You may notice that these are the exact same styles applied for the *animate in* positions. That is because when the step goes from the *in* phase to *out* (losing its *active* status) and Sequence changes its class from `seq-in` to `seq-out`, we want the styles to remain in place. If you don't specify *animate out* positions via the `seq-out` class, the elements will move back to their *starting* phase instead. You could also specify different styles for the `seq-out` class so that the elements do something different as they animate out. The choice is entirely up to you.
 
 One of Sequence's key philosophies is to allow you to use CSS in the way you are used to. You can make use of the cascade where necessary. The above styles relied on the cascade to apply the `transition-duration` of `.4s` to the `<h2>` and `<h3>` elements, regardless of whether the step they belong to has the `seq-in` or `seq-out` class. Utilising the cascade, you could specify a slower `transition-duration` for the *out* phase only, like so:
 
@@ -473,15 +457,7 @@ One of Sequence's key philosophies is to allow you to use CSS in the way you are
 
 `seq-in` would still inherit the `transition-duration` of `.4s` but now `seq-out` has a `transition-duration` of `1s`.
 
-#### Animating the Canvas
-
-By default, Sequence controls the animation of the canvas automatically via the `animateCanvas` [option](#animatecanvas) and the speed of animation via the `animateCanvasDuration` [option](#animatecanvasduration).
-
-*Tip*: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `seq-`. For example, when step1 is active, the container will have the class of `seq-step1`, and so on.
-
-Regardless of how you position steps, Sequence will find the offsetLeft and offsetTop (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then use these values to move the canvas so the current step is always shown within the container. Simply lay out steps as you wish -- using the CSS you are used to -- and Sequence will animate to an active step as necessary.
-
-### Watch Elements
+#### Watch Elements
 
 In the HTML we just added, you may have noticed the `data-seq` attributes on some of the elements. This attribute is known as Sequence's *watch* attribute. It tells Sequence we will later apply transitions to this element and Sequence should *watch* the element to determine when the step has finished animating.
 
@@ -526,6 +502,30 @@ There are no restrictions on which content elements you watch. For example, you 
 ```
 
 In the above code, Sequence will wait for the `<h2>` and `<img>` elements to finish animating before it considers the step finished, but ignore any transitions applied to `<div class="product-details">`.
+
+### Animating the Canvas
+
+By default, Sequence controls the animation of the canvas automatically via the `animateCanvas` [option](#animatecanvas) and the speed of animation via the `animateCanvasDuration` [option](#animatecanvasduration).
+
+*Tip*: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `seq-`. For example, when step1 is active, the container will have the class of `seq-step1`, and so on.
+
+Regardless of how you position steps, Sequence will find the offsetLeft and offsetTop (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then use these values to move the canvas so the current step is always shown within the container. Simply lay out steps as you wish -- using the CSS you are used to -- and Sequence will animate to an active step as necessary.
+
+~~#### Laying Out Elements and Some Examples~~
+
+~~You can layout your steps however you please. Unless you decide to disable the animateCanvas feature in [options](#animateCanvas), Sequence will automatically animate the canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a random order, and so on -- and Sequence will move its canvas accordingly so the active step always appears in the container.~~
+
+~~The following examples show a relative and absolute (layered) layout.~~
+
+<img src="http://sequencejs.com/images/relative-layout.jpg" alt="An example of a relative layout" />
+
+~~In the above relative layout example, three steps are positioned side-by-side. When the user navigates between steps, Sequence will animate the canvas so the relevant step comes in to view. Shown is a basic side-by-side layout but this could also be a grid or other formation of layout.~~
+
+<img src="http://sequencejs.com/images/absolute-layout.jpg" alt="An example of an absolute layout" />
+
+~~An absolute or layered layout is when steps are all positioned in the same place and on top of one another. With this layout, the canvas doesn't need to animate between steps and only the content animates.~~
+
+~~For this tutorial, we'll use a relative layout and position the steps side-by-side. We'll add the CSS to do this shortly, but first, let's add the content.~~
 
 ## Browser Support and Fallback Mode
 
