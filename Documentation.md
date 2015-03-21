@@ -345,9 +345,19 @@ So far, we have our content styled nicely and Sequence is automatically [animati
 
 ### Animation
 
-When a Sequence step becomes active, it is given a class of `seq-in`. When our page first loads, step 1 (the first `<li>` element) will be active, and as such, Sequence will give it the class `seq-in`. When we navigate to the next step, step 1 will be given the class `seq-out` and step 2 the class of `seq-in`. This process will repeat with each step.
+Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-content) can be animated.
 
-By applying styles to these class names, we can produce unique transitions for our theme -- no two themes ever need be the same!
+#### Animating the Content
+
+Sequence steps have three phases that they go through when they become active and then inactive again.
+
+- Start: The starting position for when the step is about to become active
+- In: The animated in position for when the step is fully active
+- Out: The animated out position for when the step is no longer active
+
+When a Sequence theme first loads, step 1 (the first `<li>` element) will be active, and as such, Sequence will give it the class `seq-in`. When the next step is navigated to, step 1 will be given the class `seq-out` moving it into the *out* phase. Step 2 will be moved to its *start* phase and given the class of `seq-in` which will move it to its *in* phase. This process will repeat with each step and is reversed when navigating in reverse.
+
+By applying styles to these class names, unique transitions can be applied to Sequence themes -- no two themes ever need be the same!
 
 Add the following to the CSS file and save it:
 
@@ -391,11 +401,11 @@ Preview the HTML file in your browser.
 
 ![Basic theme animated](www.sequencejs.com/images/documentation/basic-theme-animated.gif)
 
-Using the `seq-in` and `seq-out` classes, we've animated our content. Each time a step becomes active, the `<h2>` and `<h3>` elements fade in and subtly slide into place.
+Using the `seq-in` and `seq-out` classes, the content is animated. Each time a step becomes active, the `<h2>` and `<h3>` elements fade in and subtly slide into place.
 
 Let's take a deeper look at how that worked.
 
-Firstly, we set up the *starting* positions for our animated elements:
+Firstly, we set up the *start* phase for the animated elements:
 
 ```css
 /* Starting positions */
@@ -417,9 +427,9 @@ Firstly, we set up the *starting* positions for our animated elements:
 }
 ```
 
-We made the elements transparent with the `opacity` property and stated that they should transition over a period of `.4s`. `<h2>` was moved up by `20px` and `<h3>` down by the same amount. These are our "starting" positions.
+The elements are made transparent with the `opacity` property and are set up ready to transition over a period of `.4s`. `<h2>` was moved up by `20px` and `<h3>` down by the same amount. These are the *starting* positions.
 
-Next, we set up the *animate in* positions:
+Next, the *animate in* phase:
 
 ```css
 /* Animate in positions for content */
@@ -433,7 +443,7 @@ Next, we set up the *animate in* positions:
 
 With these styles, when a step is given the `seq-in` class, its `<h2>` and `<h3>` will transition to opaque and move from their *starting* positions.
 
-Finally, the *animate out* positions are specified:
+Finally, the *animate out* phase:
 
 ```css
 /* Animate out positions for content */
@@ -445,27 +455,23 @@ Finally, the *animate out* positions are specified:
 }
 ```
 
-You may notice that these are the exact same styles applied for the *animate in* positions. This is because when the step loses its *active* status and Sequence changes its class from `seq-in` to `seq-out`, we want the styles to remain in place. If you don't specify *animate out* positions via the `seq-out` class, the elements will move back to their *starting* position. You could also specify different styles for the `seq-out` class so that the elements do something different as they animate out. The choice is entirely up to you.
+You may notice that these are the exact same styles applied for the *animate in* positions. This is because when the step goes from the *in* phase to *out* (losing its *active* status) and Sequence changes its class from `seq-in` to `seq-out`, we want the styles to remain in place. If you don't specify *animate out* positions via the `seq-out` class, the elements will move back to their *starting* phase. You could also specify different styles for the `seq-out` class so that the elements do something different as they animate out. The choice is entirely up to you.
 
-One of Sequence's key philosophies is to allow you to use CSS in the way you are used to. This means, the cascade works as it usually would. In our code, we relied on the cascade to apply the `transition-duration` of `.4s` for both *animate in* and *animate out* phases.
+One of Sequence's key philosophies is to allow you to use CSS in the way you are used to. You can make use of the cascade where necessary. The above styles relied on the cascade to apply the `transition-duration` of `.4s` to the `<h2>` and `<h3>` elements, regardless of whether the step they belong to has the `seq-in` or `seq-out` class. Utilising the cascade, you could specify a slower `transition-duration` for the *out* phase only, like so:
 
-In the first rulesets for `#sequence h2` and `#sequence h3`, we made the text invisible, moved `<h2>` up `20px`, and `<h3>` down `20px`.
+```css
+/* Animate out positions for content */
+#sequence .seq-out h2,
+#sequence .seq-out h3 {
+  opacity: 1;
+  -webkit-transform: translate(0, 0);
+  transform: translate(0, 0);
+  -webkit-transition-duration: 1s;
+  transition-duration: 1s;
+}
+```
 
-Sequence's true capabilities are demonstrated in the following rulesets. Sequence controls exactly when a step is given the classes of `seq-in` and `seq-out`, allowing you to control the animation of elements.
-
-So, the next time you view the page and press the right arrow key, Sequence will automatically animate the canvas to show the second step, then apply the `seq-in` class to it. Our `#sequence .seq-in h2` and `#sequence .seq-in h3` rulesets will take effect and cause both the `<h2>` and `<h3>` to fade-in, and move to their respective positions over a `.5s` duration.
-
-<img src="http://sequencejs.com/images/second-animation.gif" alt="Second Animation" />
-
-We applied the same declarations when a step is given the `seq-out` class so its elements remain in the same place as `seq-in`. Of course, if we want we can easily have the elements do something else when the `seq-out` class is applied, just by changing the CSS for `#sequence .seq-out h2` and `#sequence .seq-out h3`. Which elements animate and how they do, is entirely up to you.
-
-These are the very basics of how to begin animating with Sequence. We can add as many transitions as we like to as many elements as necessary. We can also change how the canvas animates or disable its animation entirely, so only the content animates.
-
-To create some truly impressive and unique animated applications, keep reading to discover how Sequence works and how you can make best use of it, or if you'd rather, go take a look at some of Sequence's [pre-built themes](http://sequencejs.com/) for inspiration.
-
-Creating super cool animations is why we're really here, so let's get to it!
-
-Both Sequence's [canvas](#animating-the-canvas) and [content](#animating-the-content) can be animated.
+`seq-in` would still inherit the `transition-duration` of `.4s` but now `seq-out` has a `transition-duration` of `1s`.
 
 #### Animating the Canvas
 
@@ -474,95 +480,6 @@ By default, Sequence controls the animation of the canvas automatically via the 
 *Tip*: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `seq-`. For example, when step1 is active, the container will have the class of `seq-step1`, and so on.
 
 Regardless of how you position steps, Sequence will find the offsetLeft and offsetTop (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then use these values to move the canvas so the current step is always shown within the container. Simply lay out steps as you wish -- using the CSS you are used to -- and Sequence will animate to an active step as necessary.
-
-#### Animating the Content
-
-When a Sequence step is navigated to and becomes active, it is given a class of `seq-in`. The previously active step is given a class of `seq-out`. Using these classes, we can animation the content of Sequence using [CSS transitions](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Using_CSS_transitions).
-
-Here we have a basic structure for a Sequence theme that we created in the mini-tutorial:
-
-```html
-<div id="sequence">
-  <ul class="seq-canvas">
-    <li class="seq-in">
-      <h2 data-seq>Powered by Sequence.js</h2>
-      <h3 data-seq>The open-source CSS animation framework</h3>
-    </li>
-    <li>
-      <h2 data-seq>Create Unique Animated Themes</h2>
-      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-    </li>
-    <li>
-      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-    </li>
-  </ul>
-</div>
-```
-
-And the following CSS:
-
-```css
-h2,
-h3 {
-  display: block;
-  opacity: 0;
-  transition-duration: .5s;
-}
-
-h2 {
-  transform: translate(0, -20px);
-}
-
-h3 {
-  transform: translate(0, 20px);
-}
-```
-
-This CSS applies an `opacity` of `0` to the elements, along with a `transition-duration` that will cause the elements to animate over half a second, when their properties change (they haven't as yet).
-
-Now, when Sequence starts the first step is given a class of `seq-in`. This enables us to move the contents of the first step into position via CSS.
-
-In the mini-tutorial, we applied the following which makes the `<h2>` and `<h3>` elements of the first slide fade-in and move into position:
-
-```css
-#sequence .seq-in h2,
-#sequence .seq-in h3 {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-```
-
-Note that we didn't define a `transition-duration` in this `seq-in` ruleset. We could have done but instead we just relied on CSS cascading and applied it to the default styles in the `h2, h3` rulset.
-
-With the first step active, the second and third steps are in their "start" positions. As they don't have `seq-in` or `seq-out` classes applied to them, only the default styles still take effect.
-
-When a step is in its `seq-in` position, eventually it will need to be animated out (when the user presses the next button for example). Sequence will remove the `seq-in` class from the first step, and add a class of `seq-out`. The second step will then receive the `seq-in` class. Step 1 will have its content animated out and step 2 will animate in. The HTML will then look like this:
-
-```html
-<div id="sequence">
-  <ul class="seq-canvas">
-    <li class="seq-out" style="z-index: 2;">
-      <h2 data-seq>Powered by Sequence.js</h2>
-      <h3 data-seq>The open-source CSS animation framework</h3>
-    </li>
-    <li class="seq-in" style="z-index: 3;">
-      <h2 data-seq>Create Unique Animated Themes</h2>
-      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-    </li>
-    <li>
-      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-    </li>
-  </ul>
-</div>
-```
-
-By default Sequence also controls the `z-index` property for steps using the `moveActiveStepToTop` option. In the above HTML, the newly active second step is given a `z-index` the equivalent of the number of steps being used (3), and the previously active step is given a `z-index` one less than that.
-
-This process is applied to each step as and when that step becomes active.
-
-When the last step is active, if the `cycle` option is enabled (which it is be default), Sequence will remove the `seq-in` class from step 3, and add `seq-out`. Then, step 1 has the `seq-out` class removed (resetting its elements back to their starting positions), and adds `seq-in` again.
 
 ### Watch Elements
 
