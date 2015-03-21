@@ -1140,15 +1140,37 @@ If you'd like to use the default preloader but want to modify some of its styles
 
 The following are some of the common changes made to the default preloader styles.
 
-####### Color of Circle Indicators
+**Color of Circle Indicators**
 
 To change the color of the preloader indicator circles, add the following to your stylesheet:
 
 ```css
-.seq-preload-circle {
-  fill: red !important;
-}
+  .seq-preload-circle {
+    fill: red !important;
+  }
 ```
+
+**Background Color of Preloader**
+
+To change the background color of the preloader, add the following to your stylesheet:
+
+```css
+  .seq-preloader {
+    background: blue !important;
+  }
+```
+
+**Length of Fade Out**
+
+To change the speed at which the preloader fades out when preloading is complete, add the following to your stylesheet:
+
+```css
+  .seq-preloader.seq-preloaded {
+    transition: visibility 0s 3s, opacity 3s !important;
+  }
+```
+
+This will fade the preloader out over 3 seconds. Note that two properties transition when preloading is complete; `visibility` and `opacity`. `visibility` is given a `transition-duration` of `0s` and a `transition-delay` of `3s`, with `opacity` given a `transition-duration` of `3s` and no delay. This means that the opacity will fade out over 3 seconds. After those 3 seconds, the preloader's `visibility` will instantly be changed to `hidden`.
 
 ##### `preloadTheseSteps`
 
