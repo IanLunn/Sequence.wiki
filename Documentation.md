@@ -684,11 +684,11 @@ You might use this layout (or lack of) when you just want the content to animate
 
 ## Browser Support and Fallback Mode
 
-Sequence aims to work fully in the latest versions of all major browsers that support CSS transitions and transforms, as well as older browsers that don't (Internet Explorer 8 & - 9) via a fallback mode.
+Sequence aims to work fully in the latest versions of all major browsers that support CSS transitions and transforms, as well as older browsers that don't (Internet Explorer 8 & 9) via a fallback mode.
 
-Please see the complete [list of supported browsers](https://github.com/IanLunn/Sequence/wiki/Browser-Support).
+Please see the [list of supported browsers here](https://github.com/IanLunn/Sequence/wiki/Browser-Support).
 
-In fallback mode, Sequence gives all steps a class of `seq-in` and will make each step `position: absolute`. When the user navigates between steps, the step's `left` position will be animated, the current step to `-100%` or `100%` (depending on the direction of navigation) and the next to `0` -- much like a traditional slider. This way, the user still gets to see all of the content available in your Sequence theme, just without so many fancy effects. In fallback mode, animation is controlled via JavaScript.
+In fallback mode, content animation is disabled. Sequence gives all steps a class of `seq-in` and will make each step `position: absolute`. When the user navigates between steps, the step's `left` position will be animated, the current step to `-100%` or `100%` (depending on the direction of navigation) and the next to `0` -- much like a traditional slider. This way, the user still gets to see all of the content available in your Sequence theme, just without so many fancy effects. In fallback mode, animation is controlled via JavaScript.
 
 When in fallback mode, the Sequence container is given a class of `seq-fallback` to allow you to change styles for a fallback theme accordingly and HTML structure is given the following styles via JavaScript:
 
@@ -696,7 +696,7 @@ When in fallback mode, the Sequence container is given a class of `seq-fallback`
 <div id="sequence">
   <ul class="seq-canvas" style="width: 100%; height: 100%;">
     <li style="position: absolute; width: 100%; height: 100%;">
-      <!-- Step 1 content here -->
+      Step 1 Content
     </li>
   </ul>
 </div>
@@ -708,13 +708,6 @@ Please see browser support for each individual property on [caniuse.com](http://
 
 - [CSS Transitions](http://caniuse.com/#search=transitions)
 - [CSS Transforms](http://caniuse.com/#search=transforms)
-- [CSS 3D Transforms (Note only partial support for IE10 and IE11)](http://caniuse.com/#feat=transforms3d)
-
-### 3D Support
-
-Internet Explorer versions 10 and 11 support transitions and 2D transforms but they do not fully support 3D transforms. When [animating the canvas](#animating-the-canvas) by using 3D related data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y` these browsers will rely on fallback mode as well.
-
-The [`require3d` option](#require3d) will determine whether a theme requires the browser to support 3D transforms automatically based on the use of the above mentioned data attributes. Should you need to override this or force Internet Explorer 10 and 11 into fallback mode due to using 3D transforms elsewhere, you can set `require3d` to `true` or `false`.
 
 ## Options
 
