@@ -680,6 +680,8 @@ The following CSS can be used to stack steps on top of one another:
 
 As with the other layouts, the container is given width/height properties and content is prevented from appearing outside of it. The canvas and its steps are than made the same size as the container.
 
+You might use this layout (or lack of) when you just want the content to animate in and out as each step becomes active.
+
 ## Browser Support and Fallback Mode
 
 Sequence aims to work fully in the latest versions of all major browsers that support CSS transitions and transforms, as well as older browsers that don't (Internet Explorer 8 & - 9) via a fallback mode.
