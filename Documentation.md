@@ -4,9 +4,11 @@
 
 Sequence allows you to create your own unique, animated themes for sliders, presentations, banners, accordions, and other step-based applications.
 
-This documentation can be treated as both a tutorial and reference. If this is your first time using Sequence, we recommend you read through and copy the code examples into your own files. The code provided will build up a simple version of the Basic theme to best demonstrate Sequence's use.
+This documentation can be treated as both a tutorial and reference. If this is your first time using Sequence, to get a good understanding of how Sequence works, we recommend you read through and down to [Options](#options) and copy the code examples into your own files. The code provided will build up a simple version of the [Basic Theme]() to best demonstrate Sequence's use.
 
 If you'd rather just choose a theme that you can easily customize and add your own content to, visit the Sequence [theme store](http://sequencejs.com/) for pre-built [free](http://www.sequencejs.com/themes/category/free/) and [premium themes](http://www.sequencejs.com/themes/category/premium/). Should you wish to modify the animations of a theme, head to [Animation](#animation).
+
+Let's get started.
 
 ## Download Sequence
 
@@ -587,46 +589,6 @@ Please see browser support for each individual property on [caniuse.com](http://
 Internet Explorer versions 10 and 11 support transitions and 2D transforms but they do not fully support 3D transforms. When [animating the canvas](#animating-the-canvas) by using 3D related data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y` these browsers will rely on fallback mode as well.
 
 The [`require3d` option](#require3d) will determine whether a theme requires the browser to support 3D transforms automatically based on the use of the above mentioned data attributes. Should you need to override this or force Internet Explorer 10 and 11 into fallback mode due to using 3D transforms elsewhere, you can set `require3d` to `true` or `false`.
-
-## Styling States
-
-Sequence will automatically add the following class names to the container and other Sequence related elements when required. All class names are prefixed with `seq-`. These class names can be used to further style your Sequence theme:
-
-##### `.seq-in`
-
-Added to a step when it becomes active. See [Animating the Content](#animating-the-content).
-
-##### `.seq-out`
-
-Added to a step when it becomes inactive. See [Animating the Content](#animating-the-content).
-
-##### `.seq-active`
-
-Added to `$container` when Sequence has been successfully initiated. 
-
-##### `.seq-preloading`
-
-Added to `$container` and `$preloader` when Sequence begins preloading and removed when completed.
-
-##### `.seq-preloaded`
-
-Added to `$container` and `$preloader` when Sequence has finished preloading.
-
-##### `.seq-step1`, `.seq-step2`, etc
-
-Added to `$container` to represent the active step.
-
-##### `.seq-autoplaying`
-
-Added to `$container` and `$autoPlay` element when the autoPlay feature is active. Removed when inactive.
-
-##### `.seq-fallback`
-
-Added to `$container` when Sequence goes into [fallback mode](#browser-support-and-fallback-mode).
-
-##### `.seq-current`
-
-Added to the `$pagination.currentLinks` link when its related step is active.
 
 ## Options
 
@@ -1268,6 +1230,46 @@ Specify whether steps should be hidden during preloading and then shown afterwar
 
 - `true`: Hide steps until preloaded
 - `false`: Don't hide steps during preloading
+
+### Styling States
+
+Sequence will automatically add the following class names to the container and other Sequence related elements when required. All class names are prefixed with `seq-`. These class names can be used to further style your Sequence theme:
+
+#### `.seq-in`
+
+Added to a step when it becomes active. See [Animating the Content](#animating-the-content).
+
+#### `.seq-out`
+
+Added to a step when it becomes inactive. See [Animating the Content](#animating-the-content).
+
+#### `.seq-active`
+
+Added to `$container` when Sequence has been successfully initiated. 
+
+#### `.seq-preloading`
+
+Added to `$container` and `$preloader` when Sequence begins preloading and removed when completed.
+
+#### `.seq-preloaded`
+
+Added to `$container` and `$preloader` when Sequence has finished preloading.
+
+#### `.seq-step1`, `.seq-step2`, etc
+
+Added to `$container` to represent the active step.
+
+#### `.seq-autoplaying`
+
+Added to `$container` and `$autoPlay` element when the autoPlay feature is active. Removed when inactive.
+
+#### `.seq-fallback`
+
+Added to `$container` when Sequence goes into [fallback mode](#browser-support-and-fallback-mode).
+
+#### `.seq-current`
+
+Added to the `$pagination.currentLinks` link when its related step is active.
 
 ### Keyboard
 
