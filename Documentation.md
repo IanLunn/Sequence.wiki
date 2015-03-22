@@ -910,17 +910,7 @@ The direction in which Sequence's `autoPlay` should navigate.
 
 ##### `autoPlayButton`
 
-- Type: true/false or a class/ID selector
-- Default: `true`
-- Dependencies: `autoPlay: true`
-
-Defines a button that when clicked, toggles (starts/stops) the autoPlay feature.
-
-- `true`: Use an autoPlay button with the default CSS selector (`.seq-autoplay`)
-- `false`: Don't use an autoPlay button
-- class/ID selector: Use an autoPlay button but change the default selector to a class/ID selector of you liking
-
-**Note**: the button must be added to the HTML manually. For example: `<button type="button" class="seq-autoplay>Play</button>`.
+See `autoPlayButton` in the [User Interface](#user-interface) section.
 
 ##### `autoPlayPauseOnHover`
 
@@ -1058,6 +1048,30 @@ Defines a button that when clicked, causes the previous step to become active.
 - class/ID selector: Use a previous button but change the default selector to a class/ID selector of you liking
 
 **Note**: the button must be added to the HTML manually.
+
+#### AutoPlay Button
+
+An autoPlay button allows a user to stop and start autoPlay as they wish.
+
+By default, the `autoPlayButton` is enabled, however, Sequence doesn't automatically add the element so the necessary HTML must be added to the page. For example, an autoPlay button can be added using the default class `seq-autoplay`, like so:
+
+```html
+<button type="button" class="seq-autoplay">Play</button>
+```
+
+Any element can be used as an autoPlay button, as long as it is given the specified selector and is clickable.
+
+##### `autoPlayButton`
+
+- Type: true/false or a class/ID selector
+- Default: `true`
+- Dependencies: `autoPlay: true`
+
+Defines a button that when clicked, toggles (starts/stops) the autoPlay feature.
+
+- `true`: Use an autoPlay button with the default CSS selector (`.seq-autoplay`)
+- `false`: Don't use an autoPlay button
+- class/ID selector: Use an autoPlay button but change the default selector to a class/ID selector of you liking
 
 #### Pagination Links
 
