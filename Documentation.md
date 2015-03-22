@@ -786,10 +786,10 @@ The step that should first be displayed when Sequence loads.
 - Type: true/false
 - Default: `false`
 
-Whether the starting step should animate in to its active position.
+Whether the starting step should animate from its *start* phase to its *in* phase.
 
-- `true`: The starting step will begin in its "start" position and move to its "seq-in" position when Sequence loads.
-- `false`: The starting step will begin in its "seq-in" position when Sequence loads.
+- `true`: The starting step will begin in its *start* phase and move to its *in* phase when Sequence loads.
+- `false`: The starting step will begin in its *in* phase when Sequence loads.
 
 Note: In fallback mode, `startingStepAnimatesIn` will always be `false`.
 
@@ -800,15 +800,15 @@ Note: In fallback mode, `startingStepAnimatesIn` will always be `false`.
 
 Whether Sequence should navigate to the first step after the last step and vice versa.
 
-- `true`: When a user navigates forward from the last step, Sequence will go to the first step. Likewise, when a user navigates backwards from the first step, Sequence will go to the last step.
-- `false`: When a user navigates forward from the last step or backwards from the first step, Sequence will not go to another step.
+- `true`: When a user or Sequence's autoPlay navigates forward from the last step, Sequence will go to the first step. Likewise, when a user/autoPlay navigates backwards from the first step, Sequence will go to the last step.
+- `false`: When a user/autoPlay navigates forward from the last step or backwards from the first step, Sequence will not go to another step.
 
 #### `phaseThreshold`
 
 - Type: true/false or a number representing milliseconds
 - Default: `true`
 
-Whether there should be a delay between a step animating out and the next animating in.
+Whether there should be a delay between the current step animating out and the next step animating in.
 
 - `true`: the next step will not animate in until the current step has completely animated out.
 - `false`: the next step will animate in at the same time as the current step animating out.
@@ -821,8 +821,8 @@ Whether there should be a delay between a step animating out and the next animat
 
 Whether animations should be reversed when a user navigates backwards by clicking a previous button/swiping/pressing the left key.
 
-- `true`: when navigating backwards, Sequence will animate the preceding step from its "seq-out" position to its "seq-in" position (creating a reversed animation).
-- `false`: when navigating backwards, Sequence will animate the preceding step from its "start" position to its "seq-in" position (as it does when navigating forwards).
+- `true`: when navigating backwards, Sequence will animate the preceding step from its animate-out position to its animate-in position (creating a reversed animation).
+- `false`: when navigating backwards, Sequence will animate the preceding step from its starting position to its animate in position (as it does when navigating forwards).
 
 #### `moveActiveStepToTop`
 
@@ -833,26 +833,6 @@ Whether a step should be given a higher `z-index` than other steps whilst it is 
 
 - `true`: an active step will be given a `z-index` value the same as the number of steps in the Sequence instance (bringing it to the top) and the previous step will be given a `z-index` value one less than the number of steps in the Sequence instance.
 - `false`: steps will not have a `z-index` applied to them.
-
-#### `require3d`
-
-- Type: true/false or the string `"auto"`
-- Default: `"auto"`
-
-As described in [Animating the Canvas](#animating-the-canvas), the canvas can have 3D transforms applied to it. All modern browsers except for Internet Explorer 10 and 11 have full support for 3D transforms. The `require3d` option by default is set to `"auto"` which will allow Sequence to determine whether the browser supports 3D transforms, and if not, cause the browser to rely on [fallback mode](#browser-support-and-fallback-mode) instead.
-
-Should you wish to override this setting, you can set `require3d` to `true` or `false`.
-
-#### `transformOriginWorkaround`
-
-- Type: true/false
-- Default: `true`
-
-In Webkit based browsers (Apple Safari and any browser on iOS), there is currently
-a [bug](https://bugs.webkit.org/show_bug.cgi?id=88587) that affects `transform-origin-z` which Sequence uses when 3D transforms
-are applied to the canvas.
-
-To workaround this bug, Sequence uses feature detection to determine if the bug exists. Unfortunately, the feature detection isn't as accurate as required and potentially in the future when the bug is fixed, the workaround could still apply, breaking what was fixed. If this is the case, the `transformOriginWorkaround` should be set to `false` both for individual themes and as the default in `sequence.js`.
 
 ### Canvas Animation
 
@@ -887,7 +867,7 @@ The amount of time it should take the canvas to automatically animate to the nex
 
 ### Autoplay
 
-AutoPlay causes Sequence to automatically navigate to the next step every X amount of milliseconds after the transitions of [watched elements](#watch-elements) in the current step have finished. AutoPlay by default is stopped when the user hovers over the Sequence element and can also be stopped/started via the [API](#api).
+AutoPlay causes Sequence to automatically navigate to the next step every X amount of milliseconds after the transitions of [watched elements](#watch-elements) in the active step have finished. AutoPlay by default is stopped when the user hovers over the Sequence element and can also be stopped/started via the autoPlay button and the methods available via the [API](#api).
 
 #### `autoPlay`
 
@@ -905,7 +885,7 @@ Once the current step's [watched elements](#watch-elements) have finished animat
 - Default: `5000`
 - Dependencies: `autoPlay: true`
 
-The duration in milliseconds to wait before autoPlay navigates to the next step.
+The duration in milliseconds to wait before autoPlay navigates to the next step. Default is 5000 milliseconds or 5 seconds.
 
 #### `autoPlayStartDelay`
 
@@ -915,7 +895,7 @@ The duration in milliseconds to wait before autoPlay navigates to the next step.
 
 The duration in milliseconds to wait before autoPlay navigates to the next step when *started* from an `autoPlayButton`, or `sequence.start(delay)` when the `delay` argument is `true`.
 
-If you want Sequence to immediately navigate to the next step when started, set this to `0`. This may be a good idea when your Sequence theme has no visual representation of having been stopped  because the next step will immediately be navigated to and the user will see their interaction with the page had an immediate effect.
+If you want Sequence to immediately navigate to the next step when started, set this to `0`. This may be a good idea when your Sequence theme has no visual representation of having been stopped because the next step will immediately be navigated to and the user will see their interaction with the page had an immediate effect.
 
 #### `autoPlayDirection`
 
@@ -940,7 +920,7 @@ Defines a button that when clicked, toggles (starts/stops) the autoPlay feature.
 - `false`: Don't use an autoPlay button
 - class/ID selector: Use an autoPlay button but change the default selector to a class/ID selector of you liking
 
-**Note**: the button must be added to the HTML manually.
+**Note**: the button must be added to the HTML manually. For example: `<button type="button" class="seq-autoplay>Play</button>`.
 
 ##### `autoPlayPauseOnHover`
 
@@ -950,7 +930,7 @@ Defines a button that when clicked, toggles (starts/stops) the autoPlay feature.
 
 Whether autoPlay should pause when the user hovers over Sequence. autoPlay will continue again when the user moves their cursor outside of Sequence.
 
-**Note**: The user is only deemed to be hovering over Sequence when their cursor is within the containing element's boundaries.
+**Note**: The user is only deemed to be hovering over Sequence when their cursor is within the container's boundaries.
 
 ### Navigation Skipping
 
@@ -965,7 +945,7 @@ Navigation skipping controls whether a step can be navigated to whilst another i
 - Type: true/false
 - Default: `true`
 
-Whether the user can navigate through steps before another step has finished animating.
+Whether the user can navigate to a step before another step has finished animating.
 
 - `true`: The user can navigate to another step whilst the current one still has [watched elements](#watch-elements) that are actively animating
 - `false`: The user is prevented from navigating to another step whilst the current one has [watched elements](#watch-elements) that are actively animating
@@ -984,7 +964,7 @@ Amount of time that must pass before another step can be skipped. Example, if th
 - Default: `true`
 - Dependencies: `navigationSkip: true`
 
-If a step is skipped before it finishes animating, cause it to fade out over a specific period of time (see `fadeFrameTime`).
+If a step is skipped before it finishes animating, cause it to fade out over a specific period of time (see `fadeStepTime`).
 
 #### `fadeStepTime`
 
@@ -1015,7 +995,7 @@ The element types that can be added include:
 - [Pagination](#pagination-links)
 - [Preloader](#preloader)
 
-Multiples of the same user interface type can be used, if you wish to have a next button in each step for example.
+Multiples of the same user interface type can be used in each instance of Sequence (except for preloader which currently only allows one per instance), if you wish to have a next button in each step for example.
 
 When using multiple instances of Sequence, note that user interface elements by default will control all Sequence instances. A next button for example will control every instance of Sequence on the page. Should you wish to have an UI element only control one instance of Sequence, please use a `rel` attribute on the UI element, with a value the same as the `id` for the Sequence instance you want the UI element to control. For example:
 
@@ -1040,7 +1020,7 @@ Next and previous buttons allow the user to navigate between steps.
 By default, these buttons are enabled, however, Sequence doesn't automatically add these elements so the necessary HTML must be added to the page. For example, a next button can be added using the default class `seq-next`, like so:
 
 ```html
-<div class="seq-next">Next →</div>
+<button type="button" class="seq-next">Next →</button>
 ```
 
 Any element can be used as a next/previous button, as long as it is given the specified selector and is clickable.
@@ -1050,10 +1030,10 @@ Any element can be used as a next/previous button, as long as it is given the sp
 - Type: true/false or a class/ID selector
 - Default: `true`
 
-Defines a button that when clicked, causes the current step to animate out and the next to animate in.
+Defines a button that when clicked, causes the next step to become active.
 
 ```html
-<div class="seq-next">Next</div>
+<button type="button" class="seq-next">Next</button>
 ```
 
 - `true`: Use a next button with the default CSS selector (`.seq-next`)
@@ -1067,10 +1047,10 @@ Defines a button that when clicked, causes the current step to animate out and t
 - Type: true/false or a class/ID selector
 - Default: `true`
 
-Defines a button that when clicked, causes the current step to animate out and the previous to animate in.
+Defines a button that when clicked, causes the previous step to become active.
 
 ```html
-<div class="seq-prev">Previous</div>
+<button type="button" class="seq-prev">Previous</button>
 ```
 
 - `true`: Use a previous button with the default CSS selector (`.seq-prev`)
@@ -1272,7 +1252,7 @@ CSS:
 
 ###### Changing Default Styles
 
-If you'd like to use the default preloader but want to modify some of its styles, they can be easily overriden in your CSS. As the default styles are appended to the end of the `<head></head>` element (and your stylesheets will must likely be declared above it, you'll need to be sure your overriding styles have a greater specifity. To do that, you can either make an overriding selector more specific or use the `!important` tag.
+If you'd like to use the default preloader but want to modify some of its styles, they can be easily overriden in your CSS. As the default styles are appended to the end of the `<head></head>` element (and your stylesheets will most likely be declared before it, you'll need to be sure your overriding styles have a greater specifity. To do that, you can either make an overriding selector more specific or use the `!important` tag.
 
 The following are some of the common changes made to the default preloader styles.
 
@@ -1332,12 +1312,14 @@ Specify which images should be loaded before Sequence initiates. By default, no 
 
 The following example will load all images in step 1 (via the `preloadTheseSteps` option), as well as an image from step 2, an image in the footer of the page, and an image applied via CSS:
 
-	preloadTheseFrames: [1],
-	preloadTheseImages: [
-		"images/step2image.png",
-		"images/footer-logo.png",
-    "css/images/background.png"
-	]
+```javascript
+preloadTheseSteps: [1],
+preloadTheseImages: [
+  "images/step2image.png",
+  "images/footer-logo.png",
+  "css/images/background.png"
+]
+```
 
 ##### `hideStepsUntilPreloaded`
 
@@ -1399,7 +1381,7 @@ Keyboard options enable the user to navigate to steps using specific keyboard bu
 - Type: true/false
 - Default: `false`
 
-Whether to allow the user to navigate between steps using the left/right arrow keys, and/or numeric keys.
+Whether to allow the user to navigate between steps using the left/right arrow keys.
 
 #### `numericKeysGoToSteps`
 
@@ -1425,9 +1407,8 @@ keyEvents: {
 
 When the left button is pressed, the Sequence event `self.prev()` is initiated. `self.next()` is initiated when the right button is pressed.
 
-- object: An object containing `left` and `right` properties that have a related public method to executed when the left and right buttons are pressed
+- object: An object containing `left` and `right` properties that have a related public method to be executed when the left and right buttons are pressed
 - `false`: No keyboard events
-
 
 ### Touch Swipe
 
@@ -1562,8 +1543,6 @@ Fallback mode options are included in the options of each instance of Sequence, 
   var sequence1 = sequence(sequenceElement, options);
 ```
 
-**Note**: When using 3D transforms to animate the canvas, please also see the [`require3d` option](#require3d) in the [General category](#general) which determines whether non 3D supporting browsers (Internet Explorer 10 and 11) should utilize the fallback theme along with browsers that don't support CSS transforms and transitions.
-
 ##### `speed`
 
 - Type: a number representing milliseconds
@@ -1611,13 +1590,13 @@ Executed when autoPlay is started.
 
 - `sequence`: All properties and methods available to this instance
 
-#### `stepStarted(id, sequence)`
+#### `animationStarted(id, sequence)`
 Executed when a step animation starts.
 
 - `id`: The id of the step that started animating in
 - `sequence`: All properties and methods available to this instance
 
-#### `stepEnded(id, sequence)`
+#### `animationEnded(id, sequence)`
 Executed when a step animation ends (both the "in" and "out" phases finish).
 
 - `id`: The id of the step that finished animating
