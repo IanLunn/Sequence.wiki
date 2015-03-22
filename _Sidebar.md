@@ -20,6 +20,7 @@
     - [Navigation Skipping](https://github.com/IanLunn/Sequence/wiki/Documentation#navigation-skipping)
     - [User Interface](https://github.com/IanLunn/Sequence/wiki/Documentation#user-interface)
       - [Next/Previous Buttons](https://github.com/IanLunn/Sequence/wiki/Documentation#next-and-previous-buttons)
+      - [AutoPlay Button](https://github.com/IanLunn/Sequence/wiki/Documentation#autoplay-button)
       - [Pagination Links](https://github.com/IanLunn/Sequence/wiki/Documentation#pagination-links)
       - [Preloader](https://github.com/IanLunn/Sequence/wiki/Documentation#preloader)
       - [Styling States](https://github.com/IanLunn/Sequence/wiki/Documentation#styling-states)
