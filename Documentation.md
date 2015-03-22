@@ -36,7 +36,7 @@ Some directories and files in the package that you may want to familiarize yours
   - `sequence.min.js`: Production ready, minified version of Sequence
 - src:
   - `sequence.js`: Development version of Sequence
-- `Gruntfile.js`: Provides a production environment. See [Using Grunt](#using-grunt)
+- `Gruntfile.js`: Provides a production environment. See [Using Grunt](https://github.com/IanLunn/Sequence/wiki/Using-Grunt).
 
 ## Setting Up a Theme
 
@@ -141,7 +141,7 @@ The container is useful for the following:
 
 The canvas holds the steps.
 
-By default, the [`animateCanvas`](#canvas-animation) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to. More on this in [Animating the Canvas](https://github.com/IanLunn/Sequence/wiki/Documentation#animating-the-canvas).
+By default, the [`animateCanvas`](#animatecanvas) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to. More on this in [Animating the Canvas](https://github.com/IanLunn/Sequence/wiki/Documentation#animating-the-canvas).
 
 With Sequence initiated and the HTML structure in place, when viewed in a browser Sequence will look like the following. Try pressing your browser's left/right arrow keys to navigate between steps and see how Sequence automatically animates the canvas to always show the active step.
 
@@ -352,7 +352,7 @@ When viewed in the browser, the example theme now appears like so:
 
 That's cool, but not that impressive though, is it? Don't worry, this is just the very start of what Sequence is capable of - your imagination is the only limitation!
 
-The content is now styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to [animate its content](#animating-content) as well.
+The content is now styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to [animate content](#animating-content) as well.
 
 **Tip**: Sequence adds various class names to its container and other related elements to allow you to further style it in its various states. See [Styling States](#styling-states) for more information.
 
@@ -521,7 +521,7 @@ You may have noticed the `data-seq` attributes on some of the elements in the ex
 
 This attribute is known as Sequence's *watch* attribute. It tells Sequence that it should *watch* the element to determine when the step has finished animating.
 
-Telling Sequence which elements it should watch is an important part in creating a Sequence theme. Many of Sequence's features rely on this ability to *watch* element, such as [autoPlay](#autplay), [pagination](#pagination-links), the `stepStarted`/`stepEnded` [callbacks](#callbacks) available via the API, and more.
+Telling Sequence which elements it should watch is an important part in creating a Sequence theme. Many of Sequence's features rely on this ability to *watch* element, such as [autoPlay](#autoplay), [pagination](#pagination-links), the `stepStarted`/`stepEnded` [callbacks](#callbacks) available via the API, and more.
 
 Take the [autoPlay](#autoplay) feature as an example. This enables Sequence to automatically navigate between steps after a given time has past. To do this, Sequence needs to know which elements you plan on animating so it can wait for them to end before considering the step having finished animating. When a step finishes, Sequence will then automatically navigate to the next step after the `autoPlayDelay` time has experience, as defined in the `autoPlay` [options](#autoplay).
 
@@ -557,7 +557,7 @@ If you don't apply a transition to an element then it doesn't need to be watched
 </div>
 ```
 
-With the above code, Sequence knows you are happy to ignore the transition time for the `<img>` element because you didn't specify a `data-seq` attribute on it. The image will continue to transition over 10 seconds but `autoPlay` will cause the next step to be automatically navigated to after 5.5 seconds (.5 seconds for the `<h2>` and `<h3>` elements to animate plus 5 seconds as defined by the default `autoPlayDelay` [option](#autoplay)).
+With the above code, Sequence knows you are happy to ignore the transition time for the `<img>` element because you didn't specify a `data-seq` attribute on it. The image will continue to transition over 10 seconds but `autoPlay` will cause the next step to be automatically navigated to after 5.5 seconds (.5 seconds for the `<h2>` and `<h3>` elements to animate plus 5 seconds as defined by the default `autoPlayDelay` [option](##autoplaydelay)).
 
 If you were to watch the `<img>` element as well, the next step would be navigated to after 15 seconds (10 seconds for the `<img`> element to finish animating (because it is the longest duration of all the watched elements), plus another 5 for the `autoPlayDelay`).
 
@@ -1352,11 +1352,11 @@ Sequence will automatically add the following class names to the container and o
 
 #### `.seq-in`
 
-Added to a step when it becomes active. See [Animating the Content](#animating-the-content).
+Added to a step when it becomes active. See [Animating Content](#animating-content).
 
 #### `.seq-out`
 
-Added to a step when it becomes inactive. See [Animating the Content](#animating-the-content).
+Added to a step when it becomes inactive. See [Animating Content](#animating-content).
 
 #### `.seq-active`
 
