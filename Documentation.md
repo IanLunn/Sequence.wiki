@@ -1674,6 +1674,10 @@ Executed when Sequence is destroyed (removed from the element it is attached to 
 
 Public methods are the functions that Sequence utilises, made available for developers to extend and enhance their particular instance.
 
+#### `destroy()`
+
+Remove Sequence from the element it is attached to and stop all Sequence functionality.
+
 #### `goTo(id, direction, ignoreTransitionThreshold)`
 
 Causes Sequence to animate to a specific step.
@@ -1712,15 +1716,6 @@ Example:
 sequence.prev();
 ```
 
-#### `stop()`
-
-Stop Sequence's autoPlay feature.
-
-Example:
-```javascript
-sequence.stop();
-```
-
 #### `start()`
 
 Start Sequence's autoPlay feature.
@@ -1732,6 +1727,15 @@ sequence.start();
 
 Note: even if `autoPlay` is disabled in the options, autoPlay can still later be enabled by using the `start()` method.
 
+#### `stop()`
+
+Stop Sequence's autoPlay feature.
+
+Example:
+```javascript
+sequence.stop();
+```
+
 #### `toggleAutoPlay()`
 
 Stop or start Sequence's autoPlay feature based on its current state.
@@ -1742,10 +1746,6 @@ sequence.toggleAutoPlay();
 ```
 
 Note: even if `autoPlay` is disabled in the options, autoPlay can still later be enabled by using the `toggleAutoPlay()` method.
-
-#### `destroy()`
-
-Remove Sequence from the element it is attached to and stop all Sequence functionality.
 
 #### `utils`
 
@@ -1837,12 +1837,6 @@ Returns the HTML element used as Sequence's canvas.
 
 Returns the HTML element used as Sequence's container.
 
-#### `$currentPaginationLinks`
-
-- Type: HTMLElement Array
-
-Returns an array of the currently active HTML pagination elements
-
 #### `$next`
 
 - Type: Array
@@ -1859,9 +1853,10 @@ Returns an object containing the HTML elements used as Sequence's pagination and
 
 Object properties:
 
-- `relatedElement` - The ID/instance number of the Sequence element that pagination controls.
+- `relatedElementId` - The ID/instance number of the Sequence element that pagination controls.
 - `elements` - An array containing the pagination elements associated with the Sequence instance
 - `links` - An array containing the pagination links that control the Sequence instance
+- `currentLinks` - An array containing the current pagination links 
 
 #### `$preloader`
 
@@ -1883,24 +1878,6 @@ Returns an array containing the HTML elements used as Sequence's previous button
 
 Returns an array containing the HTML elements used as Sequence's steps.
 
-#### `animationMap`
-
-- Type: Object
-
-Returns an object used by Sequence to know how many steps it will consist of, the elements that will animate, and their durations.
-
-#### `animationsSupported`
-
-- Type: true/false
-
-Returns whether the browser supports CSS animations.
-
-#### `canvasPreviousPosition`
-
-- Type: Array
-
-Returns an array containing X, Y coordinates of the canvas' previous position.
-
 #### `currentStepId`
 
 - Type: Number
@@ -1913,26 +1890,20 @@ Returns a number representing the step that is currently being viewed.
 
 Returns a number representing the direction Sequence is last navigated in.
 
+#### `firstRun`
+
+- Type: True/false
+
+Returns true when Sequence is navigating to a step for the first time. False every time after
+
 - `1`: Forward
 - `-1`: Reverse
-
-#### `elementsAnimating`
-
-- Type: Array
-
-Returns an array containing the HTML elements currently being animated by Sequence.
 
 #### `hammerTime`
 
 - Type: Object
 
 Returns an object containing the Hammer event when the `swipeNavigation` option is enabled.
-
-#### `isFallbackMode`
-
-- Type: True/False
-
-Returns true if Sequence is in [fallback mode](#browser-support-and-fallback-mode).
 
 #### `isAnimating`
 
@@ -1944,11 +1915,35 @@ Returns whether Sequence is currently animating.
 
 - Type: true/false
 
-Returns whether autoPlay is active.
+Returns whether autoPlay is active. Note that autoplay is still active even if `isAutoPlayPaused` is true.
+
+#### `isAutoPlayPaused`
+
+- Type: true/false
+
+Returns whether autoPlay is paused. autoPlay is paused when the user hovers over the Sequence container and the `autoPlayPauseOnHover` is enabled.
+
+#### `isFallbackMode`
+
+- Type: True/False
+
+Returns true if Sequence is in [fallback mode](#browser-support-and-fallback-mode).
+
+#### `isMouseOver`
+
+- Type: True/False
+
+Returns true if the user's cursor is over the container.
+
+#### `isReady`
+
+- Type: True/False
+
+Returns true when Sequence is ready. Sequence is ready after the `preloaded()` callback, plus an additional 50 milliseconds as defined via the `domThreshold` private variable in sequence.js.
 
 #### `modernizr`
 
-- Type: object
+- Type: Object
 
 Returns Sequence's custom build of [Modernizr](http://modernizr.com/download/#-cssanimations-csstransforms-csstransitions-svg-prefixed-teststyles-testprop-testallprops-prefixes-domprefixes).
 
@@ -1977,20 +1972,23 @@ Returns Sequence's options - defaults combined with developer defined options.
 
 Returns a number representing the step that was previously being viewed (the one before `currentStepId`).
 
+#### `propertySupport`
+
+- Type: Object
+
+An object containing the following properties:
+
+- `animations`: returns true when the browser supports CSS animations
+- `transitions`: returns true when the browser supports CSS transitions
+
 #### `stepsAnimating`
 
 - Type: Number
 
 Returns the number of steps that are currently animating.
 
-#### `transformStyleSupported`
+#### `stepProperties`
 
-- Type: true/false
+- Type: Object
 
-Returns whether the browser supports CSS `transform-style: preserve-3d`.
-
-#### `transitionsSupported`
-
-- Type: true/false
-
-Returns whether the browser supports CSS transitions.
+Returns an object used by Sequence to know how many steps it will consist of, the elements that will animate, and their durations.
