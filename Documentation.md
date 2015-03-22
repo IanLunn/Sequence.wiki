@@ -68,7 +68,6 @@ Create an options file in the `scripts` directory and name it `sequence-theme.ba
   var options = {
     // Place your Sequence options here to override defaults
     // See: http://sequencejs.com/developers/documentation/
-
     keyNavigation: true
   }
 
@@ -136,7 +135,7 @@ The container is useful for the following:
 
 The canvas holds the steps.
 
-By default, the [`animateCanvas`](#canvas-animation) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to.
+By default, the [`animateCanvas`](#canvas-animation) option is enabled. This will make Sequence determine the offset positions of each step and move the canvas when a step is navigated to. More on this in [Animating the Canvas](https://github.com/IanLunn/Sequence/wiki/Documentation#animating-the-canvas).
 
 Open the HTML page in your favorite modern browser. So far, we don't have much, but try pressing your keyboard's left and right arrow keys. The canvas will automatically animate to always show the active step.
 
@@ -148,9 +147,9 @@ The steps hold your content. When a step is navigated to, it is given the class 
 
 When a step becomes active (one that is being viewed), it is given a higher `z-index` property than the others, so that the active step sits on top. This functionality can be changed via the `moveActiveStepToTop` option.
 
-#### Choosing Elements
+#### Choosing Elements for the Canvas and Steps
 
-In the last code example, we used an unordered list `<ul>` for the canvas and `<li>` for the steps, but Sequence will allow you to use other elements too. For example, assuming you want to use `<section>` and `<article>`:
+In the last code example, an unordered list `<ul>` is used for the canvas and `<li>` for the steps, but Sequence will allow you to use other elements too. For example, assuming you want to use `<section>` and `<article>`:
 
 ```html
 <div id="sequence">
@@ -191,6 +190,8 @@ In a small percentage of browsers, JavaScript may be disabled which is the techn
 ```
 
 Here you’ve nominated the first step to be displayed if JavaScript is disabled.
+
+The `seq-in` and `seq-out` classes will be explained in [Animating Content](https://github.com/IanLunn/Sequence/wiki/Documentation#animating-content).
 
 ### Add Content
 
@@ -331,9 +332,9 @@ In the CSS file, add the following and save it:
 
 The CSS above adds a basic layout and styles for the Sequence structure, as follows:
 
-- The Sequence container is 100% wide and 585px tall, centered, and content is prevented from overflowing its boundaries
+- The Sequence container is made 100% wide and 585px tall, centered, and content is prevented from overflowing its boundaries
 - A mini-reset is applied to the canvas and its steps for better browser consistency
-- The canvas and steps are made the same height/width as the container
+- The canvas and steps are made the same width/height as the container
 - The steps are made to sit side-by-side (using `display: inline-block` and `white-space: nowrap`)
 - `<div class="content"></div>` is vertically aligned in the center
 - Each step is given a different background color
@@ -345,7 +346,47 @@ Now preview the HTML file in your browser again.
 
 That's cool, but not that impressive though, is it? Don't worry, this is just the very start of what Sequence is capable of - your imagination is the only limitation!
 
-So far, we have our content styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to animate its content as well.
+So far, we have our content styled nicely and Sequence is automatically [animating the canvas](#animating-the-canvas) to show each step as it becomes active. The real power of Sequence comes from its ability to [animate its content](#animating-content) as well.
+
+#### Sequence Classes
+
+Sequence will automatically add the following class names to the container and other Sequence related elements when required. All class names are prefixed with `seq-`. These class names can be used to further style your Sequence theme:
+
+##### `.seq-in`
+
+Added to a step when it becomes active. See [Animating the Content](#animating-the-content).
+
+##### `.seq-out`
+
+Added to a step when it becomes inactive. See [Animating the Content](#animating-the-content).
+
+##### `.seq-active`
+
+Added to `$container` when Sequence has been successfully initiated. 
+
+##### `.seq-preloading`
+
+Added to `$container` and `$preloader` when Sequence begins preloading and removed when completed.
+
+##### `.seq-preloaded`
+
+Added to `$container` and `$preloader` when Sequence has finished preloading.
+
+##### `.seq-step1`, `.seq-step2`, etc
+
+Added to `$container` to represent the active step.
+
+##### `.seq-autoplaying`
+
+Added to `$container` and `$autoPlay` element when the autoPlay feature is active. Removed when inactive.
+
+##### `.seq-fallback`
+
+Added to `$container` when Sequence goes into [fallback mode](#browser-support-and-fallback-mode).
+
+##### `.seq-current`
+
+Added to the `$pagination.currentLinks` link when its related step is active.
 
 ## Animation
 
