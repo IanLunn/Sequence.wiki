@@ -170,6 +170,28 @@ In the last code example, we used an unordered list `<ul>` for the canvas and `<
 
 Sequence knows the canvas is whichever element you give the `seq-canvas` class and the steps are the canvas' immediate descendants (children), in this case, the `<article>` elements.
 
+#### Add a No-JavaScript Fallback
+
+In a small percentage of browsers, JavaScript may be disabled which is the technology Sequence is built upon. In this case, to prevent an empty container from showing, nominate a step to be displayed by giving it a class of `seq-in`:
+
+```html
+<div id="sequence">
+  <ul class="seq-canvas">
+    <li class="seq-in">
+      Step 1 Content
+    </li>
+    <li>
+      Step 2 Content
+    </li>
+    <li>
+      Step 3 Content
+    </li>
+  </ul>
+</div>
+```
+
+Here you’ve nominated the first step to be displayed if JavaScript is disabled.
+
 ### Add Content
 
 To add content to a step, place HTML within each step element:
@@ -558,31 +580,6 @@ Please see browser support for each individual property on [caniuse.com](http://
 Internet Explorer versions 10 and 11 support transitions and 2D transforms but they do not fully support 3D transforms. When [animating the canvas](#animating-the-canvas) by using 3D related data-attributes `data-seq-z`, `data-seq-rotate-x`, and `data-seq-rotate-y` these browsers will rely on fallback mode as well.
 
 The [`require3d` option](#require3d) will determine whether a theme requires the browser to support 3D transforms automatically based on the use of the above mentioned data attributes. Should you need to override this or force Internet Explorer 10 and 11 into fallback mode due to using 3D transforms elsewhere, you can set `require3d` to `true` or `false`.
-
-### Add a No-JavaScript Fallback
-
-In a small percentage of browsers, JavaScript may be disabled which is the technology Sequence is built upon. In this case, to prevent an empty container from showing, nominate a step to be displayed by giving it a class of `seq-in`:
-
-```html
-<div id="sequence">
-  <ul class="seq-canvas">
-    <li class="seq-in">
-      <h2 data-seq>Powered by Sequence.js</h2>
-      <h3 data-seq>The open-source CSS animation framework</h3>
-    </li>
-    <li>
-      <h2 data-seq>Create Unique Animated Themes</h2>
-      <h3 data-seq>For sliders, presentations, banners, accordions, and other step-based applications</h2>
-    </li>
-    <li>
-      <h2 data-seq>No Restrictions, Endless Possibilities</h2>
-      <h3 data-seq>Use the HTML and CSS syntax you're used to. No JavaScript knowledge required.</h3>
-    </li>
-  </ul>
-</div>
-```
-
-Here you’ve nominated the first step to be displayed if JavaScript is disabled.
 
 ## Options
 
