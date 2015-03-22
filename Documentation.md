@@ -580,27 +580,69 @@ Another good example where watching elements can make a big difference is when [
 
 By default, Sequence controls the animation of the canvas automatically via the `animateCanvas` [option](#animatecanvas) and the speed of animation via the `animateCanvasDuration` [option](#animatecanvasduration).
 
-**Tip**: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `seq-`. For example, when step1 is active, the container will have the class of `seq-step1`, and so on.
-
-When you position steps via CSS, Sequence will find the `offsetLeft` and `offsetTop` (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then use these values to move the canvas so the current step is always shown within the container. Providing the properties you used to layout your steps effect the `offset` position of the step, Sequence will animate to an active step as necessary.
+When you position steps via CSS, Sequence will find the `offsetLeft` and `offsetTop` (the final X/Y positions of an element after `top`, `margin`, `border` etc CSS properties are applied) then uses these values to move the canvas so the current step is always shown within the container. Providing the properties you used to layout your steps effect the `offset` position of the step, Sequence will animate to an active step as necessary.
 
 **Note**: Using CSS transforms does not effect the `offset` value of an element and as such, we recommend you avoid the use of transforms to lay out step elements and instead rely on `position`, and `top`, `right`, `bottom`, `left`. However, Sequence will always use transforms to animate its canvas for best performance via hardware acceleration.
 
-~~#### Example Canvas/Step Layouts~~
+**Tip**: Should you wish to modify how the canvas animates or apply additional styles, the container is given class names that represent the active step, prefixed with `seq-`. For example, when step1 is active, the container will have the class of `seq-step1`, and so on.
 
-~~You can layout your steps however you please. Unless you decide to disable the animateCanvas feature in [options](#animateCanvas), Sequence will automatically animate the canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a random order, and so on -- and Sequence will move its canvas accordingly so the active step always appears in the container.~~
+#### Example Canvas/Step Layouts
 
-~~The following examples show a relative and absolute (layered) layout.~~
+Unless you decide to disable the [animateCanvas](#animatecanvas) feature, Sequence will automatically animate the canvas to always show the active step. this means you can position your steps relative or absolute -- in a grid, in a random order, and so on -- and Sequence will move its canvas accordingly so the top left of the active step appears at the top left of the container.
 
-<img src="http://sequencejs.com/images/relative-layout.jpg" alt="An example of a relative layout" />
+The following are some of the layout types you might like to try for yourself.
 
-~~In the above relative layout example, three steps are positioned side-by-side. When the user navigates between steps, Sequence will animate the canvas so the relevant step comes in to view. Shown is a basic side-by-side layout but this could also be a grid or other formation of layout.~~
+##### Traditional Slider (Side-by-Side) Layout
 
-<img src="http://sequencejs.com/images/absolute-layout.jpg" alt="An example of an absolute layout" />
+The following image shows a traditional side-by-side layout, typically used for applications such as presentation sliders.
 
-~~An absolute or layered layout is when steps are all positioned in the same place and on top of one another. With this layout, the canvas doesn't need to animate between steps and only the content animates.~~
+![Side-by-side layout](http://www.sequencejs.com/images/documentation/side-by-side.png)
 
-~~For this tutorial, we'll use a relative layout and position the steps side-by-side. We'll add the CSS to do this shortly, but first, let's add the content.~~
+This layout can be achieved using the following styles:
+
+```css
+/* Style the Sequence container */
+#sequence {
+  position: relative;
+  width: 100%;
+  height: 585px;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Make the canvas the same dimensions as the container and prevent lines from
+   wrapping so each step can sit side-by-side */
+#sequence .seq-canvas {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 0;
+}
+
+/* Make the steps the same size as the container and sit side-by-side */
+#sequence .seq-canvas > * {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  height: 100%;
+  white-space: normal;
+}
+```
+
+With this code, the container is made to hide any overflowing content (in the image, content is overflowing the container to demonstrate movement of the canvas but with `overflow: hidden` applied, nothing would appear outside of the container). The canvas is made the same width/height as the container and `white-space: nowrap` on the canvas, along with `display: inline-block` on the steps (via the `#sequence .seq-canvas > *` selector) will make the steps sit side-by-side. `white-space: normal` is then applied on the steps so they don't inherit `white-space: nowrap` from the canvas and effect the content of the steps in an undesirable way.
+
+With the animateCanvas feature enabled, Sequence will automatically move the canvas when each step becomes active to position the top/left of that step with the top/left of the container.
+
+##### Traditional Slider (Top-to-Bottom) Layout
+
+The following image shows a traditional top-to-bottom layout, typically used for applications such as presentation sliders.
+
+![Top-to-bottom layout](http://www.sequencejs.com/images/documentation/top-to-bottom.png)
+
+This layout uses exactly the same styles as the side by side and only the `white-space: nowrap` and `white-space: normal` properties need to be removed from `#sequence .seq-canvas` and `#sequence .seq-canvas > * ` respectively.
 
 ## Browser Support and Fallback Mode
 
