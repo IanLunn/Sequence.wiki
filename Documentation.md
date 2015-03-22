@@ -594,7 +594,7 @@ The following are some of the layout types you might like to try for yourself.
 
 ##### Traditional Slider (Side-by-Side) Layout
 
-The following image shows a traditional side-by-side layout, typically used for applications such as presentation sliders.
+The following image shows a traditional side-by-side layout, typically used for applications such as presentation sliders:
 
 ![Side-by-side layout](http://www.sequencejs.com/images/documentation/side-by-side.png)
 
@@ -629,20 +629,56 @@ This layout can be achieved using the following styles:
   width: 100%;
   height: 100%;
   white-space: normal;
+  font-size: 16px;
 }
 ```
 
 With this code, the container is made to hide any overflowing content (in the image, content is overflowing the container to demonstrate movement of the canvas but with `overflow: hidden` applied, nothing would appear outside of the container). The canvas is made the same width/height as the container and `white-space: nowrap` on the canvas, along with `display: inline-block` on the steps (via the `#sequence .seq-canvas > *` selector) will make the steps sit side-by-side. `white-space: normal` is then applied on the steps so they don't inherit `white-space: nowrap` from the canvas and effect the content of the steps in an undesirable way.
 
-With the animateCanvas feature enabled, Sequence will automatically move the canvas when each step becomes active to position the top/left of that step with the top/left of the container.
+With the animateCanvas feature enabled, Sequence will automatically move the canvas when each step becomes active to position the top/left of that step with the top/left of the container. In the image, step 2 is shown as the active step.
 
 ##### Traditional Slider (Top-to-Bottom) Layout
 
-The following image shows a traditional top-to-bottom layout, typically used for applications such as presentation sliders.
+The following image shows a traditional top-to-bottom layout, typically used for applications such as presentation sliders:
 
 ![Top-to-bottom layout](http://www.sequencejs.com/images/documentation/top-to-bottom.png)
 
-This layout uses exactly the same styles as the side by side and only the `white-space: nowrap` and `white-space: normal` properties need to be removed from `#sequence .seq-canvas` and `#sequence .seq-canvas > * ` respectively.
+This layout uses exactly the same styles as the side-by-side layout, with the only difference being `white-space: nowrap` and `white-space: normal` are not used.
+
+In the example image, step 2 is shown as the active step and the canvas will move up/down when the steps are navigated between.
+
+##### No Layout (When Canvas Animation Isn't Required)
+
+You may be thinking this is all good but I don't want the canvas to animate, just the content. No problem! The following image shows an example of a Sequence theme where by all of the steps are in the same position: 
+
+![No layout](http://www.sequencejs.com/images/documentation/no-layout.png)
+
+Note that the steps are slightly offset in the image although this is just to show the steps are on top of one another and really all have the same position. Step 2 is the active step. Sequence controls the stacking order (`z-index`) of the steps via its `moveActiveStepsToTop` option which is enabled by default. When a step is active, Sequence will give it the highest `z-index` value so it appears on top of the other steps.
+
+The following CSS can be used to stack steps on top of one another:
+
+```css
+/* Style the Sequence container */
+#sequence {
+  position: relative;
+  width: 100%;
+  height: 585px;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Make the canvas and steps the same dimensions as the container  */
+#sequence .seq-canvas,
+#sequence .seq-canvas > * {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+```
+
+As with the other layouts, the container is given width/height properties and content is prevented from appearing outside of it. The canvas and its steps are than made the same size as the container.
 
 ## Browser Support and Fallback Mode
 
