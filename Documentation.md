@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Sequence is a JavaScript library that provides a simple CSS framework for creating unique, animated themes for sliders, presentations, banners, accordions, and other step-based applications.
+Sequence is a JavaScript library that provides a responsive framework for creating unique sliders, presentations, banners, and other step-based applications.
 
 This documentation can be treated as both a tutorial and reference. If this is your first time using Sequence, to get a good understanding of how Sequence works, we recommend you read down to [Options](#options) and copy the provided code examples into your own files. As you make your way through the documentation, you will build up a simple version of Sequence's [Basic Theme]() to best demonstrate Sequence's use.
 
