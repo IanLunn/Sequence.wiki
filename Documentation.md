@@ -817,7 +817,7 @@ Whether there should be a delay between the current step animating out and the n
 #### `reverseWhenNavigatingBackwards`
 
 - Type: true/false
-- Default: `true`
+- Default: `false`
 
 Whether animations should be reversed when a user navigates backwards by clicking a previous button/swiping/pressing the left key.
 
@@ -1338,7 +1338,7 @@ preloadTheseImages: [
 ##### `hideStepsUntilPreloaded`
 
 - Type: true/false
-- Default: `true`
+- Default: `false`
 - Dependencies: `preloader: true`
 
 Specify whether steps should be hidden during preloading and then shown afterwards.
