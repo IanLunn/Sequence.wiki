@@ -829,12 +829,12 @@ Whether animations should be reversed when a user navigates backwards by clickin
 - Type: true/false
 - Default: `true`
 
-Whether a step should be given a higher `translateZ()` or `z-index` (browser support depending) than other steps whilst it is active, to bring it above the others.
+Whether a step should be positioned higher in the stacking order than other steps whilst it is active, to bring it above the others.
 
-- `true`: an active step will be given a `translateZ()` or `z-index` value the same as the number of steps in the Sequence instance (bringing it to the top) and the previous step will be given a `translateZ()` or `z-index` value one less than the number of steps in the Sequence instance.
-- `false`: steps will not have a `translateZ()` or `z-index` applied to them.
+- `true`: an active step will be given a a stacking order value the same as the number of steps in the Sequence instance (bringing it to the top) and the previous step will be given a value one less than the number of steps in the Sequence instance.
+- `false`: steps will not have a stacking order applied to them. The cascade will take effect whereby elements positioned lower in the document will be stacked on top of those it succeeds, unless otherwise modified via custom CSS.
 
-**Browser support**: Due to an issue in iOS8 that can slow down transitions when a `z-index` is manipulated at the same, Sequence will instead rely on the `transform: translateZ()` property to alter the stacking order. The use of this property also requires that the canvas be given the property `transform-style: preserve-3d`. When a browser doesn't support `transform-style: preserve-3d` it will use `z-index` instead. Browsers yet to [support `preserved-3d` can be found here]((http://caniuse.com/#feat=transforms3d)) (Internet Explorer 8 - 11). A stack order of 1 is applied like so: `translateZ(1px)` and `z-index: 1`.
+**Browser support**: Due to an issue in iOS8 that can slow down transitions when a `z-index` is manipulated at the same, Sequence will instead rely on the `transform: translateZ()` property to alter the stacking order where supported. The use of this property also requires that the canvas be given the property `transform-style: preserve-3d`. When a browser doesn't support `transform-style: preserve-3d` and CSS transforms it will use `z-index` instead. Browsers yet to [support `preserved-3d` can be found here]((http://caniuse.com/#feat=transforms3d)) (Internet Explorer 8 - 11). A stack order of 1 is applied like so: `translateZ(1px)` and `z-index: 1`.
 
 ### Canvas Animation
 
