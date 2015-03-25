@@ -151,7 +151,7 @@ With Sequence initiated and the HTML structure in place, when viewed in a browse
 
 The steps hold your content. When a step is navigated to, it is given the class `seq-in`, allowing you to animate a step's content to its "in" position. Then, when a step is navigated away from, the step is given a `seq-out` class so you can move any of its elements to an "out" position, as you see fit. More on this in [Animating Content](#animating-content).
 
-When a step becomes active (one that is being viewed), it is given a higher `z-index` property than the others, so that the active step is positioned on top. This functionality can be changed via the `moveActiveStepToTop` option.
+When a step becomes active (one that is being viewed), it is given a higher `translateZ()` or `z-index` property (depending on browser support) than the others, so that the active step is positioned on top. This functionality can be changed via the `moveActiveStepToTop` option.
 
 #### Choosing Elements for the Canvas and Steps
 
@@ -653,7 +653,7 @@ You may be thinking this is all good but I don't want the canvas to animate, jus
 
 ![No layout](http://www.sequencejs.com/images/documentation/no-layout.png)
 
-Note that the steps are slightly offset in the image although this is just to show the steps are on top of one another and really all have the same position. Step 2 is the active step. Sequence controls the stacking order (`z-index`) of the steps via its `moveActiveStepsToTop` option which is enabled by default. When a step is active, Sequence will give it the highest `z-index` value so it appears on top of the other steps.
+Note that the steps are slightly offset in the image although this is just to show the steps are on top of one another and really all have the same position. Step 2 is the active step. Sequence controls the stacking order of the steps via its `moveActiveStepsToTop` option which is enabled by default. When a step is active, Sequence will give it the highest `translateZ()` or `z-index` value (browser support depending) so it appears on top of the other steps.
 
 The following CSS can be used to stack steps on top of one another:
 
@@ -829,10 +829,12 @@ Whether animations should be reversed when a user navigates backwards by clickin
 - Type: true/false
 - Default: `true`
 
-Whether a step should be given a higher `z-index` than other steps whilst it is active, to bring it above the others.
+Whether a step should be given a higher `translateZ()` or `z-index` (browser support depending) than other steps whilst it is active, to bring it above the others.
 
-- `true`: an active step will be given a `z-index` value the same as the number of steps in the Sequence instance (bringing it to the top) and the previous step will be given a `z-index` value one less than the number of steps in the Sequence instance.
-- `false`: steps will not have a `z-index` applied to them.
+- `true`: an active step will be given a `translateZ()` or `z-index` value the same as the number of steps in the Sequence instance (bringing it to the top) and the previous step will be given a `translateZ()` or `z-index` value one less than the number of steps in the Sequence instance.
+- `false`: steps will not have a `translateZ()` or `z-index` applied to them.
+
+**Browser support**: Due to an issue in iOS8 that can slow down transitions when a `z-index` is manipulated at the same, Sequence will instead rely on the `transform: translateZ()` property to alter the stacking order. The use of this property also requires that the canvas be given the property `transform-style: preserve-3d`. When a browser doesn't support `transform-style: preserve-3d` it will use `z-index` instead. Browsers yet to [support `preserved-3d` can be found here]((http://caniuse.com/#feat=transforms3d)) (Internet Explorer 8 - 11). A stack order of 1 is applied like so: `translateZ(1px)` and `z-index: 1`.
 
 ### Canvas Animation
 
