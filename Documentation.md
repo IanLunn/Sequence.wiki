@@ -1449,7 +1449,7 @@ Whether to allow the user to navigate between steps by swiping left and right on
 #### `swipeEvents`
 
 - Type: An object or false
-- Default: `{left: function(sequence) {sequence.next();}, right: function(sequence) {sequence.prev();}}`
+- Default: `{left: function(sequence) {sequence.next();}, right: function(sequence) {sequence.prev();}, up: undefined, down: undefined}`
 
 The public Sequence method that should occur when the user swipes in a particular direction.
 
@@ -1457,14 +1457,20 @@ By default the `swipeEvents` option is the following object:
 
 ```javascript
 swipeEvents: {
-  left: function(sequence) {sequence.prev()},
-  right: function(sequence) {sequence.next()}
-},
+  left: function(sequence) {sequence.next();},
+  right: function(sequence) {sequence.prev();},
+  up: undefined,
+  down: undefined
+}
 ```
 
-When the user swipes left, the Sequence event `self.prev()` is initiated. `self.next()` is initiated when the user swipes right.
+When the user swipes left, the Sequence event `self.next()` is initiated. `self.prev()` is initiated when the user swipes right.
 
-- object: An object containing `left` and `right` properties that have a related public method to executed when the user swipes in one of those directions
+By default, up and down swipe events aren't specified as typically up/down swiping is reserved for scrolling. Should you specify `up` and/or `down` events, scrolling will be prevented on the Sequence element so care should be taken to ensure this doesn't cause a user experience problem.
+
+**Note**: Sequence will determine the best [Hammer directions](http://hammerjs.github.io/api/#directions) to use based on the events specified but should you wish, these directions as well as other Hammer options can be overriden by the publicly available `sequence.hammerTime` property.
+
+- object: An object containing `left`, `right`, `up`, and `down` properties that have a related public method to executed when the user swipes in one of those directions
 - `false`: No swipe events
 
 #### `swipeHammerOptions`
