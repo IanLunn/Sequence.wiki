@@ -1388,6 +1388,14 @@ Added to `$container` when Sequence goes into [fallback mode](#browser-support-a
 
 Added to the `$pagination.currentLinks` link when its related step is active.
 
+#### `.seq-touch`
+
+Added to `$container` when the browser supports touch capabilities
+
+#### `.seq-no-touch`
+
+Added to `$container` when the browser doesn't support touch capabilities
+
 ### Keyboard
 
 Keyboard options enable the user to navigate to steps using specific keyboard buttons.
