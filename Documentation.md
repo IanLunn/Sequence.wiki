@@ -1348,6 +1348,17 @@ Specify whether steps should be hidden during preloading and then shown afterwar
 - `true`: Hide steps until preloaded
 - `false`: Don't hide steps during preloading
 
+##### `pausePreloader`
+
+- Type: true/false
+- Default: `false`
+- Dependencies: `preloader: true`
+
+Specify whether Sequence should pause its preloader, preventing it from being hidden even when preloading has finished. This is a **debug** only option and can be useful to test a preloader's styles during development of a Sequence theme.
+
+- `true`: Prevent the preloader from hiding so it is always visible
+- `false`: The preloader should act as expected -- hiding when preloading has finished
+
 ### Styling States
 
 Sequence will automatically add the following class names to the container and other Sequence related elements when required. All class names are prefixed with `seq-`. These class names can be used to further style your Sequence theme:
