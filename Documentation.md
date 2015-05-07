@@ -968,6 +968,14 @@ How quickly a step should fade out when skipped (in milliseconds).
 
 **Browser Support**: In modern browsers, animation is powered by CSS transitions and JavaScript in non-supporting browsers.
 
+#### `ignorePhaseThresholdWhenSkipped`
+
+- Type: true/false
+- Default: `true`
+- Dependencies: `navigationSkip: true`
+
+With `ignorePhaseThresholdWhenSkipped` set to `true` and a step is navigated away from whilst it is still animating, Sequence will treat the `phaseThreshold` option as being `false`, regardless of developer defined options. This helps with user experience as when the user is quickly navigating between steps there won't be any delay before the next step animates in -- the user's interaction is always presented with immediate action on screen.
+
 #### `preventReverseSkipping`
 
 - Type: true/false
