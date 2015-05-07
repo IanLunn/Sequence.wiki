@@ -523,13 +523,13 @@ This attribute is known as Sequence's *watch* attribute. It tells Sequence that 
 
 Telling Sequence which elements it should watch is an important part in creating a Sequence theme. Many of Sequence's features rely on this ability to *watch* element, such as [autoPlay](#autoplay), [pagination](#pagination-links), the `stepStarted`/`stepEnded` [callbacks](#callbacks) available via the API, and more.
 
-Take the [autoPlay](#autoplay) feature as an example. This enables Sequence to automatically navigate between steps after a given time has past. To do this, Sequence needs to know which elements you plan on animating so it can wait for them to end before considering the step having finished animating. When a step finishes, Sequence will then automatically navigate to the next step after the `autoPlayDelay` time has experience, as defined in the `autoPlay` [options](#autoplay).
+Take the [autoPlay](#autoplay) feature as an example. This enables Sequence to automatically navigate between steps after a given time has past. To do this, Sequence needs to know which elements you plan on animating so it can wait for them to end before considering the step having finished animating. When a step finishes, Sequence will then automatically navigate to the next step after the `autoPlayInterval` time has experience, as defined in the `autoPlay` [options](#autoplay).
 
 In the example HTML above, Sequence is told that the `<h2>` and `<h3>` elements should be watched via the `data-seq` attribute applied to them.
 
 Assume it is specified in the CSS that both the `<h2>` and `<h3>` should move to their "in" position over half a second.
 
-When the "in" phase begins, Sequence will look at all of its watched elements in the active step and determine how long they will transition for. In this case, they will transition for half a second. Sequence knows after a half second period the step has ended and it should begin the `autoPlayDelay` timer before automatically navigating to the next step.
+When the "in" phase begins, Sequence will look at all of its watched elements in the active step and determine how long they will transition for. In this case, they will transition for half a second. Sequence knows after a half second period the step has ended and it should begin the `autoPlayInterval` timer before automatically navigating to the next step.
 
 If you don't apply a transition to an element then it doesn't need to be watched. However, you may like for an element to have a transition but not be watched. For example, you may want the `<h2>` and `<h3>` elements to transition over a half second period but apply a 10 second transition to an image that slowly moves in the background. In this instance, you might use the following HTML:
 
@@ -557,9 +557,9 @@ If you don't apply a transition to an element then it doesn't need to be watched
 </div>
 ```
 
-With the above code, Sequence knows you are happy to ignore the transition time for the `<img>` element because you didn't specify a `data-seq` attribute on it. The image will continue to transition over 10 seconds but `autoPlay` will cause the next step to be automatically navigated to after 5.5 seconds (.5 seconds for the `<h2>` and `<h3>` elements to animate plus 5 seconds as defined by the default `autoPlayDelay` [option](##autoplaydelay)).
+With the above code, Sequence knows you are happy to ignore the transition time for the `<img>` element because you didn't specify a `data-seq` attribute on it. The image will continue to transition over 10 seconds but `autoPlay` will cause the next step to be automatically navigated to after 5.5 seconds (.5 seconds for the `<h2>` and `<h3>` elements to animate plus 5 seconds as defined by the default `autoPlayInterval` [option](##autoplayinterval)).
 
-If you were to watch the `<img>` element as well, the next step would be navigated to after 15 seconds (10 seconds for the `<img`> element to finish animating (because it is the longest duration of all the watched elements), plus another 5 for the `autoPlayDelay`).
+If you were to watch the `<img>` element as well, the next step would be navigated to after 15 seconds (10 seconds for the `<img`> element to finish animating (because it is the longest duration of all the watched elements), plus another 5 for the `autoPlayInterval`).
 
 There are no restrictions on which content elements you watch. For example, you may wish to apply a transition to a parent and its child element but only watch the child, like so:
 
@@ -722,7 +722,7 @@ As explained in [Add Sequence](#add-sequence), each instance of Sequence can be 
 
   // Change Sequence's default options
   var options = {
-    autoPlayDelay: 500
+    autoPlayInterval: 500
   };
 
   // Initiate Sequence
@@ -739,7 +739,7 @@ Multiple instances of Sequence can be passed the same options:
 
   // Change Sequence's default options
   var options = {
-    autoPlayDelay: 500
+    autoPlayInterval: 500
   };
 
   // Initiate Sequence
@@ -757,11 +757,11 @@ Or differing options:
 
   // Change Sequence's default options
   var options1 = {
-    autoPlayDelay: 500
+    autoPlayInterval: 500
   };
 
   var options2 = {
-    autoPlayDelay: 1000
+    autoPlayInterval: 1000
   }
 
   // Initiate Sequence
@@ -876,12 +876,12 @@ AutoPlay causes Sequence to automatically navigate to the next step every X amou
  - Type: true/false
  - Default: `false`
 
-Once the current step's [watched elements](#watch-elements) have finished animating (and the step is considered as finished), cause Sequence to automatically navigate to the next step after a period of time, as defined in `autoPlayDelay`.
+Once the current step's [watched elements](#watch-elements) have finished animating (and the step is considered as finished), cause Sequence to automatically navigate to the next step after a period of time, as defined in `autoPlayInterval`.
 
-- `true`: Sequence will automatically navigate from step to step with a delay between each step (specified using the `autoPlayDelay` option).
+- `true`: Sequence will automatically navigate from step to step with a delay between each step (specified using the `autoPlayInterval` option).
 - `false`: Sequence will display the starting step until a user chooses to navigate using next/previous buttons, swiping, etc.
 
-#### `autoPlayDelay`
+#### `autoPlayInterval`
 
 - Type: a number representing milliseconds
 - Default: `5000`
@@ -889,10 +889,10 @@ Once the current step's [watched elements](#watch-elements) have finished animat
 
 The duration in milliseconds to wait before autoPlay navigates to the next step. Default is 5000 milliseconds or 5 seconds.
 
-#### `autoPlayStartDelay`
+#### `autoPlayDelay`
 
 - Type: a number representing milliseconds
-- Default: `null` (the same value as `autoPlayDelay`)
+- Default: `null` (the same value as `autoPlayInterval`)
 - Dependencies: `autoPlay: true`
 
 The duration in milliseconds to wait before autoPlay navigates to the next step when *started* from an `autoPlayButton`, or `sequence.start(delay)` when the `delay` argument is `true`.
