@@ -878,7 +878,7 @@ AutoPlay causes Sequence to automatically navigate to the next step every X amou
 
 Once the current step's [watched elements](#watch-elements) have finished animating (and the step is considered as finished), cause Sequence to automatically navigate to the next step after a period of time, as defined in `autoPlayInterval`.
 
-- `true`: Sequence will automatically navigate from step to step with a delay between each step (specified using the `autoPlayInterval` option).
+- `true`: Sequence will automatically navigate from step to step with an interval between each step (specified using the `autoPlayInterval` option).
 - `false`: Sequence will display the starting step until a user chooses to navigate using next/previous buttons, swiping, etc.
 
 #### `autoPlayInterval`
