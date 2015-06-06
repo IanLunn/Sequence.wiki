@@ -1,4 +1,4 @@
-Sequence v2 makes use of third-party libraries to extend its functionality, making use of the following:
+Sequence.js makes use of third-party libraries to extend its functionality:
 
 - [Hammer.js](http://hammerjs.github.io/getting-started/) for [touch support](https://github.com/IanLunn/Sequence/wiki/Documentation#touch-swipe)
 - [imagesLoaded](http://imagesloaded.desandro.com/) for [preloader support](https://github.com/IanLunn/Sequence/wiki/Documentation#preloader)
